@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "@portabletext/types";
+import type { PortableTextBlock } from "@portabletext/react";
 import { describe, expect, it } from "vitest";
 import { buildArticleSpeechText } from "@/lib/blog/speech-text";
 

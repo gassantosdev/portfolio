@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "@portabletext/types";
+import type { PortableTextBlock } from "@portabletext/react";
 
 export type SanityImage = {
   asset?: {
@@ -40,6 +40,7 @@ export type PostListItem = {
 export type Post = PostListItem & {
   heroImage?: SanityImage;
   ogImage?: SanityImage;
-  body: PortableTextBlock[];
+  // A consulta devolve null quando o documento foi gravado sem corpo.
+  body?: PortableTextBlock[] | null;
   references?: PostReference[];
 };

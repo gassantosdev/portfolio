@@ -4,6 +4,7 @@ import BlogPostPage, { generateMetadata } from "./page";
 const getPostBySlug = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/sanity/fetch", () => ({ getPostBySlug, getPostSlugs: vi.fn() }));
+vi.mock("@/lib/comments/moderate", () => ({ getApprovedComments: vi.fn(async () => []) }));
 vi.mock("@/sanity/env", () => ({
   isSanityConfigured: true,
   sanityProjectId: "projeto-ficticio",
@@ -61,6 +62,12 @@ describe("metadados do artigo", () => {
     expect(metadata.description).toBe("Artigo de Gleydson Santos");
     expect(metadata.openGraph?.images).toBeUndefined();
     expect(metadata.twitter?.images).toBeUndefined();
+  });
+
+  it.each([null, undefined])("post com o corpo %s não derruba a página", async (body) => {
+    getPostBySlug.mockResolvedValue({ ...post, body });
+
+    await expect(BlogPostPage(props)).resolves.toBeDefined();
   });
 
   it("artigo inexistente dá 404", async () => {

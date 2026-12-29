@@ -1,5 +1,4 @@
-import { toPlainText } from "@portabletext/toolkit";
-import type { PortableTextBlock } from "@portabletext/types";
+import { toPlainText, type PortableTextBlock } from "@portabletext/react";
 import { referencesSpeechText } from "@/lib/blog/references";
 import type { PostReference } from "@/lib/sanity/types";
 
@@ -42,7 +41,7 @@ function blocksForSpeech(body: PortableTextBlock[]): PortableTextBlock[] {
 export function buildArticleSpeechText(
   title: string,
   excerpt: string | undefined,
-  body: PortableTextBlock[],
+  body: PortableTextBlock[] | null | undefined,
   references?: PostReference[],
 ): string {
   const parts = [title.trim()];
@@ -51,7 +50,7 @@ export function buildArticleSpeechText(
     parts.push(excerpt.trim());
   }
 
-  const bodyText = toPlainText(blocksForSpeech(body)).trim();
+  const bodyText = toPlainText(blocksForSpeech(body ?? [])).trim();
   if (bodyText) {
     parts.push(bodyText);
   }

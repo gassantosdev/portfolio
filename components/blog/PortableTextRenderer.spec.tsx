@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "@portabletext/types";
+import type { PortableTextBlock } from "@portabletext/react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
@@ -81,5 +81,31 @@ describe("texto do artigo", () => {
 
     const code = [...container.querySelectorAll("code")].map((element) => element.textContent);
     expect(code).toEqual(["const total = 1;", "texto simples"]);
+  });
+
+  it("aninha lista dentro de lista", () => {
+    const nested = [
+      block("a", "Item de fora", { listItem: "bullet", level: 1 }),
+      block("b", "Item de dentro", { listItem: "number", level: 2 }),
+      block("c", "Outro de fora", { listItem: "bullet", level: 1 }),
+    ];
+    const { container } = render(<PortableTextRenderer value={nested} />);
+
+    expect(container.querySelectorAll(":scope > ul > li")).toHaveLength(2);
+    expect(container.querySelector("ul > li > ol > li")?.textContent).toBe("Item de dentro");
+  });
+
+  it("segue exibindo o artigo quando há um bloco desconhecido", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const unknown = { _type: "blocoInexistente", _key: "x" } as unknown as PortableTextBlock;
+    render(<PortableTextRenderer value={[unknown, block("a", "Depois do bloco")]} />);
+
+    expect(screen.getByText("Depois do bloco")).toBeDefined();
+  });
+
+  it.each([null, undefined])("não quebra com o corpo %s", (body) => {
+    const { container } = render(<PortableTextRenderer value={body} />);
+
+    expect(container.textContent).toBe("");
   });
 });
