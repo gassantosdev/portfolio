@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CommentForm } from "@/components/blog/CommentForm";
 import { captureSafe } from "@/lib/analytics/posthog-client";
@@ -42,6 +42,8 @@ describe("dados pessoais do comentário no PostHog", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
     await screen.findByRole("status");
+    // O evento de envio sai num efeito, que pode rodar depois de o aviso aparecer.
+    await waitFor(() => expect(captureSafe).toHaveBeenCalledTimes(2));
 
     expectNoPersonalData(["comment_form_started", "comment_form_submitted"]);
   });
