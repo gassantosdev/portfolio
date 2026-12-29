@@ -1,0 +1,131 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  postBySlugQuery,
+  postsByIdsQuery,
+  postsPaginatedQuery,
+  postsSitemapQuery,
+  postSlugsQuery,
+  postTagsQuery,
+} from "@/lib/sanity/queries";
+
+const sanity = vi.hoisted(() => ({ fetch: vi.fn(), createClient: vi.fn() }));
+
+vi.mock("next-sanity", () => ({ createClient: sanity.createClient }));
+
+async function loadFetch(projectId: string | undefined) {
+  vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", projectId);
+  vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", undefined);
+  return import("@/lib/sanity/fetch");
+}
+
+describe("leitura do Sanity", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    sanity.fetch.mockReset();
+    sanity.createClient.mockReset().mockReturnValue({ fetch: sanity.fetch });
+  });
+
+  describe("sem projeto configurado", () => {
+    it("cada função devolve vazio ou nulo, sem consultar", async () => {
+      const reads = await loadFetch(undefined);
+
+      expect(await reads.getPostsPage({ page: 2, limit: 5 })).toEqual({
+        posts: [],
+        total: 0,
+        page: 2,
+        limit: 5,
+        hasMore: false,
+      });
+      expect(await reads.getPostBySlug("um-post")).toBeNull();
+      expect(await reads.getAllPostTags()).toEqual([]);
+      expect(await reads.getPostSlugs()).toEqual([]);
+      expect(await reads.getPostsForSitemap()).toEqual([]);
+      expect(await reads.getPostPathsByIds(["id-1"])).toEqual({});
+      expect(sanity.fetch).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("com projeto configurado", () => {
+    it("cria o cliente com o projeto, o dataset padrão e a CDN", async () => {
+      await loadFetch("projeto-ficticio");
+
+      expect(sanity.createClient).toHaveBeenCalledWith({
+        projectId: "projeto-ficticio",
+        dataset: "production",
+        apiVersion: "2024-01-01",
+        useCdn: true,
+      });
+    });
+
+    it("pagina os posts com a etiqueta posts", async () => {
+      const { getPostsPage } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue({ posts: [{ _id: "1" }], total: 3 });
+
+      const result = await getPostsPage({ page: 1, limit: 1, title: " Nest ", tag: " node " });
+
+      expect(sanity.fetch).toHaveBeenCalledWith(
+        postsPaginatedQuery,
+        { titlePattern: "*nest*", filterTag: "node", start: 1, end: 2 },
+        { next: { tags: ["posts"] } },
+      );
+      expect(result).toEqual({ posts: [{ _id: "1" }], total: 3, page: 1, limit: 1, hasMore: true });
+    });
+
+    it("usa a primeira página com 20 posts e sem filtro por padrão", async () => {
+      const { getPostsPage } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue({ posts: [], total: 0 });
+
+      await getPostsPage({});
+
+      expect(sanity.fetch).toHaveBeenCalledWith(
+        postsPaginatedQuery,
+        { titlePattern: "", filterTag: "", start: 0, end: 20 },
+        { next: { tags: ["posts"] } },
+      );
+    });
+
+    it("lê o artigo com a etiqueta do próprio post", async () => {
+      const { getPostBySlug } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue({ _id: "1" });
+
+      expect(await getPostBySlug("um-post")).toEqual({ _id: "1" });
+      expect(sanity.fetch).toHaveBeenCalledWith(
+        postBySlugQuery,
+        { slug: "um-post" },
+        { next: { tags: ["post:um-post"] } },
+      );
+    });
+
+    it("lê as tags com a etiqueta posts e descarta as vazias", async () => {
+      const { getAllPostTags } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue(["nest", "", "node"]);
+
+      expect(await getAllPostTags()).toEqual(["nest", "node"]);
+      expect(sanity.fetch).toHaveBeenCalledWith(postTagsQuery, {}, { next: { tags: ["posts"] } });
+    });
+
+    it("lê os slugs e o sitemap com as consultas próprias, sem etiqueta", async () => {
+      const { getPostSlugs, getPostsForSitemap } = await loadFetch("projeto-ficticio");
+      const rows = [{ slug: "um-post", publishedAt: "2030-01-01" }, { slug: "" }];
+      sanity.fetch.mockResolvedValue(rows);
+
+      expect(await getPostSlugs()).toEqual(["um-post"]);
+      expect(sanity.fetch).toHaveBeenLastCalledWith(postSlugsQuery);
+      expect(await getPostsForSitemap()).toEqual(rows);
+      expect(sanity.fetch).toHaveBeenLastCalledWith(postsSitemapQuery);
+    });
+
+    it("busca os endereços dos posts por id, sem repetir", async () => {
+      const { getPostPathsByIds } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue([
+        { _id: "a", slug: "post-a", title: "Post A" },
+        { _id: "b", slug: "", title: "Sem endereço" },
+      ]);
+
+      expect(await getPostPathsByIds(["a", "a", "", "b"])).toEqual({
+        a: { slug: "post-a", title: "Post A" },
+      });
+      expect(sanity.fetch).toHaveBeenCalledWith(postsByIdsQuery, { ids: ["a", "b"] });
+    });
+  });
+});

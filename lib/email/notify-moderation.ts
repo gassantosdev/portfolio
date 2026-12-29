@@ -53,7 +53,7 @@ export async function notifyModeration(comment: Comment): Promise<{
     return { sent: false, error: message };
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
 
   const postUrl = `${baseUrl}/blog/${comment.post_slug}`;
   const approveUrl = `${baseUrl}/api/moderate/approve?token=${encodeURIComponent(approveToken)}`;

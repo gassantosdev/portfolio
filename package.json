@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run",
     "sanity": "sanity",
     "db:push": "supabase db push",
     "db:migration:new": "supabase migration new",
@@ -46,6 +47,7 @@
     "eslint-config-next": "^15.5.3",
     "supabase": "^2.72.8",
     "tailwindcss": "^4.1.13",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vitest": "5.1"
   }
 }

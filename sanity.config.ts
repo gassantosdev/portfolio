@@ -8,7 +8,7 @@ import { schemaTypes } from "./sanity/schemaTypes";
 export default defineConfig({
   name: "default",
   title: "Gleydson Santos — Blog",
-  projectId: sanityProjectId ?? "missing-project-id",
+  projectId: sanityProjectId || "missing-project-id",
   dataset: sanityDataset,
   basePath: "/blog/admin/studio",
   plugins: [structureTool(), visionTool(), codeInput()],
