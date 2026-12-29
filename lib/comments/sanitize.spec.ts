@@ -14,6 +14,12 @@ describe("limpeza do comentário", () => {
     );
   });
 
+  it("escapa os caracteres especiais do texto", () => {
+    expect(sanitizeCommentBody(`2 < 3 > 1 & "aspas" 'simples' &copy;`)).toBe(
+      "2 &lt; 3 &gt; 1 &amp; \"aspas\" 'simples' ©",
+    );
+  });
+
   it("padroniza as quebras de linha e apara as pontas", () => {
     expect(sanitizeCommentBody("  um\r\ndois\rtrês  ")).toBe("um\ndois\ntrês");
   });
