@@ -66,7 +66,11 @@ describe("/api/revalidate", () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ revalidated: true });
-    expect(cache.revalidateTag.mock.calls).toEqual([["posts"], ["post:um-post"]]);
+    // Expira na hora: o conteúdo novo aparece já na próxima visita.
+    expect(cache.revalidateTag.mock.calls).toEqual([
+      ["posts", { expire: 0 }],
+      ["post:um-post", { expire: 0 }],
+    ]);
     expect(cache.revalidatePath.mock.calls).toEqual([
       ["/blog/um-post"],
       ["/blog"],

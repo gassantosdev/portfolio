@@ -4,8 +4,6 @@ import { configDefaults, defineConfig } from "vitest/config";
 export default defineConfig({
   // Os testes não leem arquivos .env: cada um define as variáveis que usa.
   envDir: false,
-  // O tsconfig preserva o JSX para o Next; nos testes, ele é transformado aqui.
-  esbuild: { jsx: "automatic" },
   resolve: {
     alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
   },

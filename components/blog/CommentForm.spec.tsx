@@ -50,13 +50,16 @@ describe("formulário de comentário", () => {
     expect(Object.fromEntries(formData)).toMatchObject({ ...meta, body: "Comentário fictício" });
   });
 
-  it("mostra o sucesso e limpa o campo", async () => {
+  it("mostra o sucesso e limpa os campos", async () => {
     submitComment.mockResolvedValue({ ok: true, message: "Recebido!" });
-
-    fillAndSend();
+    render(<CommentForm {...meta} />);
+    fireEvent.change(nameField(), { target: { value: "Pessoa Fictícia" } });
+    fireEvent.change(bodyField(), { target: { value: "Comentário fictício" } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
 
     expect((await screen.findByRole("status")).textContent).toBe("Recebido!");
     await waitFor(() => expect(bodyField().value).toBe(""));
+    expect(nameField().value).toBe("");
   });
 
   it("avisa quando os comentários estão indisponíveis", () => {

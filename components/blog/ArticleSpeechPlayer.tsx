@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { captureArticleSpeechControl } from "@/lib/analytics/track";
 
 type ArticleSpeechPlayerProps = {
@@ -103,20 +110,25 @@ function pickBrazilianPortugueseVoice(voices: SpeechSynthesisVoice[]) {
   return brazilianVoices.sort((a, b) => voiceScore(b) - voiceScore(a))[0];
 }
 
+// O suporte do navegador não muda depois de carregado: não há o que assinar.
+const subscribeToNothing = () => () => {};
+const hasSpeechSynthesis = () => "speechSynthesis" in window;
+const assumeSupportOnServer = () => true;
+
 function useBrazilianPortugueseVoice() {
-  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const [supported, setSupported] = useState(true);
+  const hasSpeech = useSyncExternalStore(
+    subscribeToNothing,
+    hasSpeechSynthesis,
+    assumeSupportOnServer,
+  );
+  // `undefined` enquanto as vozes não foram lidas.
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null | undefined>(undefined);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      setSupported(false);
-      return;
-    }
+    if (!("speechSynthesis" in window)) return;
 
     const syncVoice = () => {
-      const selected = pickBrazilianPortugueseVoice(window.speechSynthesis.getVoices());
-      setVoice(selected);
-      setSupported(Boolean(selected));
+      setVoice(pickBrazilianPortugueseVoice(window.speechSynthesis.getVoices()));
     };
 
     syncVoice();
@@ -127,7 +139,7 @@ function useBrazilianPortugueseVoice() {
     };
   }, []);
 
-  return { voice, supported };
+  return { voice, supported: hasSpeech && voice !== null };
 }
 
 export function ArticleSpeechPlayer({

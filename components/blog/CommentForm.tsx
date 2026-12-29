@@ -46,6 +46,16 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
   const submittedRef = useRef(false);
   const authorNameRef = useRef("");
   const bodyRef = useRef("");
+  const [wasSent, setWasSent] = useState(state.ok);
+
+  // Limpa os campos durante a renderização em que o envio passa a ter sucesso.
+  if (wasSent !== state.ok) {
+    setWasSent(state.ok);
+    if (state.ok) {
+      setAuthorName("");
+      setBody("");
+    }
+  }
 
   const commentMeta = { postId, postSlug, postTitle };
 
@@ -64,9 +74,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
     if (!state.ok) return;
     submittedRef.current = true;
     captureCommentFormSubmitted({ postId, postSlug, postTitle });
-    setAuthorName("");
-    setBody("");
-  }, [state.ok, postId, postSlug, postTitle]);
+  },[state.ok, postId, postSlug, postTitle]);
 
   useEffect(() => {
     return () => {

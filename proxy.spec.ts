@@ -1,21 +1,21 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
-import middleware, { config } from "./middleware";
+import proxy, { config } from "./proxy";
 
-// Sem o Auth.js, o middleware recebe a sessão pronta em `request.auth`.
+// Sem o Auth.js, o proxy recebe a sessão pronta em `request.auth`.
 vi.mock("@/lib/auth", () => ({ auth: (handler: unknown) => handler }));
 
 type Handler = (request: NextRequest & { auth: object | null }) => Response;
 
 function visit(path: string, session: object | null = null) {
   const request = new NextRequest(`https://exemplo.test${path}`);
-  return (middleware as unknown as Handler)(Object.assign(request, { auth: session }));
+  return (proxy as unknown as Handler)(Object.assign(request, { auth: session }));
 }
 
 const location = (response: Response) =>
   response.headers.get("location")?.replace("https://exemplo.test", "") ?? null;
 
-describe("middleware", () => {
+describe("proxy", () => {
   it.each([
     ["/admin", "/blog/admin"],
     ["/admin/comentarios", "/blog/admin/comentarios"],
