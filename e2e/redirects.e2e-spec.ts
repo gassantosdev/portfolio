@@ -5,7 +5,7 @@ async function expectAdminLogin(page: Page) {
   await expect(page.getByRole("button", { name: "Entrar com GitHub" })).toBeVisible();
 }
 
-for (const path of ["/admin/comentarios", "/blog/studio"]) {
+for (const path of ["/admin/comentarios", "/blog/studio", "/blog/admin/studio"]) {
   test(`${path} chega ao login do admin`, async ({ page }) => {
     await page.goto(path);
 

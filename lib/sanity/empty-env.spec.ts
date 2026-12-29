@@ -6,7 +6,6 @@ type StudioConfig = { projectId: string; dataset: string };
 vi.mock("sanity", () => ({ defineConfig: (config: unknown) => config }));
 vi.mock("sanity/cli", () => ({ defineCliConfig: (config: unknown) => config }));
 vi.mock("sanity/structure", () => ({ structureTool: () => ({}) }));
-vi.mock("@sanity/vision", () => ({ visionTool: () => ({}) }));
 vi.mock("@sanity/code-input", () => ({ codeInput: () => ({}) }));
 vi.mock("@/sanity/schemaTypes", () => ({ schemaTypes: [] }));
 

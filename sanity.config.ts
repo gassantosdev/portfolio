@@ -1,5 +1,4 @@
 import { codeInput } from "@sanity/code-input";
-import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { sanityDataset, sanityProjectId } from "./sanity/env";
@@ -11,6 +10,6 @@ export default defineConfig({
   projectId: sanityProjectId || "missing-project-id",
   dataset: sanityDataset,
   basePath: "/blog/admin/studio",
-  plugins: [structureTool(), visionTool(), codeInput()],
+  plugins: [structureTool(), codeInput()],
   schema: { types: schemaTypes },
 });
