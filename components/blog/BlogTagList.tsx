@@ -31,7 +31,7 @@ export function BlogTagList({ tags, selectedTag, onTagClick, onClear }: BlogTagL
               className={`font-mono w-full rounded-lg px-3 py-2 text-left text-xs tracking-wide transition-colors ${
                 selectedTag === ""
                   ? "border-l-2 border-accent bg-accent/10 pl-[10px] text-accent"
-                  : "border-l-2 border-transparent text-text-secondary hover:bg-white/5 hover:text-text-primary"
+                  : "border-l-2 border-transparent text-text-secondary hover:bg-bg-control hover:text-text-primary"
               }`}
             >
               Todas
@@ -50,7 +50,7 @@ export function BlogTagList({ tags, selectedTag, onTagClick, onClear }: BlogTagL
                   className={`font-mono w-full rounded-lg px-3 py-2 text-left text-xs tracking-wide transition-colors ${
                     isActive
                       ? "border-l-2 border-accent bg-accent/10 pl-[10px] text-accent"
-                      : "border-l-2 border-transparent text-text-secondary hover:bg-white/5 hover:text-text-primary"
+                      : "border-l-2 border-transparent text-text-secondary hover:bg-bg-control hover:text-text-primary"
                   }`}
                 >
                   {tag}

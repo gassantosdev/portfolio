@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Sora } from "next/font/google";
 import { AnalyticsShell } from "@/components/analytics/AnalyticsShell";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { siteConfig } from "@/lib/content";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: "600",
+  variable: "--font-sora",
   display: "swap",
 });
 
-const inter = Inter({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "600"],
+  variable: "--font-hanken-grotesk",
   display: "swap",
 });
 
@@ -76,8 +73,13 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${sora.variable} ${hankenGrotesk.variable}`}
+      // O data-theme é posto pelo script antes da hidratação.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
         <SiteChrome>{children}</SiteChrome>
         <AnalyticsShell />

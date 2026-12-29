@@ -52,7 +52,7 @@ export default async function BlogAdminPage() {
               Revise pendências, aprove ou rejeite mensagens enviadas nos posts.
             </p>
             {pendingCount > 0 && (
-              <p className="font-mono mt-5 text-xs tracking-widest text-amber-300 uppercase">
+              <p className="font-mono mt-5 text-xs tracking-widest text-admin uppercase">
                 {pendingCount} pendente{pendingCount === 1 ? "" : "s"}
               </p>
             )}

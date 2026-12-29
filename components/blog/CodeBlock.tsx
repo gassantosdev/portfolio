@@ -46,14 +46,14 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
 
   if (isPlainText) {
     return (
-      <pre className="my-8 overflow-x-auto rounded-xl border border-glass-border bg-black/40 p-5 font-mono text-sm leading-relaxed text-text-primary">
+      <pre className="my-8 overflow-x-auto rounded-xl border border-glass-border bg-code-bg p-5 font-mono text-sm leading-relaxed text-code-text">
         <code>{code}</code>
       </pre>
     );
   }
 
   return (
-    <div className="blog-code-block my-8 overflow-x-auto rounded-xl border border-glass-border bg-black/40">
+    <div className="blog-code-block my-8 overflow-x-auto rounded-xl border border-glass-border bg-code-bg">
       <SyntaxHighlighter
         language={mapped}
         style={codeTheme}

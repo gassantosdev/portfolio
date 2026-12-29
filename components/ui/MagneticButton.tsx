@@ -59,9 +59,9 @@ export function MagneticButton({
   const inner = (
     <motion.span
       style={shouldReduceMotion ? undefined : { x: springX, y: springY }}
-      className={`relative inline-flex items-center justify-center overflow-hidden rounded-full border border-accent/40 bg-accent/10 px-8 py-3 font-mono text-xs tracking-[0.2em] text-accent uppercase backdrop-blur-sm transition-colors hover:border-accent hover:bg-accent/20 hover:shadow-[0_0_40px_rgba(0,212,255,0.25)] ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden rounded-full border border-accent/40 bg-accent/10 px-8 py-3 font-mono text-xs tracking-[0.2em] text-accent uppercase backdrop-blur-sm transition-colors hover:border-accent hover:bg-accent/20 ${className}`}
     >
-      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-accent/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       {children}
     </motion.span>
   );

@@ -173,7 +173,7 @@ export function BlogPostList({
   const postsContent = (
     <>
       {error && (
-        <p className="font-mono mb-6 text-xs tracking-widest text-red-400 uppercase">{error}</p>
+        <p className="font-mono mb-6 text-xs tracking-widest text-danger uppercase">{error}</p>
       )}
 
       {showEmptyState ? (
@@ -214,7 +214,7 @@ export function BlogPostList({
           )}
 
           {!loading && hasMore && (
-            <p className="font-mono mt-8 text-center text-xs tracking-widest text-text-secondary/70 uppercase">
+            <p className="font-mono mt-8 text-center text-xs tracking-widest text-text-secondary uppercase">
               {posts.length} de {total}
             </p>
           )}

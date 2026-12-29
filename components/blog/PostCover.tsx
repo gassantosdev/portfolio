@@ -43,9 +43,9 @@ export function PostCover({
 
   return (
     <div
-      className={`${className} flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-accent/15 via-accent-secondary/10 to-transparent`}
+      className={`${className} flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-accent/15 via-bg-control to-transparent`}
     >
-      <span className="font-display text-3xl font-bold tracking-tight text-accent/25 md:text-4xl">
+      <span className="font-display text-3xl font-bold tracking-tight text-accent md:text-4xl">
         {getTitleInitials(title)}
       </span>
     </div>

@@ -25,7 +25,7 @@ function CharacterCounter({ current, max }: { current: number; max: number }) {
   return (
     <span
       className={`font-mono text-[10px] tracking-widest uppercase ${
-        current >= max ? "text-red-400" : "text-text-secondary"
+        current >= max ? "text-danger" : "text-text-secondary"
       }`}
       aria-live="polite"
     >
@@ -135,7 +135,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
             markStarted();
             setAuthorName(clamp(event.target.value, COMMENT_NAME_MAX));
           }}
-          className="glass-panel w-full rounded-xl border border-glass-border bg-transparent px-4 py-3 text-sm text-text-primary outline-none focus:border-accent/40"
+          className="w-full rounded-xl border border-field bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none focus:border-accent focus:ring-2 focus:ring-accent"
         />
       </div>
 
@@ -163,7 +163,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
             markStarted();
             setBody(clamp(event.target.value, COMMENT_BODY_MAX));
           }}
-          className="glass-panel w-full rounded-xl border border-glass-border bg-transparent px-4 py-3 text-sm leading-relaxed text-text-primary outline-none focus:border-accent/40"
+          className="w-full rounded-xl border border-field bg-bg-primary px-4 py-3 text-sm leading-relaxed text-text-primary outline-none focus:border-accent focus:ring-2 focus:ring-accent"
         />
       </div>
 
@@ -177,7 +177,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
       </button>
 
       {state.message && !state.ok && (
-        <p className="font-mono text-xs tracking-widest text-red-400 uppercase" role="alert">
+        <p className="font-mono text-xs tracking-widest text-danger uppercase" role="alert">
           {state.message}
         </p>
       )}

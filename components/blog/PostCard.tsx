@@ -53,7 +53,7 @@ export function PostCard({ post }: PostCardProps) {
 
           <PostTags tags={post.tags} maxVisible={2} className="mt-4" />
 
-          <span className="font-mono mt-auto inline-flex items-center gap-2 self-end pt-4 text-[10px] tracking-widest text-accent uppercase opacity-70 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 md:opacity-0">
+          <span className="font-mono mt-auto inline-flex items-center gap-2 self-end pt-4 text-[10px] tracking-widest text-accent uppercase transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 md:opacity-0">
             Ler artigo
             <span aria-hidden="true">→</span>
           </span>

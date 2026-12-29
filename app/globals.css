@@ -1,21 +1,73 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-primary: #050508;
-  --color-bg-secondary: #0a0f1a;
-  --color-accent: #00d4ff;
-  --color-accent-secondary: #8b5cf6;
-  --color-text-primary: #e2e8f0;
-  --color-text-secondary: #94a3b8;
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-glass-bg: rgba(255, 255, 255, 0.05);
-  --color-admin: #fcd34d;
-  --color-admin-muted: rgba(252, 211, 77, 0.12);
-  --color-admin-border: rgba(252, 211, 77, 0.35);
+/* O tema é o atributo data-theme do <html>, aplicado por lib/theme.ts. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+/* Tema claro. "static" mantém todos os tokens, mesmo os ainda sem uso. */
+@theme static {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f7fc;
+  --color-bg-control: #eff2fa;
+  --color-text-primary: #0a1030;
+  --color-text-secondary: #505a85;
+  --color-accent: #2350f5;
+  --color-disabled: #8791b8;
+  --color-field: #8791b8;
+  --color-action: #ff8a1f;
+  --color-on-action: #0a1030;
+  --color-footer: #0a1030;
+  --color-on-footer: #ffffff;
+  --color-brand-product: #0a1030;
+  --color-brand-code-start: #12d6e8;
+  --color-brand-code-middle: #3d8bff;
+  --color-brand-code-end: #7a3df5;
+  --color-phase-1: #0a1030;
+  --color-phase-2: #0e1b51;
+  --color-phase-3: #122572;
+  --color-phase-4: #163092;
+  --color-phase-5: #1b3bb3;
+  --color-phase-6: #1f45d4;
+  --color-phase-7: #2350f5;
+
+  --color-glass-border: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  --color-danger: #b42318;
+  --color-admin: #8a5300;
+  --color-admin-muted: color-mix(in srgb, var(--color-admin) 10%, transparent);
+  --color-admin-border: color-mix(in srgb, var(--color-admin) 40%, transparent);
+  /* O bloco de código fica escuro nos dois temas, por causa das cores da sintaxe. */
+  --color-code-bg: #121a42;
+  --color-code-text: #f5f7fc;
+
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-primary: #0a1030;
+  --color-bg-secondary: #121a42;
+  --color-bg-control: #1b2555;
+  --color-text-primary: #f5f7fc;
+  --color-text-secondary: #aeb7d9;
+  --color-accent: #9db2ff;
+  --color-disabled: #5e6994;
+  --color-footer: #060a20;
+  --color-brand-product: #ffffff;
+  --color-phase-1: #dce4ff;
+  --color-phase-2: #c6d3ff;
+  --color-phase-3: #afc1ff;
+  --color-phase-4: #98afff;
+  --color-phase-5: #809cff;
+  --color-phase-6: #688aff;
+  --color-phase-7: #4f78ff;
+  --color-danger: #fca5a5;
+  --color-admin: #fcd34d;
 }
 
 @layer base {
@@ -33,6 +85,14 @@
   select:disabled,
   [role="button"][aria-disabled="true"] {
     cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 6px;
   }
 }
 
@@ -83,52 +143,23 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  background: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-body {
-  font-family: var(--font-body);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-
 .glass-panel {
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: var(--color-bg-secondary);
   border: 1px solid var(--color-glass-border);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-    0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 .nav-blur {
-  background: rgba(5, 5, 8, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-@media (pointer: coarse), (max-width: 767px) {
-  .glass-panel {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .nav-blur {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(5, 5, 8, 0.92);
-  }
+  background: color-mix(in srgb, var(--color-bg-primary) 92%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .hud-label {
@@ -192,7 +223,7 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-admin) 85%, white);
+  color: var(--color-admin);
 }
 
 .admin-tab {
@@ -229,24 +260,6 @@ body {
 
 .nav-link-active {
   color: var(--color-accent);
-  text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.3);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.5);
 }
 
 .blog-code-block span {

@@ -45,15 +45,14 @@ export function BlogFiltersSidebar({
       <div className="space-y-8">
         <div>
           <p className="hud-label mb-4">Buscar</p>
-          <div className="glass-panel flex items-center gap-2.5 rounded-xl border border-glass-border px-3 py-2.5 transition-colors focus-within:border-accent/40">
+          <div className="flex items-center gap-2.5 rounded-xl border border-field bg-bg-primary px-3 py-2.5 transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
             <SearchIcon />
             <input
               type="search"
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Título"
-              className="font-mono min-w-0 flex-1 bg-transparent text-xs tracking-wide text-text-primary outline-none placeholder:text-text-secondary"
-              aria-label="Buscar posts por título"
+              className="font-mono min-w-0 flex-1 bg-transparent text-xs tracking-wide text-text-primary outline-none placeholder:text-text-secondary"              aria-label="Buscar posts por título"
             />
           </div>
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useScrollTo } from "@/lib/hooks/useScrollTo";
 import { captureButtonClick } from "@/lib/analytics/track";
 import { navigation, type NavItem } from "@/lib/content";
@@ -140,7 +141,7 @@ export function HudNavigation({ reduceEffects = false }: HudNavigationProps) {
             }
           }}
           className="font-display text-sm font-bold tracking-wider text-accent md:text-base"
-          aria-label="Ir para início"
+          aria-label="GS, ir para início"
         >
           [GS]
         </Link>
@@ -151,22 +152,26 @@ export function HudNavigation({ reduceEffects = false }: HudNavigationProps) {
           ))}
         </ul>
 
-        <button
-          className="font-mono text-xs tracking-widest text-accent md:hidden"
-          onClick={() => {
-            const next = !menuOpen;
-            setMenuOpen(next);
-            captureButtonClick({
-              buttonId: "nav_mobile_menu",
-              buttonLabel: next ? "Abrir menu" : "Fechar menu",
-              location: "navigation",
-            });
-          }}
-          aria-expanded={menuOpen}
-          aria-label="Abrir menu de navegação"
-        >
-          {menuOpen ? "[X]" : "[≡]"}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
+          <button
+            className="font-mono text-xs tracking-widest text-accent md:hidden"
+            onClick={() => {
+              const next = !menuOpen;
+              setMenuOpen(next);
+              captureButtonClick({
+                buttonId: "nav_mobile_menu",
+                buttonLabel: next ? "Abrir menu" : "Fechar menu",
+                location: "navigation",
+              });
+            }}
+            aria-expanded={menuOpen}
+            aria-label="Abrir menu de navegação"
+          >
+            {menuOpen ? "[X]" : "[≡]"}
+          </button>
+        </div>
       </nav>
 
       {menuOpen && (

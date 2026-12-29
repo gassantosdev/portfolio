@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
 import { usePerfMode } from "@/lib/hooks/usePerfMode";
 
 interface TextRevealProps {
@@ -61,20 +60,5 @@ export function TextReveal({
         ))}
       </motion.span>
     </Tag>
-  );
-}
-
-interface GradientTextProps {
-  children: ReactNode;
-  className?: string;
-}
-
-export function GradientText({ children, className = "" }: GradientTextProps) {
-  return (
-    <span
-      className={`bg-gradient-to-r from-accent via-white to-accent-secondary bg-clip-text text-transparent ${className}`}
-    >
-      {children}
-    </span>
   );
 }

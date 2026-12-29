@@ -23,7 +23,7 @@ export function ExpertiseSection() {
             key={category.label}
             className={`relative border-l pl-5 md:pl-6 ${
               "highlight" in category && category.highlight
-                ? "border-accent-secondary/40 sm:col-span-2"
+                ? "border-accent/40 sm:col-span-2"
                 : "border-accent/25"
             }`}
             initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
@@ -34,19 +34,13 @@ export function ExpertiseSection() {
             <span
               className={`absolute top-1.5 -left-[3px] h-1.5 w-1.5 rounded-full ${
                 "highlight" in category && category.highlight
-                  ? "border border-accent-secondary/60 bg-transparent"
+                  ? "border border-accent bg-transparent"
                   : "bg-accent"
               }`}
               aria-hidden="true"
             />
 
-            <h3
-              className={`font-display text-base font-semibold md:text-lg ${
-                "highlight" in category && category.highlight
-                  ? "text-accent-secondary"
-                  : "text-accent"
-              }`}
-            >
+            <h3 className="font-display text-base font-semibold text-accent md:text-lg">
               {category.label}
             </h3>
 
@@ -59,7 +53,7 @@ export function ExpertiseSection() {
             <ul className="mt-3 flex flex-wrap gap-2">
               {category.skills.map((skill) => (
                 <li key={skill}>
-                  <span className="inline-block rounded-full border border-glass-border bg-white/5 px-3 py-1 font-mono text-[11px] text-text-secondary">
+                  <span className="inline-block rounded-full border border-glass-border bg-bg-control px-3 py-1 font-mono text-[11px] text-text-secondary">
                     {skill}
                   </span>
                 </li>

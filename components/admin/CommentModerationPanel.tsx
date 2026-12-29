@@ -101,7 +101,7 @@ export function CommentModerationPanel({
       </div>
 
       {message && (
-        <p className="font-mono mb-6 text-xs tracking-widest text-amber-300 uppercase">{message}</p>
+        <p className="font-mono mb-6 text-xs tracking-widest text-admin uppercase">{message}</p>
       )}
 
       {rows.length === 0 ? (
@@ -132,13 +132,13 @@ export function CommentModerationPanel({
               <CommentBody body={comment.body} className="mt-4" />
 
               {comment.rejection_reason && (
-                <p className="mt-3 font-mono text-xs text-red-300">
+                <p className="mt-3 font-mono text-xs text-danger">
                   Motivo: {comment.rejection_reason}
                 </p>
               )}
 
               {tab === "pending" && !comment.notification_sent_at && (
-                <p className="font-mono mt-3 text-[10px] tracking-widest text-amber-300 uppercase">
+                <p className="font-mono mt-3 text-[10px] tracking-widest text-admin uppercase">
                   Notificação não enviada
                   {comment.notification_error ? `: ${comment.notification_error}` : ""}
                 </p>
@@ -164,7 +164,7 @@ export function CommentModerationPanel({
                         setRejectingId(comment.id);
                         setReason("");
                       }}
-                      className="font-mono rounded-full border border-red-400/40 px-4 py-2 text-xs tracking-widest text-red-300 uppercase hover:bg-red-400/10 disabled:opacity-50"
+                      className="font-mono rounded-full border border-danger/40 px-4 py-2 text-xs tracking-widest text-danger uppercase hover:bg-danger/10 disabled:opacity-50"
                     >
                       Rejeitar
                     </button>
@@ -195,7 +195,7 @@ export function CommentModerationPanel({
                     minLength={3}
                     maxLength={500}
                     rows={3}
-                    className="w-full rounded-xl border border-glass-border bg-transparent px-4 py-3 text-sm text-text-primary outline-none focus:border-red-400/40"
+                    className="w-full rounded-xl border border-glass-border bg-transparent px-4 py-3 text-sm text-text-primary outline-none focus:border-danger"
                     placeholder="Descreva o motivo..."
                   />
                   <div className="flex gap-3">
@@ -203,7 +203,7 @@ export function CommentModerationPanel({
                       type="button"
                       disabled={isPending || reason.trim().length < 3}
                       onClick={() => handleReject(comment.id)}
-                      className="font-mono rounded-full bg-red-500/20 px-4 py-2 text-xs tracking-widest text-red-300 uppercase disabled:opacity-50"
+                      className="font-mono rounded-full bg-danger/10 px-4 py-2 text-xs tracking-widest text-danger uppercase disabled:opacity-50"
                     >
                       Confirmar rejeição
                     </button>

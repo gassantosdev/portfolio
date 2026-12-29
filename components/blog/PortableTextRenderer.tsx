@@ -32,7 +32,7 @@ const components: PortableTextComponents = {
     strong: ({ children }) => <strong className="font-semibold text-text-primary">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     code: ({ children }) => (
-      <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-sm text-accent">
+      <code className="rounded bg-bg-control px-1.5 py-0.5 font-mono text-sm text-accent">
         {children}
       </code>
     ),

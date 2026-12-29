@@ -21,7 +21,7 @@ export function PostTags({ tags, maxVisible = 2, className = "mt-5" }: PostTagsP
         </li>
       ))}
       {hiddenCount > 0 && (
-        <li className="font-mono rounded-full border border-glass-border/60 px-2.5 py-1 text-[10px] tracking-widest text-text-secondary/70 uppercase">
+        <li className="font-mono rounded-full border border-glass-border px-2.5 py-1 text-[10px] tracking-widest text-text-secondary uppercase">
           +{hiddenCount}
         </li>
       )}

@@ -115,7 +115,7 @@ function ReferenceItem({ reference }: { reference: PostReference }) {
           )}
 
           {reference.url && (
-            <p className="truncate font-mono text-[10px] tracking-wide text-text-secondary/80">{reference.url}</p>
+            <p className="truncate font-mono text-[10px] tracking-wide text-text-secondary">{reference.url}</p>
           )}
         </div>
       </div>

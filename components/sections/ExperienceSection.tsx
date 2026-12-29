@@ -65,14 +65,14 @@ export function ExperienceSection() {
           </motion.article>
         ))}
 
-        <p className="pt-2 font-mono text-[10px] tracking-[0.25em] text-accent/70 uppercase md:text-xs">
+        <p className="pt-2 font-mono text-[10px] tracking-[0.25em] text-accent uppercase md:text-xs">
           &quot;// Formação&quot;
         </p>
 
         {experienceContent.education.map((entry, index) => (
           <motion.article
             key={`${entry.institution}-${entry.period}`}
-            className="relative border-l border-accent-secondary/20 pl-5 md:pl-6"
+            className="relative border-l border-accent/25 pl-5 md:pl-6"
             initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
@@ -83,7 +83,7 @@ export function ExperienceSection() {
             }}
           >
             <span
-              className="absolute top-1.5 -left-[3px] h-1.5 w-1.5 rounded-full border border-accent-secondary/60 bg-transparent"
+              className="absolute top-1.5 -left-[3px] h-1.5 w-1.5 rounded-full border border-accent bg-transparent"
               aria-hidden="true"
             />
 
@@ -91,7 +91,7 @@ export function ExperienceSection() {
               {entry.period}
             </p>
 
-            <h3 className="font-display mt-1 text-lg font-semibold text-accent-secondary md:text-xl">
+            <h3 className="font-display mt-1 text-lg font-semibold text-accent md:text-xl">
               {entry.institution}
             </h3>
 
