@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "sanity": "sanity",
     "db:push": "supabase db push",
     "db:migration:new": "supabase migration new",
@@ -35,7 +36,9 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14",
     "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "1.66",
     "@sanity/vision": "^4.22.0",
     "@tailwindcss/postcss": "^4.1.13",
     "@testing-library/react": "16.3",
