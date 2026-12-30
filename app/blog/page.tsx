@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { BlogNotice } from "@/components/blog/BlogNotice";
 import { BlogPostList } from "@/components/blog/BlogPostList";
 import { TrackOnce } from "@/components/analytics/TrackOnce";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/lib/content";
+import { blogFallbackContent, siteConfig } from "@/lib/content";
 import { getAllPostTags, getPostsPage } from "@/lib/sanity/fetch";
+import { tryRead } from "@/lib/sanity/try-read";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,14 +15,16 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const [{ posts, total, hasMore }, availableTags] = await Promise.all([
-    getPostsPage({ page: 0, title: "", tag: "" }),
-    getAllPostTags(),
+  const [page, availableTags = []] = await Promise.all([
+    tryRead(getPostsPage({ page: 0, title: "", tag: "" }), "posts page"),
+    tryRead(getAllPostTags(), "post tags"),
   ]);
 
   return (
     <div className="min-h-screen px-4 pt-12 pb-28 md:px-8">
-      <TrackOnce event={AnalyticsEvents.blogListViewed} properties={{ total_posts: total }} />
+      {page && (
+        <TrackOnce event={AnalyticsEvents.blogListViewed} properties={{ total_posts: page.total }} />
+      )}
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeading
           hudLabel="// BLOG"
@@ -30,17 +34,15 @@ export default async function BlogPage() {
           tight
         />
 
-        {total === 0 ? (
-          <div className="glass-panel rounded-2xl p-10 text-center">
-            <p className="font-mono text-sm tracking-widest text-text-secondary uppercase">
-              Nenhum post publicado ainda.
-            </p>
-          </div>
+        {!page ? (
+          <BlogNotice message={blogFallbackContent.listUnavailable} />
+        ) : page.total === 0 ? (
+          <BlogNotice message="Nenhum post publicado ainda." />
         ) : (
           <BlogPostList
-            initialPosts={posts}
-            initialHasMore={hasMore}
-            initialTotal={total}
+            initialPosts={page.posts}
+            initialHasMore={page.hasMore}
+            initialTotal={page.total}
             availableTags={availableTags}
           />
         )}

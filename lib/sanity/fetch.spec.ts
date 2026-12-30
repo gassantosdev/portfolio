@@ -115,6 +115,15 @@ describe("leitura do Sanity", () => {
       expect(sanity.fetch).toHaveBeenLastCalledWith(postsSitemapQuery);
     });
 
+    it("uma falha nos slugs ou nos endereços devolve vazio, sem derrubar o build nem o admin", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const { getPostSlugs, getPostPathsByIds } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockRejectedValue(new Error("detalhe técnico"));
+
+      expect(await getPostSlugs()).toEqual([]);
+      expect(await getPostPathsByIds(["a"])).toEqual({});
+    });
+
     it("busca os endereços dos posts por id, sem repetir", async () => {
       const { getPostPathsByIds } = await loadFetch("projeto-ficticio");
       sanity.fetch.mockResolvedValue([

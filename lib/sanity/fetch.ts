@@ -9,6 +9,7 @@ import {
   postSlugsQuery,
 } from "./queries";
 import { buildPostSearchParams } from "./search";
+import { tryRead } from "./try-read";
 import type { Post, PostListItem } from "./types";
 
 export type PostsPageResult = {
@@ -80,8 +81,9 @@ export async function getPostSlugs(): Promise<string[]> {
   const sanity = getSanityClient();
   if (!sanity) return [];
 
-  const rows = await sanity.fetch<{ slug: string }[]>(postSlugsQuery);
-  return rows.map((row) => row.slug).filter(Boolean);
+  // Sem os slugs no build, cada artigo é gerado no primeiro acesso.
+  const rows = await tryRead(sanity.fetch<{ slug: string }[]>(postSlugsQuery), "post slugs");
+  return (rows ?? []).map((row) => row.slug).filter(Boolean);
 }
 
 export async function getPostsForSitemap(): Promise<{ slug: string; publishedAt: string }[]> {
@@ -103,12 +105,15 @@ export async function getPostPathsByIds(ids: string[]): Promise<Record<string, P
   const sanity = getSanityClient();
   if (!sanity) return {};
 
-  const rows = await sanity.fetch<{ _id: string; slug: string; title: string }[]>(postsByIdsQuery, {
-    ids: uniqueIds,
-  });
+  const rows = await tryRead(
+    sanity.fetch<{ _id: string; slug: string; title: string }[]>(postsByIdsQuery, {
+      ids: uniqueIds,
+    }),
+    "post paths",
+  );
 
   return Object.fromEntries(
-    rows
+    (rows ?? [])
       .filter((row) => row._id && row.slug)
       .map((row) => [row._id, { slug: row.slug, title: row.title }])
   );

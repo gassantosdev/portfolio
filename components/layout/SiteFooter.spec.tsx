@@ -1,0 +1,86 @@
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+
+const footer = () => within(screen.getByRole("contentinfo"));
+
+const column = (title: string) => {
+  const heading = footer().getByRole("heading", { level: 2, name: title });
+
+  return within(heading.parentElement as HTMLElement)
+    .getAllByRole("link")
+    .map((link) => [link.textContent, link.getAttribute("href")]);
+};
+
+describe("rodapé", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2031-06-15T12:00:00Z"));
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it("mostra a marca, o nome e a frase do design", () => {
+    render(<SiteFooter />);
+
+    expect(footer().getByRole("img", { name: "Símbolo de Gleydson Santos" })).toBeDefined();
+    expect(footer().getByText("Gleydson Santos")).toBeDefined();
+    expect(footer().getByText("Sistemas, integrações e IA para empresas.")).toBeDefined();
+  });
+
+  it("usa a base de 320 px do design no bloco do nome e da frase", () => {
+    render(<SiteFooter />);
+
+    const block = footer().getByText("Gleydson Santos").parentElement;
+
+    expect(block?.classList.contains("flex-[1_1_320px]")).toBe(true);
+  });
+
+  it("tem as colunas e os links do design, sem Portfólio", () => {
+    render(<SiteFooter />);
+
+    expect(footer().getByRole("navigation", { name: "Rodapé" })).toBeDefined();
+    expect(footer().getAllByRole("heading").map((heading) => heading.textContent)).toEqual([
+      "Serviços",
+      "Site",
+      "Contato",
+    ]);
+    expect(column("Serviços")).toEqual([
+      ["Sistemas sob medida", "/servicos"],
+      ["Integrações", "/servicos"],
+      ["Painéis de gestão", "/servicos"],
+      ["IA aplicada", "/servicos"],
+    ]);
+    expect(column("Site")).toEqual([
+      ["Competências", "/competencias"],
+      ["Sobre", "/sobre"],
+      ["Blog", "/blog"],
+    ]);
+    expect(column("Contato")).toEqual([
+      ["gassantos.dev@gmail.com", "mailto:gassantos.dev@gmail.com?subject=Projeto"],
+      ["LinkedIn", "https://www.linkedin.com/in/gassantosdev/"],
+      ["GitHub", "https://github.com/gassantosdev"],
+    ]);
+  });
+
+  it("põe os artigos recentes antes do contato", () => {
+    render(<SiteFooter recentPosts={<div>bloco dos artigos</div>} />);
+
+    const block = footer().getByText("bloco dos artigos");
+    const contact = footer().getByRole("heading", { name: "Contato" });
+
+    expect(block.compareDocumentPosition(contact)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('mostra o ano atual e "Voltar ao topo"', () => {
+    render(<SiteFooter />);
+
+    expect(
+      footer().getByText("© 2031 Gleydson Santos. Serviços prestados pela G Santos Tech."),
+    ).toBeDefined();
+    expect(footer().getByRole("link", { name: "Voltar ao topo" }).getAttribute("href")).toBe("#topo");
+  });
+});

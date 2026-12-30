@@ -48,6 +48,11 @@ export const postsSitemapQuery = `*[_type == "post" && defined(slug.current)] | 
   publishedAt
 }`;
 
+export const recentPostsQuery = `*[_type == "post" && defined(slug.current) && defined(title)] | order(publishedAt desc) [0...3] {
+  title,
+  "slug": slug.current
+}`;
+
 export const postsByIdsQuery = `*[_type == "post" && _id in $ids]{
   _id,
   title,

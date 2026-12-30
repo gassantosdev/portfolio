@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Sora } from "next/font/google";
 import { AnalyticsShell } from "@/components/analytics/AnalyticsShell";
+import { ContactSection } from "@/components/layout/ContactSection";
+import { FooterRecentPosts } from "@/components/layout/FooterRecentPosts";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { siteConfig } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -83,7 +86,16 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome
+          closing={
+            <>
+              <ContactSection />
+              <SiteFooter recentPosts={<FooterRecentPosts />} />
+            </>
+          }
+        >
+          {children}
+        </SiteChrome>
         <AnalyticsShell />
       </body>
     </html>

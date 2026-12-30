@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import BlogPostPage, { generateMetadata } from "./page";
 
@@ -68,6 +69,21 @@ describe("metadados do artigo", () => {
     getPostBySlug.mockResolvedValue({ ...post, body });
 
     await expect(BlogPostPage(props)).resolves.toBeDefined();
+  });
+
+  it("falha de leitura mantém a página, com aviso amigável e sem 404", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    getPostBySlug.mockRejectedValue(new Error("detalhe técnico"));
+
+    const markup = renderToStaticMarkup(await BlogPostPage(props));
+
+    expect(markup).toContain("Não foi possível carregar este artigo agora.");
+    expect(markup).toContain('href="/blog"');
+    expect(markup).not.toContain("detalhe técnico");
+    expect(await generateMetadata(props)).toEqual({
+      title: "Artigo indisponível",
+      alternates: { canonical: url },
+    });
   });
 
   it("artigo inexistente dá 404", async () => {

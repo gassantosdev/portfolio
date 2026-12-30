@@ -11,9 +11,11 @@ import { PostReferences } from "@/components/blog/PostReferences";
 import { CommentsSection } from "@/components/blog/CommentsSection";
 import { buildArticleSpeechText } from "@/lib/blog/speech-text";
 import { getApprovedComments } from "@/lib/comments/moderate";
-import { siteConfig } from "@/lib/content";
+import { blogFallbackContent, siteConfig } from "@/lib/content";
 import { imageAlt, urlForHeroImage, urlForOgImage } from "@/lib/sanity/post-images";
 import { getPostBySlug, getPostSlugs } from "@/lib/sanity/fetch";
+import { tryRead } from "@/lib/sanity/try-read";
+import { BlogNotice } from "@/components/blog/BlogNotice";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +28,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await tryRead(getPostBySlug(slug), "post");
+
+  if (post === undefined) {
+    return {
+      title: blogFallbackContent.articleTitle,
+      alternates: { canonical: `${siteConfig.url}/blog/${slug}` },
+    };
+  }
 
   if (!post) {
     return { title: "Post não encontrado" };
@@ -59,7 +68,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await tryRead(getPostBySlug(slug), "post");
+
+  // Falha de leitura não é artigo inexistente: responder 404 tiraria o endereço do ar.
+  if (post === undefined) {
+    return (
+      <ArticleShell>
+        <BackToBlogLink />
+        <h1 className="my-6 font-display text-3xl">{blogFallbackContent.articleTitle}</h1>
+        <BlogNotice message={blogFallbackContent.articleUnavailable} />
+      </ArticleShell>
+    );
+  }
 
   if (!post) {
     notFound();

@@ -1,11 +1,13 @@
 import { useId } from "react";
 
 /** O traço em infinito da marca: a volta do produto e a do código. */
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({ className, label }: { className?: string; label?: string }) {
   const gradientId = useId();
+  // Sem nome, o desenho é decorativo: o texto ao lado já diz de quem é.
+  const semantics = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
 
   return (
-    <svg viewBox="-7 21 314 158" className={className} aria-hidden="true">
+    <svg viewBox="-7 21 314 158" className={className} {...semantics}>
       <defs>
         <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="90" y1="70" x2="290" y2="165">
           <stop className="[stop-color:var(--color-brand-code-start)]" />

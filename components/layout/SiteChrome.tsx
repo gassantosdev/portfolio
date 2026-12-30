@@ -6,7 +6,13 @@ import { SkipLink } from "@/components/layout/SkipLink";
 
 const CONTENT_ID = "conteudo";
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+type SiteChromeProps = {
+  children: React.ReactNode;
+  /** Contato e rodapé. Chegam prontos, porque são montados no servidor. */
+  closing: React.ReactNode;
+};
+
+export function SiteChrome({ children, closing }: SiteChromeProps) {
   const pathname = usePathname();
 
   if (pathname.startsWith("/blog/admin")) {
@@ -20,6 +26,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id={CONTENT_ID} tabIndex={-1}>
         {children}
       </main>
+      {closing}
     </>
   );
 }

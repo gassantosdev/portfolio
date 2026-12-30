@@ -156,25 +156,49 @@ export const expertiseContent = {
 };
 
 export const contactContent = {
-  hudLabel: "// CONTATO",
-  title: "Tem um produto para construir?",
+  label: "Contato",
+  title: "Contato para projetos",
   description:
-    "Uno arquitetura, engenharia de software e visão de produto para levar sua ideia à entrega — com soluções que escalam. Escolha um canal abaixo e vamos conversar.",
+    "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar. Algumas linhas bastam.",
+  email: "gassantos.dev@gmail.com",
+  emailSubject: "Projeto",
+  emailEventLabel: "E-mail",
+  copyLabel: "Copiar e-mail",
+  copied: "E-mail copiado",
+  copyFailed: "Não copiou",
   links: [
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/gassantosdev/",
-      external: true,
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/gassantosdev",
-      external: true,
-    },
-    {
-      label: "E-mail",
-      href: "mailto:gassantos.dev@gmail.com",
-      external: false,
-    },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/gassantosdev/" },
+    { label: "GitHub", href: "https://github.com/gassantosdev" },
   ],
+};
+
+export const blogFallbackContent = {
+  listUnavailable: "Não foi possível carregar os artigos agora. Tente novamente em instantes.",
+  articleTitle: "Artigo indisponível",
+  articleUnavailable: "Não foi possível carregar este artigo agora. Tente novamente em instantes.",
+};
+
+export const footerContent = {
+  tagline: "Sistemas, integrações e IA para empresas.",
+  markLabel: "Símbolo de Gleydson Santos",
+  navigationLabel: "Rodapé",
+  services: {
+    title: "Serviços",
+    links: ["Sistemas sob medida", "Integrações", "Painéis de gestão", "IA aplicada"].map(
+      (label) => ({ label, href: "/servicos" }),
+    ),
+  },
+  site: {
+    title: "Site",
+    // Portfólio entra depois de Competências quando houver projetos reais.
+    links: [
+      { label: "Competências", href: "/competencias" },
+      { label: "Sobre", href: "/sobre" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  recentPostsTitle: "Artigos recentes",
+  contactTitle: "Contato",
+  legalNotice: "Serviços prestados pela G Santos Tech.",
+  backToTop: "Voltar ao topo",
 };

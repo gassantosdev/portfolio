@@ -16,7 +16,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="relative z-20 mx-auto flex max-w-[1080px] items-center justify-between gap-x-2 px-6 py-3.5 lg:gap-x-8">
+    <header id="topo" className="relative z-20 mx-auto flex max-w-[1080px] items-center justify-between gap-x-2 px-6 py-3.5 lg:gap-x-8">
       <Link
         href="/"
         onClick={trackBrandClick}

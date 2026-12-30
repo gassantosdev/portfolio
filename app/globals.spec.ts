@@ -28,6 +28,7 @@ const colors = [
   ["on-action", "#0a1030", "#0a1030"],
   ["footer", "#0a1030", "#060a20"],
   ["on-footer", "#ffffff", "#ffffff"],
+  ["on-footer-muted", "#aeb7d9", "#aeb7d9"],
   ["brand-product", "#0a1030", "#ffffff"],
   ["brand-code-start", "#12d6e8", "#12d6e8"],
   ["brand-code-middle", "#3d8bff", "#3d8bff"],
