@@ -83,6 +83,17 @@ describe("texto do artigo", () => {
     expect(code).toEqual(["const total = 1;", "texto simples"]);
   });
 
+  it("rola o código longo ou em forma de tabela dentro do próprio bloco, também pelo teclado", () => {
+    const { container } = render(<PortableTextRenderer value={value} />);
+
+    const blocks = [...container.querySelectorAll("pre")];
+    expect(blocks).toHaveLength(2);
+    for (const element of blocks) {
+      expect(element.classList.contains("overflow-x-auto")).toBe(true);
+      expect(element.getAttribute("tabindex")).toBe("0");
+    }
+  });
+
   it("aninha lista dentro de lista", () => {
     const nested = [
       block("a", "Item de fora", { listItem: "bullet", level: 1 }),

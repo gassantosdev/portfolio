@@ -5,6 +5,7 @@ import { ArticleHeader } from "@/components/blog/ArticleHeader";
 import { ArticleShell } from "@/components/blog/ArticleShell";
 import { CommentList } from "@/components/blog/CommentList";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
+import { PostTags } from "@/components/blog/PostTags";
 
 // Sem Sanity no e2e, não há artigo publicado: os componentes reais são renderizados
 // aqui, com dados fictícios, e postos numa página do site para usar o CSS dele.
@@ -25,11 +26,11 @@ function renderLongWords() {
   const header = createElement(ArticleHeader, {
     title: longWord,
     excerpt: longWord,
-    tags: [longWord],
     publishedAt: createdAt,
     slug: "artigo-ficticio",
     speechText: "Texto fictício",
   });
+  const tags = createElement(PostTags, { tags: [longWord] });
   const body = createElement(PortableTextRenderer, {
     value: [
       {
@@ -48,7 +49,7 @@ function renderLongWords() {
     comments: [{ id: "2", author_name: longWord, body: longWord, created_at: createdAt }],
   });
 
-  return renderToStaticMarkup(createElement(ArticleShell, null, header, body, comments));
+  return renderToStaticMarkup(createElement(ArticleShell, null, header, body, tags, comments));
 }
 
 // Sem JavaScript, o React do site não desfaz o conteúdo inserido.

@@ -1,7 +1,6 @@
 "use client";
 
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 const LANGUAGE_MAP: Record<string, string> = {
   typescript: "typescript",
@@ -14,60 +13,36 @@ const LANGUAGE_MAP: Record<string, string> = {
   text: "text",
 };
 
-const codeTheme = {
-  ...oneDark,
-  'pre[class*="language-"]': {
-    ...oneDark['pre[class*="language-"]'],
-    margin: 0,
-    padding: "1.25rem",
-    background: "transparent",
-    overflow: "visible",
-  },
-  'code[class*="language-"]': {
-    ...oneDark['code[class*="language-"]'],
-    fontFamily: "var(--font-mono)",
-    fontSize: "0.875rem",
-    lineHeight: "1.625",
-    background: "transparent",
-  },
-  span: {
-    background: "transparent",
-  },
-};
+const preClassName =
+  "blog-code m-0 overflow-x-auto rounded-[18px] bg-bg-secondary p-5 font-mono text-[15px] leading-[1.7] focus-visible:outline-3 focus-visible:outline-accent sm:p-7";
 
 type CodeBlockProps = {
   code: string;
   language?: string;
 };
 
-export function CodeBlock({ code, language }: CodeBlockProps) {
-  const mapped = LANGUAGE_MAP[language ?? ""] ?? "javascript";
-  const isPlainText = mapped === "text";
+export function CodeBlock({ code, language = "" }: CodeBlockProps) {
+  const mapped = Object.hasOwn(LANGUAGE_MAP, language) ? LANGUAGE_MAP[language] : "text";
 
-  if (isPlainText) {
+  // Quem usa teclado precisa alcançar o bloco para rolar a linha longa: daí o tabIndex.
+  if (mapped === "text") {
     return (
-      <pre className="my-8 overflow-x-auto rounded-xl border border-glass-border bg-code-bg p-5 font-mono text-sm leading-relaxed text-code-text">
+      <pre tabIndex={0} className={preClassName}>
         <code>{code}</code>
       </pre>
     );
   }
 
   return (
-    <div className="blog-code-block my-8 overflow-x-auto rounded-xl border border-glass-border bg-code-bg">
-      <SyntaxHighlighter
-        language={mapped}
-        style={codeTheme}
-        showLineNumbers={false}
-        wrapLongLines={false}
-        customStyle={{
-          margin: 0,
-          padding: "1.25rem",
-          background: "transparent",
-          overflowX: "auto",
-        }}
-      >
-        {code}
-      </SyntaxHighlighter>
-    </div>
+    <SyntaxHighlighter
+      language={mapped}
+      useInlineStyles={false}
+      // Sem isto, a lib põe as cores do tema padrão dela no <code>.
+      codeTagProps={{ className: `language-${mapped}` }}
+      className={preClassName}
+      tabIndex={0}
+    >
+      {code}
+    </SyntaxHighlighter>
   );
 }

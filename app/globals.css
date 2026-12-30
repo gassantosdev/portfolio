@@ -37,9 +37,10 @@
   --color-admin: #8a5300;
   --color-admin-muted: color-mix(in srgb, var(--color-admin) 10%, transparent);
   --color-admin-border: color-mix(in srgb, var(--color-admin) 40%, transparent);
-  /* O bloco de código fica escuro nos dois temas, por causa das cores da sintaxe. */
-  --color-code-bg: #121a42;
-  --color-code-text: #f5f7fc;
+  /* Sintaxe do código no artigo, sobre bg-secondary. */
+  --color-syntax-string: #0f6b3a;
+  --color-syntax-number: #9a4a00;
+  --color-syntax-function: #6b2fd6;
 
   --font-display: var(--font-sora), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
@@ -72,6 +73,9 @@
   --color-mesh: #9db2ff;
   --color-danger: #fca5a5;
   --color-admin: #fcd34d;
+  --color-syntax-string: #86efac;
+  --color-syntax-number: #fdba74;
+  --color-syntax-function: #d8b4fe;
 }
 
 @layer base {
@@ -232,6 +236,39 @@ body {
   transition: color 0.2s ease;
 }
 
-.blog-code-block span {
-  background: transparent !important;
+/* Cores por classe do Prism, para o código acompanhar o tema. */
+.blog-code {
+  color: var(--color-text-primary);
+}
+
+.blog-code .token.comment,
+.blog-code .token.prolog,
+.blog-code .token.cdata {
+  color: var(--color-text-secondary);
+}
+
+.blog-code .token.keyword,
+.blog-code .token.tag,
+.blog-code .token.selector {
+  color: var(--color-accent);
+}
+
+.blog-code .token.string,
+.blog-code .token.char,
+.blog-code .token.attr-value,
+.blog-code .token.regex {
+  color: var(--color-syntax-string);
+}
+
+.blog-code .token.number,
+.blog-code .token.boolean,
+.blog-code .token.constant,
+.blog-code .token.variable {
+  color: var(--color-syntax-number);
+}
+
+.blog-code .token.function,
+.blog-code .token.class-name,
+.blog-code .token.property {
+  color: var(--color-syntax-function);
 }

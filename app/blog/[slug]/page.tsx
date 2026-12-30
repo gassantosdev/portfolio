@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BackToBlogLink } from "@/components/blog/BackToBlogLink";
+import { PostTags } from "@/components/blog/PostTags";
 import { notFound } from "next/navigation";
 import { ArticleHeader } from "@/components/blog/ArticleHeader";
 import { ArticleShell } from "@/components/blog/ArticleShell";
@@ -75,7 +75,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     return (
       <ArticleShell>
         <BackToBlogLink />
-        <h1 className="my-6 font-display text-3xl">{blogFallbackContent.articleTitle}</h1>
+        <h1 className="font-display my-6 text-[clamp(34px,4.6vw,54px)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          {blogFallbackContent.articleTitle}
+        </h1>
         <BlogNotice message={blogFallbackContent.articleUnavailable} />
       </ArticleShell>
     );
@@ -105,28 +107,18 @@ export default async function BlogPostPage({ params }: PageProps) {
       <ArticleHeader
         title={post.title}
         excerpt={post.excerpt}
-        tags={post.tags}
         publishedAt={post.publishedAt}
+        topic={post.topic}
+        cover={imageUrl ? { src: imageUrl, alt: heroAlt } : undefined}
         slug={post.slug}
         speechText={speechText}
       />
 
-      {imageUrl && (
-        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl">
-          <Image
-            src={imageUrl}
-            alt={heroAlt}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-          />
-        </div>
-      )}
-
-      <div className="mt-12">
+      <div className="flex flex-col gap-[22px] text-[19px] leading-[1.7]">
         <PortableTextRenderer value={post.body} />
       </div>
+
+      <PostTags tags={post.tags} />
 
       {post.references && post.references.length > 0 && (
         <PostReferences references={post.references} />

@@ -42,6 +42,21 @@ const colors = [
   ["phase-7", "#2350f5", "#4f78ff"],
 ];
 
+/** Contraste da WCAG entre duas cores #rrggbb. */
+function contrast(first: string, second: string) {
+  const [high, low] = [first, second]
+    .map((color) => {
+      const [red, green, blue] = [1, 3, 5].map((start) => {
+        const channel = parseInt(color.slice(start, start + 2), 16) / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    })
+    .sort((a, b) => b - a);
+
+  return (high + 0.05) / (low + 0.05);
+}
+
 describe("tokens de cor", () => {
   it.each(colors)("%s no tema claro e no escuro", (token, lightColor, darkColor) => {
     expect(light[`--color-${token}`]?.toLowerCase()).toBe(lightColor);
@@ -53,6 +68,26 @@ describe("tokens de cor", () => {
     expect(light["--color-mesh"]).toBeDefined();
     expect(dark["--color-mesh"]).toBeDefined();
     expect(dark["--color-mesh"]).not.toBe(light["--color-mesh"]);
+  });
+
+  const syntaxTokens = [
+    "text-primary",
+    "text-secondary",
+    "accent",
+    "syntax-string",
+    "syntax-number",
+    "syntax-function",
+  ];
+
+  it.each(syntaxTokens)("o código usa %s, que muda com o tema e tem contraste AA", (token) => {
+    const name = `--color-${token}`;
+
+    expect(css).toMatch(new RegExp(`\\.blog-code[^{}]*\\{\\s*color: var\\(${name}\\)`));
+    expect(dark[name]).toBeDefined();
+    expect(dark[name]).not.toBe(light[name]);
+    for (const theme of [light, dark]) {
+      expect(contrast(theme[name], theme["--color-bg-secondary"])).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it("usa Sora nos títulos, Hanken Grotesk no texto e a mono do sistema no código", () => {

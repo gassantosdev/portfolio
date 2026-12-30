@@ -34,9 +34,28 @@ describe("bloco de código", () => {
   });
 
   it.each([undefined, "", "cobol", "constructor", "__proto__"])(
-    "não derruba a página com a linguagem %j",
+    "mostra como texto a linguagem %j",
     (language) => {
-      expect(renderCode("const total = 1;", language)?.textContent).toBe("const total = 1;");
+      const code = renderCode("const total = 1;", language);
+
+      expect(code?.textContent).toBe("const total = 1;");
+      expect(code?.querySelector("span")).toBeNull();
     },
   );
+
+  // Cor fixa no elemento não mudaria com o tema: ela vem das classes, em app/globals.css.
+  it.each(samples)("deixa as cores do código em %s para o tema", (language, code) => {
+    const container = renderCode(code, language)?.closest("pre")?.parentElement;
+    const styled = [...(container?.querySelectorAll<HTMLElement>("[style]") ?? [])];
+
+    expect(container?.querySelector("pre.blog-code")).not.toBeNull();
+    expect(styled.filter((element) => element.style.color || element.style.background)).toEqual([]);
+  });
+
+  it("marca os trechos para o tema colorir", () => {
+    const code = renderCode('const nome = "x";', "typescript");
+
+    expect(code?.querySelector(".token.keyword")?.textContent).toBe("const");
+    expect(code?.querySelector(".token.string")?.textContent).toBe('"x"');
+  });
 });

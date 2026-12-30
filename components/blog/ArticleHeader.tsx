@@ -1,55 +1,57 @@
+import Image from "next/image";
 import { ArticleSpeechPlayer } from "@/components/blog/ArticleSpeechPlayer";
+import { formatPostDateShort } from "@/lib/blog/format";
+import type { PostTopic } from "@/lib/blog/topics";
 
 type ArticleHeaderProps = {
   title: string;
   excerpt?: string | null;
-  tags?: string[] | null;
   publishedAt: string;
+  topic?: PostTopic;
+  cover?: { src: string; alt: string };
   slug: string;
   speechText: string;
 };
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(new Date(date));
-}
-
 export function ArticleHeader({
   title,
   excerpt,
-  tags,
   publishedAt,
+  topic,
+  cover,
   slug,
   speechText,
 }: ArticleHeaderProps) {
   return (
     <header>
-      <div className="flex items-center justify-between gap-4">
-        <time dateTime={publishedAt} className="font-mono text-xs tracking-widest text-accent uppercase">
-          {formatDate(publishedAt)}
-        </time>
-
-        <ArticleSpeechPlayer text={speechText} postSlug={slug} postTitle={title} />
-      </div>
-
-      <h1 className="font-display mt-4 text-4xl font-bold tracking-tight text-text-primary md:text-5xl lg:text-6xl">
+      <h1 className="font-display m-0 text-[clamp(34px,4.6vw,54px)] leading-[1.12] font-semibold tracking-[-0.04em] text-balance">
         {title}
       </h1>
 
-      {excerpt && (
-        <p className="mt-5 text-lg leading-relaxed text-text-secondary md:text-xl">{excerpt}</p>
-      )}
+      {excerpt && <p className="mt-5 text-[22px] leading-normal text-text-secondary">{excerpt}</p>}
 
-      {tags && tags.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <li
-              key={tag}
-              className="font-mono max-w-full rounded-full border border-glass-border px-2.5 py-1 text-[10px] tracking-widest text-text-secondary uppercase"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
+      <div className="mt-7 mb-14 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <ArticleSpeechPlayer text={speechText} postSlug={slug} postTitle={title} />
+
+        {publishedAt && (
+          <p className="text-text-secondary">
+            <time dateTime={publishedAt}>{formatPostDateShort(publishedAt).toLowerCase()}</time>
+            {topic && `, ${topic}`}
+          </p>
+        )}
+      </div>
+
+      {cover && (
+        <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-[28px]">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            className="object-cover"
+            priority
+            sizes="(max-width: 768px) 100vw, 720px"
+          />
+        </div>
       )}
     </header>
   );
