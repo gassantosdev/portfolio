@@ -5,7 +5,9 @@ import { captureButtonClick } from "@/lib/analytics/track";
 
 const route = vi.hoisted(() => ({ pathname: "/" }));
 
-vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
+// O menu com projetos tem teste próprio: aqui a lista fica vazia, qualquer que seja a publicada.
+vi.mock("@/lib/projects", () => ({ projects: [] }));
+vi.mock("next/navigation",() => ({ usePathname: () => route.pathname }));
 vi.mock("@/lib/analytics/track", () => ({ captureButtonClick: vi.fn() }));
 
 const menu = () => within(screen.getByRole("navigation", { name: "Principal" }));

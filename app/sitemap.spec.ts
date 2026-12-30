@@ -4,6 +4,8 @@ import sitemap from "@/app/sitemap";
 const getPostsForSitemap = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/sanity/fetch", () => ({ getPostsForSitemap }));
+// O portfólio no sitemap tem teste próprio: aqui a lista de projetos fica vazia.
+vi.mock("@/lib/projects", () => ({ projects: [] }));
 
 const site = "https://gsantos.dev.br";
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/content";
+import { projects } from "@/lib/projects";
 import { getPostsForSitemap } from "@/lib/sanity/fetch";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.7,
   }));
+
+  // Sem projetos, /portfolio responde 404 e fica fora do sitemap.
+  const portfolioEntries: MetadataRoute.Sitemap =
+    projects.length > 0
+      ? [
+          {
+            url: `${siteConfig.url}/portfolio`,
+            lastModified: new Date(),
+            changeFrequency: "monthly",
+            priority: 0.8,
+          },
+        ]
+      : [];
 
   return [
     {
@@ -31,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...portfolioEntries,
     {
       url: `${siteConfig.url}/sobre`,
       lastModified: new Date(),

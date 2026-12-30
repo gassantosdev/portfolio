@@ -2,7 +2,10 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
-const footer = () => within(screen.getByRole("contentinfo"));
+// O rodapé com projetos tem teste próprio: aqui a lista fica vazia, qualquer que seja a publicada.
+vi.mock("@/lib/projects", () => ({ projects: [] }));
+
+const footer = ()=> within(screen.getByRole("contentinfo"));
 
 const column = (title: string) => {
   const heading = footer().getByRole("heading", { level: 2, name: title });

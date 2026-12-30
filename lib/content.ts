@@ -1,3 +1,4 @@
+import { projects } from "@/lib/projects";
 import { services } from "@/lib/services-content";
 
 export const siteConfig = {
@@ -12,10 +13,14 @@ export const siteConfig = {
 
 export type NavItem = { label: string; href: string };
 
-// Portfólio entra depois de Competências quando houver projetos reais.
+// Sem projetos, a página não existe: o menu e o rodapé não levam a ela.
+const portfolioLinks: NavItem[] =
+  projects.length > 0 ? [{ label: "Portfólio", href: "/portfolio" }] : [];
+
 export const navigation: NavItem[] = [
   { label: "Serviços", href: "/servicos" },
   { label: "Competências", href: "/competencias" },
+  ...portfolioLinks,
   { label: "Sobre", href: "/sobre" },
   { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
@@ -127,6 +132,24 @@ export const projectsContent = {
   link: { label: "Ver os projetos em detalhe", href: "/portfolio" },
 };
 
+export const portfolioPageContent = {
+  title: "Portfólio",
+  description: "O problema de partida, o produto construído e o que mudou depois dele.",
+  listLabel: "Projetos",
+  fields: {
+    product: "Produto",
+    goal: "Objetivo",
+    technologies: "Tecnologias",
+    result: "Resultado",
+  },
+  navigationLabel: "Páginas do portfólio",
+  previous: "Página anterior",
+  next: "Próxima página",
+  page: (number: number) => `Página ${number}`,
+  position: (from: number, to: number, total: number) =>
+    from === to ? `Projeto ${from} de ${total}` : `Projetos ${from} a ${to} de ${total}`,
+};
+
 export const recentArticlesContent = {
   title: "Artigos recentes",
   link: { label: "Ir para o blog", href: "/blog" },
@@ -165,9 +188,9 @@ export const footerContent = {
   },
   site: {
     title: "Site",
-    // Portfólio entra depois de Competências quando houver projetos reais.
     links: [
       { label: "Competências", href: "/competencias" },
+      ...portfolioLinks,
       { label: "Sobre", href: "/sobre" },
       { label: "Blog", href: "/blog" },
     ],

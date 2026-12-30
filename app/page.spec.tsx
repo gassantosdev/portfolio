@@ -9,17 +9,14 @@ vi.mock("@/lib/analytics/track", () => ({ captureButtonClick: vi.fn(), captureSe
 // A leitura dos posts é assíncrona e tem teste próprio.
 vi.mock("@/components/home/RecentArticles", () => ({ RecentArticles: () => null }));
 
-// Sem substituto, o início lê a lista publicada.
-const fictitious = vi.hoisted(() => ({ projects: null as Project[] | null }));
+// A lista é sempre fictícia: publicar um projeto não muda o resultado destes testes.
+const fictitious = vi.hoisted(() => ({ projects: [] as Project[] }));
 
-vi.mock("@/lib/projects", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/projects")>();
-  return {
-    get projects() {
-      return fictitious.projects ?? actual.projects;
-    },
-  };
-});
+vi.mock("@/lib/projects", () => ({
+  get projects() {
+    return fictitious.projects;
+  },
+}));
 
 const root = process.cwd();
 
@@ -45,7 +42,7 @@ describe("página inicial", () => {
   });
 
   afterEach(() => {
-    fictitious.projects = null;
+    fictitious.projects = [];
     cleanup();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
