@@ -22,7 +22,7 @@ describe("cliente do PostHog", () => {
   it.each([
     ["", "https://us.i.posthog.com"],
     ["https://ph.exemplo.test", "https://ph.exemplo.test"],
-  ])("inicia uma vez, com as opções de sempre (host %j)", async (host, apiHost) => {
+  ])("inicia uma vez, sem cookies nem capturas extras (host %j)", async (host, apiHost) => {
     const { captureSafe } = await loadClient("chave-ficticia", host);
 
     captureSafe("evento_um", { valor: 1 });
@@ -39,6 +39,13 @@ describe("cliente do PostHog", () => {
         capture_pageview: false,
         capture_pageleave: true,
         autocapture: false,
+        cookieless_mode: "always",
+        disable_session_recording: true,
+        capture_heatmaps: false,
+        capture_dead_clicks: false,
+        capture_exceptions: false,
+        capture_performance: false,
+        disable_surveys: true,
       },
     ]);
   });

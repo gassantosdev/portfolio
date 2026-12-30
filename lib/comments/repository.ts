@@ -30,6 +30,11 @@ export async function insertPendingComment(comment: NewComment): Promise<Comment
   return withIsoDates(row);
 }
 
+export async function clearIpHashesBefore(date: string): Promise<void> {
+  const sql = getDatabase();
+  await sql`update comments set ip_hash = null where ip_hash is not null and created_at < ${date}`;
+}
+
 /** `error` nulo quer dizer que o aviso foi enviado. */
 export async function saveNotificationResult(id: string, error: string | null): Promise<void> {
   const sql = getDatabase();

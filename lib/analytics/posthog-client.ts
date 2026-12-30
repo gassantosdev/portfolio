@@ -1,4 +1,6 @@
-type PostHogClient = typeof import("posthog-js").default;
+import { clearStoredAnalyticsData } from "@/lib/analytics/clear-stored-data";
+
+type PostHogClient =typeof import("posthog-js").default;
 
 let loadPromise: Promise<PostHogClient | null> | null = null;
 let initAttempted = false;
@@ -25,6 +27,8 @@ function loadPostHog(): Promise<PostHogClient | null> {
   }
 
   if (!loadPromise) {
+    // Antes do import: vale mesmo que um bloqueador impeça a lib de carregar.
+    clearStoredAnalyticsData(process.env.NEXT_PUBLIC_POSTHOG_KEY!);
     loadPromise = import("posthog-js")
       .then(({ default: posthog }) => {
         if (!initAttempted) {
@@ -37,6 +41,14 @@ function loadPostHog(): Promise<PostHogClient | null> {
               capture_pageview: false,
               capture_pageleave: true,
               autocapture: false,
+              // O aviso de privacidade promete isto: fixo no código para o painel não ligar.
+              cookieless_mode: "always",
+              disable_session_recording: true,
+              capture_heatmaps: false,
+              capture_dead_clicks: false,
+              capture_exceptions: false,
+              capture_performance: false,
+              disable_surveys: true,
             });
           } catch {
             return null;
