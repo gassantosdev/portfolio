@@ -38,6 +38,31 @@ test("cada serviço do início leva ao seu bloco", async ({ page }) => {
   }
 });
 
+test("as perguntas frequentes abrem uma de cada vez, por clique e por teclado", async ({ page }) => {
+  await page.goto("/servicos");
+  const questions = page.getByRole("region", { name: "Perguntas frequentes" }).locator("details");
+  const openQuestions = () =>
+    questions.evaluateAll((items) => items.flatMap((item, index) => ((item as HTMLDetailsElement).open ? [index] : [])));
+
+  expect(await openQuestions()).toEqual([0]);
+  await expect(questions.nth(0).locator("p")).toBeVisible();
+  await expect(questions.nth(1).locator("p")).toBeHidden();
+  expect((await questions.nth(1).locator("summary").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  await questions.nth(1).locator("summary").click();
+  await expect(questions.nth(1).locator("p")).toBeVisible();
+  expect(await openQuestions()).toEqual([1]);
+
+  await questions.nth(3).locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(questions.nth(3).locator("p")).toBeVisible();
+  expect(await openQuestions()).toEqual([3]);
+
+  await page.keyboard.press("Enter");
+  await expect(questions.nth(3).locator("p")).toBeHidden();
+  expect(await openQuestions()).toEqual([]);
+});
+
 for (const width of [320, 360]) {
   test(`em ${width} px, /servicos não tem rolagem lateral`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });

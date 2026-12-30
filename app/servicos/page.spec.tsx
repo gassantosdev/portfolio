@@ -162,13 +162,20 @@ describe("página de serviços", () => {
     ]);
   });
 
-  it("responde às perguntas frequentes, com a resposta sempre à vista", () => {
+  it("responde às perguntas frequentes em um acordeão que começa no primeiro item", () => {
     render(<ServicesPage />);
 
     const region = screen.getByRole("region", { name: "Perguntas frequentes" });
-    const shown = within(region)
-      .getAllByRole("heading", { level: 3 })
-      .map((question) => [question.textContent, question.nextElementSibling?.textContent]);
+    const items = [...region.querySelectorAll("details")];
+    // A resposta fechada continua no HTML, onde buscadores e IAs a leem.
+    const shown = items.map((item) => [
+      item.querySelector("summary h3")?.textContent,
+      item.querySelector("summary + p")?.textContent,
+    ]);
+
+    expect(items.map((item) => item.open)).toEqual([true, false, false, false, false]);
+    // O mesmo nome em todos faz o navegador fechar os demais ao abrir um.
+    expect(new Set(items.map((item) => item.getAttribute("name")))).toEqual(new Set(["perguntas"]));
 
     expect(shown).toEqual([
       [
