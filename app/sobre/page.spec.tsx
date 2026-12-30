@@ -7,7 +7,7 @@ const findAboutPhoto = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/about-photo", () => ({ findAboutPhoto }));
 
 const opening =
-  "Desenvolvedor de software com início no frontend, em React, e evolução para APIs, dados e arquitetura.";
+  "Desenvolvedor de software com mais de 5 anos de experiência, do frontend em React a APIs, dados e arquitetura, com atuação também como líder técnico.";
 
 function readRows(name: string) {
   const region = screen.getByRole("region", { name });

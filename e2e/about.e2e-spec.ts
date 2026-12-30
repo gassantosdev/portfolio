@@ -3,7 +3,7 @@ import { findSeriousViolations } from "./support/a11y";
 
 const site = "https://gsantos.dev.br";
 const description =
-  "Desenvolvedor de software com início no frontend, em React, e evolução para APIs, dados e arquitetura.";
+  "Desenvolvedor de software com mais de 5 anos de experiência, do frontend em React a APIs, dados e arquitetura, com atuação também como líder técnico.";
 
 test("/sobre publica título, descrição, canônico e entra no sitemap", async ({ page, request }) => {
   await page.goto("/sobre");
