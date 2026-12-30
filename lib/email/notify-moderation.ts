@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/content";
+import { escapeHtml } from "@/lib/moderation/html";
 import { createModerationToken } from "@/lib/moderation/tokens";
 import type { Comment } from "@/lib/comments/types";
 import { Resend } from "resend";
@@ -7,15 +8,6 @@ function getResend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null;
   return new Resend(apiKey);
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }
 
 export async function notifyModeration(comment: Comment): Promise<{

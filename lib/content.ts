@@ -155,6 +155,22 @@ export const recentArticlesContent = {
   link: { label: "Ir para o blog", href: "/blog" },
 };
 
+export const errorPagesContent = {
+  notFound: {
+    title: "Página não encontrada",
+    description: "O endereço pode ter mudado ou não existir mais.",
+  },
+  failure: {
+    title: "Algo deu errado",
+    description: "Tente de novo em alguns instantes.",
+    retry: "Tentar de novo",
+  },
+  links: [
+    { label: "Ir para o início", href: "/" },
+    { label: "Ir para o blog", href: "/blog" },
+  ],
+};
+
 export const contactContent = {
   label: "Contato",
   title: "Contato para projetos",
