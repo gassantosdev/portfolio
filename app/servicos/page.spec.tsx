@@ -145,7 +145,7 @@ describe("página de serviços", () => {
       ]);
 
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(
-      [...services.map(({ name }) => name), "Etapas de um projeto"],
+      [...services.map(({ name }) => name), "Etapas de um projeto", "Perguntas frequentes"],
     );
     expect(list.tagName).toBe("OL");
     expect(steps).toEqual([
@@ -158,6 +158,38 @@ describe("página de serviços", () => {
       [
         "Publicação",
         "Entrada em produção, acompanhamento do uso e comparação com o ponto de partida.",
+      ],
+    ]);
+  });
+
+  it("responde às perguntas frequentes, com a resposta sempre à vista", () => {
+    render(<ServicesPage />);
+
+    const region = screen.getByRole("region", { name: "Perguntas frequentes" });
+    const shown = within(region)
+      .getAllByRole("heading", { level: 3 })
+      .map((question) => [question.textContent, question.nextElementSibling?.textContent]);
+
+    expect(shown).toEqual([
+      [
+        "Quanto custa um sistema sob medida?",
+        "O valor depende do escopo: complexidade das regras, integrações, requisitos técnicos e infraestrutura necessária. Depois do diagnóstico, você recebe uma proposta com entregas, prazo e valor por escrito, incluindo o que fica de fora.",
+      ],
+      [
+        "Quanto tempo leva um projeto?",
+        "O prazo depende do escopo e é definido na proposta. Um projeto típico resolve um processo de uma área da empresa, com acesso por perfil, uma ou duas integrações e um painel de acompanhamento. Projetos maiores são divididos em etapas, cada uma com entrega utilizável.",
+      ],
+      [
+        "Você atende empresas de outras cidades?",
+        "Sim. O atendimento é a distância, para empresas de todo o Brasil.",
+      ],
+      [
+        "O que acontece depois da entrega?",
+        "Cada projeto tem um período de validação, definido na proposta, em que você testa o sistema e os ajustes do que foi combinado estão incluídos. Depois dele, melhorias e novas demandas são orçadas à parte.",
+      ],
+      [
+        "O código e os dados ficam com a empresa?",
+        "Sim. O código desenvolvido para o projeto e os dados são da sua empresa. Os custos para manter o sistema no ar, como hospedagem e serviços de terceiros, também ficam com ela.",
       ],
     ]);
   });

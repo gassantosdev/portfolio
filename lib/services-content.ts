@@ -127,3 +127,35 @@ export const projectStepsContent = {
     },
   ],
 };
+
+export const questionsContent = {
+  id: "perguntas",
+  title: "Perguntas frequentes",
+  items: [
+    {
+      question: "Quanto custa um sistema sob medida?",
+      answer:
+        "O valor depende do escopo: complexidade das regras, integrações, requisitos técnicos e infraestrutura necessária. Depois do diagnóstico, você recebe uma proposta com entregas, prazo e valor por escrito, incluindo o que fica de fora.",
+    },
+    {
+      question: "Quanto tempo leva um projeto?",
+      answer:
+        "O prazo depende do escopo e é definido na proposta. Um projeto típico resolve um processo de uma área da empresa, com acesso por perfil, uma ou duas integrações e um painel de acompanhamento. Projetos maiores são divididos em etapas, cada uma com entrega utilizável.",
+    },
+    {
+      question: "Você atende empresas de outras cidades?",
+      answer:
+        "Sim. O atendimento é a distância, para empresas de todo o Brasil.",
+    },
+    {
+      question: "O que acontece depois da entrega?",
+      answer:
+        "Cada projeto tem um período de validação, definido na proposta, em que você testa o sistema e os ajustes do que foi combinado estão incluídos. Depois dele, melhorias e novas demandas são orçadas à parte.",
+    },
+    {
+      question: "O código e os dados ficam com a empresa?",
+      answer:
+        "Sim. O código desenvolvido para o projeto e os dados são da sua empresa. Os custos para manter o sistema no ar, como hospedagem e serviços de terceiros, também ficam com ela.",
+    },
+  ],
+};

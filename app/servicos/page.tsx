@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProjectSteps } from "@/components/services/ProjectSteps";
+import { Questions } from "@/components/services/Questions";
 import { ServiceBlock } from "@/components/services/ServiceBlock";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-import { servicesData } from "@/lib/seo/structured-data";
+import { questionsData, servicesData } from "@/lib/seo/structured-data";
 import { seoContent } from "@/lib/seo-content";
 import { services, servicesPageContent } from "@/lib/services-content";
 
@@ -28,7 +29,9 @@ export default function ServicesPage() {
       ))}
 
       <ProjectSteps />
+      <Questions />
       <JsonLd data={servicesData()} />
+      <JsonLd data={questionsData()} />
     </>
   );
 }

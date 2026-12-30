@@ -1,7 +1,7 @@
 import { companyContent, contactContent, siteConfig } from "@/lib/content";
 import type { Post } from "@/lib/sanity/types";
 import { seoContent } from "@/lib/seo-content";
-import { services } from "@/lib/services-content";
+import { questionsContent, services } from "@/lib/services-content";
 
 const CONTEXT = "https://schema.org";
 const LANGUAGE = "pt-BR";
@@ -50,6 +50,22 @@ export function servicesData() {
       provider: companyReference,
     })),
   };
+}
+
+/** As perguntas frequentes de /servicos. */
+export function questionsData() {
+  const page = {
+    "@type": "FAQPage",
+    url: `${siteConfig.url}/servicos#${questionsContent.id}`,
+    inLanguage: LANGUAGE,
+    mainEntity: questionsContent.items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+
+  return { "@context": CONTEXT, "@graph": [page] as const };
 }
 
 type ArticlePost = Pick<Post, "title" | "slug" | "publishedAt" | "excerpt" | "topic" | "tags">;

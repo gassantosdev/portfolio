@@ -1,7 +1,7 @@
 type SplitSectionProps = {
   id: string;
   title: string;
-  summary: string;
+  summary?: string;
   children: React.ReactNode;
 };
 
@@ -19,7 +19,7 @@ export function SplitSection({ id, title, summary, children }: SplitSectionProps
           </h2>
         </div>
         <div className="min-w-0 lg:flex-[2_1_520px]">
-          <p className="m-0 mb-9 text-[22px] leading-normal text-pretty">{summary}</p>
+          {summary && <p className="m-0 mb-9 text-[22px] leading-normal text-pretty">{summary}</p>}
           {children}
         </div>
       </div>

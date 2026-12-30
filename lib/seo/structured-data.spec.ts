@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { articleData, serializeData, servicesData, siteData } from "@/lib/seo/structured-data";
+import { articleData, questionsData, serializeData, servicesData, siteData } from "@/lib/seo/structured-data";
 import { footerContent } from "@/lib/content";
-import { services } from "@/lib/services-content";
+import { questionsContent, services } from "@/lib/services-content";
 
 const site = "https://gsantos.dev.br";
 
@@ -36,6 +36,15 @@ describe("dados estruturados", () => {
   it("descrevem cada serviço da página, com o endereço do bloco", () => {
     expect(servicesData()["@graph"].map(({ name, description, url }) => [name, description, url])).toEqual(
       services.map(({ id, name, summary }) => [name, summary, `${site}/servicos#${id}`]),
+    );
+  });
+
+  it("trazem as mesmas perguntas e respostas da página", () => {
+    const [page] = questionsData()["@graph"];
+
+    expect(page["@type"]).toBe("FAQPage");
+    expect(page.mainEntity.map(({ name, acceptedAnswer }) => ({ question: name, answer: acceptedAnswer.text }))).toEqual(
+      questionsContent.items,
     );
   });
 
