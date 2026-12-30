@@ -32,11 +32,11 @@ export const experienceContent: { id: string; title: string; entries: TimelineEn
   id: "experiencia",
   title: "Experiência",
   entries: [
-    { period: "Desde 2026", title: "Backend", place: "Trino Pagamentos" },
-    { period: "2025 a 2026", title: "Full-stack", place: "AutoInsp" },
-    { period: "2025", title: "Backend", place: "MB Labs" },
-    { period: "2022 a 2026", title: "Full-stack e Tech Lead", place: "Trinus Co" },
-    { period: "2021 a 2022", title: "React", place: "Confi" },
+    { period: "Desde 08/2026", title: "Backend", place: "Trino Pagamentos" },
+    { period: "10/2025 a 02/2026", title: "Full-stack", place: "AutoInsp" },
+    { period: "04/2025 a 08/2025", title: "Backend", place: "MB Labs" },
+    { period: "06/2022 a 06/2026", title: "Full-stack e Tech Lead", place: "Trinus Co" },
+    { period: "08/2021 a 05/2022", title: "React", place: "Confi" },
   ],
 };
 

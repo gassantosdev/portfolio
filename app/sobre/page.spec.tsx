@@ -68,11 +68,11 @@ describe("página sobre", () => {
     render(<AboutPage />);
 
     expect(readRows("Experiência")).toEqual([
-      ["Desde 2026", "Backend, Trino Pagamentos"],
-      ["2025 a 2026", "Full-stack, AutoInsp"],
-      ["2025", "Backend, MB Labs"],
-      ["2022 a 2026", "Full-stack e Tech Lead, Trinus Co"],
-      ["2021 a 2022", "React, Confi"],
+      ["Desde 08/2026", "Backend, Trino Pagamentos"],
+      ["10/2025 a 02/2026", "Full-stack, AutoInsp"],
+      ["04/2025 a 08/2025", "Backend, MB Labs"],
+      ["06/2022 a 06/2026", "Full-stack e Tech Lead, Trinus Co"],
+      ["08/2021 a 05/2022", "React, Confi"],
     ]);
   });
 

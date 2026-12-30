@@ -15,7 +15,7 @@ export function Timeline({ id, title, entries }: TimelineProps) {
         <ul className="m-0 flex min-w-0 list-none flex-col gap-3.5 p-0 lg:flex-[2_1_520px]">
           {entries.map((entry) => (
             <li key={`${entry.period} ${entry.place}`} className="sm:flex sm:gap-8">
-              <span className="block text-text-secondary sm:w-[120px] sm:flex-none">
+              <span className="block text-text-secondary sm:w-[180px] sm:flex-none">
                 {entry.period}
               </span>
               <span className="block min-w-0 sm:flex-1">
