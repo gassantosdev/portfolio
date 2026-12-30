@@ -233,6 +233,7 @@ export const commentsContent = {
   anonymous: "Anônimo",
   expand: "Expandir comentário",
   collapse: "Recolher comentário",
+  privacyLink: { label: "Aviso de privacidade", href: "/privacidade" },
 };
 
 export const footerContent = {
@@ -250,6 +251,7 @@ export const footerContent = {
       ...portfolioLinks,
       { label: "Sobre", href: "/sobre" },
       { label: "Blog", href: "/blog" },
+      { label: "Privacidade", href: "/privacidade" },
     ],
   },
   recentPostsTitle: "Artigos recentes",

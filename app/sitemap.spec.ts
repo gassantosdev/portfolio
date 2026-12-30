@@ -38,6 +38,12 @@ describe("sitemap", () => {
         priority: 0.8,
       },
       {
+        url: `${site}/privacidade`,
+        lastModified: new Date("2026-12-30"),
+        changeFrequency: "yearly",
+        priority: 0.3,
+      },
+      {
         url: `${site}/blog`,
         lastModified: new Date("2030-02-01T12:00:00Z"),
         changeFrequency: "weekly",
@@ -60,6 +66,7 @@ describe("sitemap", () => {
       `${site}/servicos`,
       `${site}/competencias`,
       `${site}/sobre`,
+      `${site}/privacidade`,
       `${site}/blog`,
     ]);
   });
