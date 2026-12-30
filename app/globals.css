@@ -1,21 +1,92 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-primary: #050508;
-  --color-bg-secondary: #0a0f1a;
-  --color-accent: #00d4ff;
-  --color-accent-secondary: #8b5cf6;
-  --color-text-primary: #e2e8f0;
-  --color-text-secondary: #94a3b8;
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-glass-bg: rgba(255, 255, 255, 0.05);
-  --color-admin: #fcd34d;
-  --color-admin-muted: rgba(252, 211, 77, 0.12);
-  --color-admin-border: rgba(252, 211, 77, 0.35);
+/* O tema é o atributo data-theme do <html>, aplicado por lib/theme.ts. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+/* Tema claro. "static" mantém todos os tokens, mesmo os ainda sem uso. */
+@theme static {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f7fc;
+  --color-bg-control: #eff2fa;
+  --color-text-primary: #0a1030;
+  --color-text-secondary: #505a85;
+  --color-accent: #2350f5;
+  --color-disabled: #8791b8;
+  --color-field: #8791b8;
+  --color-action: #ff8a1f;
+  --color-on-action: #0a1030;
+  --color-footer: #0a1030;
+  --color-on-footer: #ffffff;
+  --color-on-footer-muted: #aeb7d9;
+  --color-brand-product: #0a1030;
+  --color-brand-code-start: #12d6e8;
+  --color-brand-code-middle: #3d8bff;
+  --color-brand-code-end: #7a3df5;
+  --color-phase-1: #0a1030;
+  --color-phase-2: #0e1b51;
+  --color-phase-3: #122572;
+  --color-phase-4: #163092;
+  --color-phase-5: #1b3bb3;
+  --color-phase-6: #1f45d4;
+  --color-phase-7: #2350f5;
+  /* Linhas da malha da hero; a opacidade vem das classes de WindMesh. */
+  --color-mesh: #2350f5;
+
+  --color-divider: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  --color-danger: #b42318;
+  /* Sintaxe do código no artigo, sobre bg-secondary. */
+  --color-syntax-string: #0f6b3a;
+  --color-syntax-number: #9a4a00;
+  --color-syntax-function: #6b2fd6;
+
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-primary: #0a1030;
+  --color-bg-secondary: #121a42;
+  --color-bg-control: #1b2555;
+  --color-text-primary: #f5f7fc;
+  --color-text-secondary: #aeb7d9;
+  --color-accent: #9db2ff;
+  --color-disabled: #5e6994;
+  --color-footer: #060a20;
+  --color-brand-product: #ffffff;
+  --color-phase-1: #dce4ff;
+  --color-phase-2: #c6d3ff;
+  --color-phase-3: #afc1ff;
+  --color-phase-4: #98afff;
+  --color-phase-5: #809cff;
+  --color-phase-6: #688aff;
+  --color-phase-7: #4f78ff;
+  --color-mesh: #9db2ff;
+  --color-danger: #fca5a5;
+  --color-syntax-string: #86efac;
+  --color-syntax-number: #fdba74;
+  --color-syntax-function: #d8b4fe;
+}
+
+/* A malha da hero some para a esquerda e, em curva suave, perto do fim da seção. */
+@utility mesh-fade {
+  mask-image:
+    linear-gradient(to right, transparent, black),
+    linear-gradient(
+      to bottom,
+      black 55%,
+      rgb(0 0 0 / 84%) 66.25%,
+      rgb(0 0 0 / 50%) 77.5%,
+      rgb(0 0 0 / 16%) 88.75%,
+      transparent
+    );
+  mask-composite: intersect;
 }
 
 @layer base {
@@ -34,43 +105,28 @@
   [role="button"][aria-disabled="true"] {
     cursor: not-allowed;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: auto;
-  scroll-padding-top: 5.5rem;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+/* A rolagem é a do navegador; com movimento reduzido, fica imediata. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -83,172 +139,46 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-}
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-body {
-  font-family: var(--font-body);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-.glass-panel {
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--color-glass-border);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-    0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-.nav-blur {
-  background: rgba(5, 5, 8, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-@media (pointer: coarse), (max-width: 767px) {
-  .glass-panel {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .nav-blur {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(5, 5, 8, 0.92);
-  }
-}
-
-.hud-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.admin-shell .hud-label {
-  color: var(--color-admin);
-}
-
-.admin-shell-badge {
-  position: fixed;
-  top: 14px;
-  right: 16px;
-  z-index: 60;
-  margin: 0;
-  padding: 4px 10px;
-  border: 1px solid var(--color-admin-border);
-  border-radius: 999px;
-  background: var(--color-admin-muted);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-admin);
-  pointer-events: none;
-}
-
-@media (min-width: 768px) {
-  .admin-shell-badge {
-    top: 18px;
-    right: 24px;
-  }
-}
-
-.admin-btn {
-  border: 1px solid var(--color-admin-border);
-  color: var(--color-admin);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.admin-btn:hover {
-  background: var(--color-admin-muted);
-}
-
-.admin-btn-ghost {
-  color: var(--color-text-secondary);
-  transition: color 0.2s ease;
-}
-
-.admin-btn-ghost:hover {
-  color: var(--color-admin);
-}
-
-.admin-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-admin) 85%, white);
-}
-
-.admin-tab {
-  border: 1px solid var(--color-glass-border);
-  color: var(--color-text-secondary);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.admin-tab:hover {
-  color: var(--color-text-primary);
-}
-
-.admin-tab-active {
-  border-color: var(--color-admin-border);
-  background: var(--color-admin-muted);
-  color: var(--color-admin);
-}
-
-.admin-card {
-  transition: border-color 0.2s ease;
-}
-
-.admin-card:hover {
-  border-color: var(--color-admin-border);
-}
-
-.admin-card:hover .admin-card-title {
-  color: var(--color-admin);
-}
-
-.admin-card-title {
-  transition: color 0.2s ease;
-}
-
-.nav-link-active {
-  color: var(--color-accent);
-  text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
   background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.3);
-  border-radius: 3px;
+/* Cores por classe do Prism, para o código acompanhar o tema. */
+.blog-code {
+  color: var(--color-text-primary);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.5);
+.blog-code .token.comment,
+.blog-code .token.prolog,
+.blog-code .token.cdata {
+  color: var(--color-text-secondary);
 }
 
-.blog-code-block span {
-  background: transparent !important;
+.blog-code .token.keyword,
+.blog-code .token.tag,
+.blog-code .token.selector {
+  color: var(--color-accent);
+}
+
+.blog-code .token.string,
+.blog-code .token.char,
+.blog-code .token.attr-value,
+.blog-code .token.regex {
+  color: var(--color-syntax-string);
+}
+
+.blog-code .token.number,
+.blog-code .token.boolean,
+.blog-code .token.constant,
+.blog-code .token.variable {
+  color: var(--color-syntax-number);
+}
+
+.blog-code .token.function,
+.blog-code .token.class-name,
+.blog-code .token.property {
+  color: var(--color-syntax-function);
 }

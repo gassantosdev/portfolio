@@ -1,4 +1,5 @@
-import type { PortableTextBlock } from "@portabletext/types";
+import type { PortableTextBlock } from "@portabletext/react";
+import type { PostTopic } from "@/lib/blog/topics";
 
 export type SanityImage = {
   asset?: {
@@ -33,13 +34,15 @@ export type PostListItem = {
   slug: string;
   excerpt?: string;
   publishedAt: string;
-  listImage?: SanityImage;
-  tags?: string[];
+  topic?: PostTopic;
 };
 
 export type Post = PostListItem & {
+  listImage?: SanityImage;
+  tags?: string[];
   heroImage?: SanityImage;
   ogImage?: SanityImage;
-  body: PortableTextBlock[];
+  // A consulta devolve null quando o documento foi gravado sem corpo.
+  body?: PortableTextBlock[] | null;
   references?: PostReference[];
 };

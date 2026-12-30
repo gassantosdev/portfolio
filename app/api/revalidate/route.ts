@@ -25,7 +25,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (body?._type === "post") {
-      revalidateTag("posts");
+      // `expire: 0` não serve conteúdo antigo: a próxima visita já vê o novo.
+      revalidateTag("posts", { expire: 0 });
 
       const slug = body.slug?.current;
       const postId = body._id;
@@ -35,7 +36,7 @@ export async function POST(request: NextRequest) {
       }
 
       if (slug) {
-        revalidateTag(`post:${slug}`);
+        revalidateTag(`post:${slug}`, { expire: 0 });
         revalidatePath(`/blog/${slug}`);
       }
 

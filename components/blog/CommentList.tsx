@@ -1,5 +1,6 @@
 import { CommentListItem } from "@/components/blog/CommentListItem";
 import type { PublicComment } from "@/lib/comments/types";
+import { commentsContent } from "@/lib/content";
 
 type CommentListProps = {
   comments: PublicComment[];
@@ -7,15 +8,11 @@ type CommentListProps = {
 
 export function CommentList({ comments }: CommentListProps) {
   if (comments.length === 0) {
-    return (
-      <p className="font-mono text-xs tracking-widest text-text-secondary uppercase">
-        Nenhum comentário ainda. Seja o primeiro.
-      </p>
-    );
+    return <p className="text-text-secondary">{commentsContent.empty}</p>;
   }
 
   return (
-    <ul className="space-y-6">
+    <ul className="flex flex-col gap-4">
       {comments.map((comment) => (
         <CommentListItem key={comment.id} comment={comment} />
       ))}

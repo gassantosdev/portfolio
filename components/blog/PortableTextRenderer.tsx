@@ -1,42 +1,42 @@
 import Image from "next/image";
-import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import type { PortableTextBlock } from "@portabletext/types";
+import {
+  PortableText,
+  type PortableTextBlock,
+  type PortableTextComponents,
+} from "@portabletext/react";
 import { CodeBlock } from "@/components/blog/CodeBlock";
 import { urlForImage } from "@/lib/sanity/image";
 
+// O espaço entre os blocos vem do contêiner do artigo; aqui fica só o que passa dele.
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
-      <h2 className="font-display mt-12 mb-4 text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
+      <h2 className="font-display mt-6 text-[28px] leading-[1.25] font-semibold tracking-[-0.025em]">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-display mt-8 mb-3 text-2xl font-bold tracking-tight text-text-primary">
+      <h3 className="font-display mt-3 text-[22px] leading-[1.3] font-semibold tracking-[-0.02em]">
         {children}
       </h3>
     ),
-    normal: ({ children }) => (
-      <p className="mb-5 text-base leading-relaxed text-text-secondary md:text-lg">{children}</p>
-    ),
+    normal: ({ children }) => <p>{children}</p>,
     blockquote: ({ children }) => (
-      <blockquote className="my-8 border-l-2 border-accent pl-5 text-lg text-text-primary italic">
-        {children}
-      </blockquote>
+      <blockquote className="border-l-2 border-accent pl-5 italic">{children}</blockquote>
     ),
   },
   marks: {
-    strong: ({ children }) => <strong className="font-semibold text-text-primary">{children}</strong>,
+    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     code: ({ children }) => (
-      <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-sm text-accent">
+      <code className="rounded bg-bg-control px-1.5 py-0.5 font-mono text-[15px] text-accent">
         {children}
       </code>
     ),
     link: ({ children, value }) => (
       <a
         href={value?.href}
-        className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+        className="text-accent underline underline-offset-[5px]"
         target={value?.href?.startsWith("http") ? "_blank" : undefined}
         rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >
@@ -51,18 +51,18 @@ const components: PortableTextComponents = {
       const imageUrl = urlForImage(value).width(1200).fit("max").url();
 
       return (
-        <figure className="my-10">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
+        <figure className="my-3">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[28px]">
             <Image
               src={imageUrl}
               alt={value.alt ?? ""}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 100vw, 800px"
+              sizes="(max-width: 768px) 100vw, 720px"
             />
           </div>
           {value.caption && (
-            <figcaption className="mt-3 text-center font-mono text-xs tracking-widest text-text-secondary uppercase">
+            <figcaption className="mt-3 text-center text-base text-text-secondary">
               {value.caption}
             </figcaption>
           )}
@@ -72,21 +72,13 @@ const components: PortableTextComponents = {
     code: ({ value }) => <CodeBlock code={value.code} language={value.language} />,
   },
   list: {
-    bullet: ({ children }) => (
-      <ul className="mb-5 list-disc space-y-2 pl-6 text-text-secondary">{children}</ul>
-    ),
-    number: ({ children }) => (
-      <ol className="mb-5 list-decimal space-y-2 pl-6 text-text-secondary">{children}</ol>
-    ),
-  },
-  listItem: {
-    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
-    number: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    bullet: ({ children }) => <ul className="list-disc space-y-2 pl-6">{children}</ul>,
+    number: ({ children }) => <ol className="list-decimal space-y-2 pl-6">{children}</ol>,
   },
 };
 
 type PortableTextRendererProps = {
-  value: PortableTextBlock[];
+  value: PortableTextBlock[] | null | undefined;
 };
 
 export function PortableTextRenderer({ value }: PortableTextRendererProps) {

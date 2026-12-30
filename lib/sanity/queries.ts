@@ -1,21 +1,10 @@
-const postSearchFilter = `_type == "post" && defined(slug.current) && (
-  ($titlePattern == "" || lower(title) match $titlePattern) &&
-  ($filterTag == "" || $filterTag in tags)
-)`;
-
-const postListProjection = `{
+export const postListQuery = `*[_type == "post" && defined(slug.current) && defined(title)] | order(publishedAt desc) {
   _id,
   title,
   "slug": slug.current,
   excerpt,
   publishedAt,
-  "listImage": coalesce(listImage, heroImage),
-  tags
-}`;
-
-export const postsPaginatedQuery = `{
-  "posts": *[${postSearchFilter}] | order(publishedAt desc) [$start...$end] ${postListProjection},
-  "total": count(*[${postSearchFilter}])
+  topic
 }`;
 
 export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
@@ -28,6 +17,7 @@ export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
   "heroImage": coalesce(heroImage, listImage),
   "ogImage": coalesce(ogImage, heroImage, listImage),
   tags,
+  topic,
   body,
   references[]{
     _key,
@@ -48,10 +38,14 @@ export const postsSitemapQuery = `*[_type == "post" && defined(slug.current)] | 
   publishedAt
 }`;
 
+export const recentPostsQuery = `*[_type == "post" && defined(slug.current) && defined(title)] | order(publishedAt desc) [0...3] {
+  title,
+  "slug": slug.current,
+  publishedAt
+}`;
+
 export const postsByIdsQuery = `*[_type == "post" && _id in $ids]{
   _id,
   title,
   "slug": slug.current
 }`;
-
-export const postTagsQuery = `array::unique(*[_type == "post" && defined(tags) && count(tags) > 0].tags[]) | order(@ asc)`;

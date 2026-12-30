@@ -1,87 +1,48 @@
-import { POSTS_PAGE_SIZE } from "@/lib/blog/constants";
 import { getSanityClient } from "./client";
 import {
   postBySlugQuery,
-  postTagsQuery,
+  postListQuery,
   postsByIdsQuery,
-  postsPaginatedQuery,
   postsSitemapQuery,
   postSlugsQuery,
 } from "./queries";
-import { buildPostSearchParams } from "./search";
+import { withKnownTopic } from "./topic";
+import { tryRead } from "./try-read";
 import type { Post, PostListItem } from "./types";
 
-export type PostsPageResult = {
-  posts: PostListItem[];
-  total: number;
-  page: number;
-  limit: number;
-  hasMore: boolean;
-};
-
-export async function getPostsPage({
-  page = 0,
-  limit = POSTS_PAGE_SIZE,
-  title = "",
-  tag = "",
-}: {
-  page?: number;
-  limit?: number;
-  title?: string;
-  tag?: string;
-}): Promise<PostsPageResult> {
+export async function getPostList(): Promise<PostListItem[]> {
   const sanity = getSanityClient();
-  if (!sanity) {
-    return { posts: [], total: 0, page, limit, hasMore: false };
-  }
+  if (!sanity) return [];
 
-  const { titlePattern, filterTag } = buildPostSearchParams(title, tag);
-  const start = page * limit;
-  const end = start + limit;
-
-  const result = await sanity.fetch<{ posts: PostListItem[]; total: number }>(
-    postsPaginatedQuery,
-    { titlePattern, filterTag, start, end },
-    { next: { tags: ["posts"] } }
+  const posts = await sanity.fetch<PostListItem[] | null>(
+    postListQuery,
+    {},
+    { next: { tags: ["posts"] } },
   );
 
-  const posts = result.posts ?? [];
-  const total = result.total ?? 0;
-
-  return {
-    posts,
-    total,
-    page,
-    limit,
-    hasMore: start + posts.length < total,
-  };
+  return (posts ?? []).map(withKnownTopic);
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   const sanity = getSanityClient();
   if (!sanity) return null;
 
-  return sanity.fetch<Post | null>(
+  const post = await sanity.fetch<Post | null>(
     postBySlugQuery,
     { slug },
     { next: { tags: [`post:${slug}`] } }
   );
-}
 
-export async function getAllPostTags(): Promise<string[]> {
-  const sanity = getSanityClient();
-  if (!sanity) return [];
-
-  const tags = await sanity.fetch<string[]>(postTagsQuery, {}, { next: { tags: ["posts"] } });
-  return (tags ?? []).filter(Boolean);
+  return post && withKnownTopic(post);
 }
 
 export async function getPostSlugs(): Promise<string[]> {
   const sanity = getSanityClient();
   if (!sanity) return [];
 
-  const rows = await sanity.fetch<{ slug: string }[]>(postSlugsQuery);
-  return rows.map((row) => row.slug).filter(Boolean);
+  // Sem os slugs no build, cada artigo é gerado no primeiro acesso.
+  const rows = await tryRead(sanity.fetch<{ slug: string }[]>(postSlugsQuery), "post slugs");
+  return (rows ?? []).map((row) => row.slug).filter(Boolean);
 }
 
 export async function getPostsForSitemap(): Promise<{ slug: string; publishedAt: string }[]> {
@@ -103,12 +64,15 @@ export async function getPostPathsByIds(ids: string[]): Promise<Record<string, P
   const sanity = getSanityClient();
   if (!sanity) return {};
 
-  const rows = await sanity.fetch<{ _id: string; slug: string; title: string }[]>(postsByIdsQuery, {
-    ids: uniqueIds,
-  });
+  const rows = await tryRead(
+    sanity.fetch<{ _id: string; slug: string; title: string }[]>(postsByIdsQuery, {
+      ids: uniqueIds,
+    }),
+    "post paths",
+  );
 
   return Object.fromEntries(
-    rows
+    (rows ?? [])
       .filter((row) => row._id && row.slug)
       .map((row) => [row._id, { slug: row.slug, title: row.title }])
   );

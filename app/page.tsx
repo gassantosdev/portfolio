@@ -1,36 +1,34 @@
-import { SectionWrapper } from "@/components/layout/SectionWrapper";
+import type { Metadata } from "next";
 import { SectionViewTracker } from "@/components/analytics/SectionViewTracker";
-import { siteConfig } from "@/lib/content";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { DeliveryPhases } from "@/components/home/DeliveryPhases";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { HomeHero } from "@/components/home/HomeHero";
+import { RecentArticles } from "@/components/home/RecentArticles";
+import { ServiceSignals } from "@/components/home/ServiceSignals";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { projects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { siteData } from "@/lib/seo/structured-data";
+import { seoContent } from "@/lib/seo-content";
+
+export const metadata: Metadata = pageMetadata(seoContent.home, "");
 
 export default function Home() {
   return (
     <>
-      <section id="inicio" className="relative scroll-mt-24">
+      <section id="inicio" className="relative">
         <SectionViewTracker sectionId="inicio" sectionLabel="Início" />
-        <HeroSection />
+        <HomeHero />
       </section>
 
-      <SectionWrapper id="expertise" analyticsLabel="Expertise">
-        <ExpertiseSection />
-      </SectionWrapper>
+      <ServiceSignals />
+      <DeliveryPhases />
+      <FeaturedProjects projects={projects} />
+      <RecentArticles />
 
-      <SectionWrapper id="experiencia" analyticsLabel="Trajetória">
-        <ExperienceSection />
-      </SectionWrapper>
-
-      <SectionWrapper id="contato" analyticsLabel="Contato">
-        <ContactSection />
-      </SectionWrapper>
-
-      <footer className="relative z-10 border-t border-glass-border py-10 text-center">
-        <p className="font-mono text-xs tracking-widest text-text-secondary">
-          © {new Date().getFullYear()} {siteConfig.name} · gsantos.dev.br
-        </p>
-      </footer>
+      {/* O contato vem do layout; o evento de seção vista continua só no início. */}
+      <SectionViewTracker sectionId="contato" sectionLabel="Contato" />
+      <JsonLd data={siteData()} />
     </>
   );
 }

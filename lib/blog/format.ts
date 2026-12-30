@@ -25,12 +25,3 @@ export function formatPostDateShort(date: string) {
 export function formatPostDateLong(date: string) {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(new Date(date));
 }
-
-export function getTitleInitials(title: string) {
-  return title
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
-}

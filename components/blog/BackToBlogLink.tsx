@@ -15,9 +15,9 @@ export function BackToBlogLink() {
           href: "/blog",
         })
       }
-      className="font-mono mb-10 inline-flex items-center gap-2 text-xs tracking-widest text-text-secondary uppercase transition-colors hover:text-accent"
+      className="mb-5 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-[5px]"
     >
-      ← Voltar ao blog
+      Voltar ao blog
     </Link>
   );
 }

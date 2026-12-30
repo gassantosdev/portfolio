@@ -12,6 +12,8 @@ import type { Comment } from "@/lib/comments/types";
 export type SubmitCommentState = {
   ok: boolean;
   message: string;
+  /** Campo ao qual a mensagem de erro se refere, quando há um. */
+  field?: "body";
 };
 
 export async function submitComment(
@@ -32,8 +34,12 @@ export async function submitComment(
   });
 
   if (!parsed.success) {
-    const firstError = parsed.error.issues[0]?.message ?? "Dados inválidos.";
-    return { ok: false, message: firstError };
+    const firstError = parsed.error.issues[0];
+    return {
+      ok: false,
+      message: firstError?.message ?? "Dados inválidos.",
+      field: firstError?.path[0] === "body" ? "body" : undefined,
+    };
   }
 
   if (parsed.data.website?.trim()) {
@@ -47,7 +53,7 @@ export async function submitComment(
 
   const body = sanitizeCommentBody(parsed.data.body);
   if (body.length < 3) {
-    return { ok: false, message: "Comentário muito curto." };
+    return { ok: false, message: "Comentário muito curto.", field: "body" };
   }
 
   const supabase = getSupabaseAdmin();

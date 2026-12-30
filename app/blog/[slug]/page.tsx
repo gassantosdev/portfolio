@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BackToBlogLink } from "@/components/blog/BackToBlogLink";
+import { PostTags } from "@/components/blog/PostTags";
 import { notFound } from "next/navigation";
-import { ArticleSpeechPlayer } from "@/components/blog/ArticleSpeechPlayer";
+import { ArticleHeader } from "@/components/blog/ArticleHeader";
+import { ArticleShell } from "@/components/blog/ArticleShell";
 import { TrackOnce } from "@/components/analytics/TrackOnce";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
@@ -10,17 +11,17 @@ import { PostReferences } from "@/components/blog/PostReferences";
 import { CommentsSection } from "@/components/blog/CommentsSection";
 import { buildArticleSpeechText } from "@/lib/blog/speech-text";
 import { getApprovedComments } from "@/lib/comments/moderate";
-import { siteConfig } from "@/lib/content";
+import { blogFallbackContent, siteConfig } from "@/lib/content";
 import { imageAlt, urlForHeroImage, urlForOgImage } from "@/lib/sanity/post-images";
 import { getPostBySlug, getPostSlugs } from "@/lib/sanity/fetch";
+import { tryRead } from "@/lib/sanity/try-read";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleData } from "@/lib/seo/structured-data";
+import { BlogNotice } from "@/components/blog/BlogNotice";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(new Date(date));
-}
 
 export async function generateStaticParams() {
   const slugs = await getPostSlugs();
@@ -29,7 +30,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await tryRead(getPostBySlug(slug), "post");
+
+  if (post === undefined) {
+    return {
+      title: blogFallbackContent.articleTitle,
+      alternates: { canonical: `${siteConfig.url}/blog/${slug}` },
+    };
+  }
 
   if (!post) {
     return { title: "Post não encontrado" };
@@ -62,7 +70,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await tryRead(getPostBySlug(slug), "post");
+
+  // Falha de leitura não é artigo inexistente: responder 404 tiraria o endereço do ar.
+  if (post === undefined) {
+    return (
+      <ArticleShell>
+        <BackToBlogLink />
+        <h1 className="font-display my-6 text-[clamp(34px,4.6vw,54px)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          {blogFallbackContent.articleTitle}
+        </h1>
+        <BlogNotice message={blogFallbackContent.articleUnavailable} />
+      </ArticleShell>
+    );
+  }
 
   if (!post) {
     notFound();
@@ -73,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const speechText = buildArticleSpeechText(post.title, post.excerpt, post.body, post.references);
 
   return (
-    <article className="min-h-screen px-4 py-28 md:px-8">
+    <ArticleShell>
       <TrackOnce
         event={AnalyticsEvents.blogPostViewed}
         properties={{
@@ -83,77 +104,35 @@ export default async function BlogPostPage({ params }: PageProps) {
           tags: post.tags,
         }}
       />
-      <div className="mx-auto w-full max-w-3xl">
-        <BackToBlogLink />
+      <JsonLd data={articleData(post, imageUrl ?? undefined)} />
+      <BackToBlogLink />
 
-        <header>
-          <div className="flex items-center justify-between gap-4">
-            <time
-              dateTime={post.publishedAt}
-              className="font-mono text-xs tracking-widest text-accent uppercase"
-            >
-              {formatDate(post.publishedAt)}
-            </time>
+      <ArticleHeader
+        title={post.title}
+        excerpt={post.excerpt}
+        publishedAt={post.publishedAt}
+        topic={post.topic}
+        cover={imageUrl ? { src: imageUrl, alt: heroAlt } : undefined}
+        slug={post.slug}
+        speechText={speechText}
+      />
 
-            <ArticleSpeechPlayer
-              text={speechText}
-              postSlug={post.slug}
-              postTitle={post.title}
-            />
-          </div>
-
-          <h1 className="font-display mt-4 text-4xl font-bold tracking-tight text-text-primary md:text-5xl lg:text-6xl">
-            {post.title}
-          </h1>
-
-          {post.excerpt && (
-            <p className="mt-5 text-lg leading-relaxed text-text-secondary md:text-xl">
-              {post.excerpt}
-            </p>
-          )}
-
-          {post.tags && post.tags.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="font-mono rounded-full border border-glass-border px-2.5 py-1 text-[10px] tracking-widest text-text-secondary uppercase"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-        </header>
-
-        {imageUrl && (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl">
-            <Image
-              src={imageUrl}
-              alt={heroAlt}
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 768px) 100vw, 768px"
-            />
-          </div>
-        )}
-
-        <div className="mt-12">
-          <PortableTextRenderer value={post.body} />
-        </div>
-
-        {post.references && post.references.length > 0 && (
-          <PostReferences references={post.references} />
-        )}
-
-        <CommentsSection
-          postId={post._id}
-          postSlug={post.slug}
-          postTitle={post.title}
-          comments={await getApprovedComments(post._id)}
-        />
+      <div className="flex flex-col gap-[22px] text-[19px] leading-[1.7]">
+        <PortableTextRenderer value={post.body} />
       </div>
-    </article>
+
+      <PostTags tags={post.tags} />
+
+      {post.references && post.references.length > 0 && (
+        <PostReferences references={post.references} />
+      )}
+
+      <CommentsSection
+        postId={post._id}
+        postSlug={post.slug}
+        postTitle={post.title}
+        comments={await getApprovedComments(post._id)}
+      />
+    </ArticleShell>
   );
 }

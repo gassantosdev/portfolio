@@ -1,10 +1,5 @@
-export const POSTS_PAGE_SIZE = 20;
-
 /** Proporção 16:9 usada em capas e imagens do blog. */
 export const POST_IMAGE_ASPECT = 16 / 9;
-
-/** Capa da listagem — ideal 1280×720 px na produção. */
-export const POST_LIST_WIDTH = 1280;
 
 /** Capa do artigo — ideal 1920×1080 px na produção. */
 export const POST_HERO_WIDTH = 1920;

@@ -1,30 +1,16 @@
-type PostTagsProps = {
-  tags?: string[];
-  maxVisible?: number;
-  className?: string;
-};
-
-export function PostTags({ tags, maxVisible = 2, className = "mt-5" }: PostTagsProps) {
-  if (!tags || tags.length === 0) return null;
-
-  const visibleTags = tags.slice(0, maxVisible);
-  const hiddenCount = tags.length - visibleTags.length;
+export function PostTags({ tags }: { tags?: string[] | null }) {
+  if (!tags?.length) return null;
 
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
-      {visibleTags.map((tag) => (
+    <ul aria-label="Tags" className="mt-12 flex flex-wrap gap-2">
+      {tags.map((tag) => (
         <li
           key={tag}
-          className="font-mono rounded-full border border-glass-border px-2.5 py-1 text-[10px] tracking-widest text-text-secondary uppercase"
+          className="max-w-full rounded-full bg-bg-control px-4 py-1 text-base text-text-secondary"
         >
           {tag}
         </li>
       ))}
-      {hiddenCount > 0 && (
-        <li className="font-mono rounded-full border border-glass-border/60 px-2.5 py-1 text-[10px] tracking-widest text-text-secondary/70 uppercase">
-          +{hiddenCount}
-        </li>
-      )}
     </ul>
   );
 }
