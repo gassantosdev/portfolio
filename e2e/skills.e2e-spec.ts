@@ -6,10 +6,10 @@ const site = "https://gsantos.dev.br";
 test("/competencias publica título, descrição, canônico e entra no sitemap", async ({ page, request }) => {
   await page.goto("/competencias");
 
-  await expect(page).toHaveTitle("Competências | Gleydson Santos");
+  await expect(page).toHaveTitle("Backend, arquitetura e IA | Gleydson Santos");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Práticas, critérios e tecnologias aplicados em cada projeto, da primeira conversa ao sistema em uso.",
+    "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site}/competencias`);
   expect(await (await request.get("/sitemap.xml")).text()).toContain(

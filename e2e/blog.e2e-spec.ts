@@ -16,10 +16,10 @@ test("/blog sem posts responde 200, avisa e mantém os metadados", async ({ page
 
   expect(response?.status()).toBe(200);
   await expect(page.getByText("Nenhum artigo publicado ainda.")).toBeVisible();
-  await expect(page).toHaveTitle("Blog | Gleydson Santos");
+  await expect(page).toHaveTitle("Blog de engenharia de software e IA | Gleydson Santos");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Artigos sobre engenharia de software, arquitetura e desenvolvimento.",
+    "Artigos sobre engenharia de software, arquitetura, bancos de dados e IA no desenvolvimento.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site}/blog`);
 });

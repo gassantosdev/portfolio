@@ -15,6 +15,8 @@ import { blogFallbackContent, siteConfig } from "@/lib/content";
 import { imageAlt, urlForHeroImage, urlForOgImage } from "@/lib/sanity/post-images";
 import { getPostBySlug, getPostSlugs } from "@/lib/sanity/fetch";
 import { tryRead } from "@/lib/sanity/try-read";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleData } from "@/lib/seo/structured-data";
 import { BlogNotice } from "@/components/blog/BlogNotice";
 
 type PageProps = {
@@ -102,6 +104,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           tags: post.tags,
         }}
       />
+      <JsonLd data={articleData(post, imageUrl ?? undefined)} />
       <BackToBlogLink />
 
       <ArticleHeader

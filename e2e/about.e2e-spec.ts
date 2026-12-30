@@ -8,7 +8,7 @@ const description =
 test("/sobre publica título, descrição, canônico e entra no sitemap", async ({ page, request }) => {
   await page.goto("/sobre");
 
-  await expect(page).toHaveTitle("Sobre | Gleydson Santos");
+  await expect(page).toHaveTitle("Sobre Gleydson Santos, desenvolvedor de software");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site}/sobre`);
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>${site}/sobre</loc>`);

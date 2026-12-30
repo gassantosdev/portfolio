@@ -154,8 +154,8 @@ describe("página de portfólio", () => {
   it("publica título, descrição e canônico", () => {
     list.push(project(1));
 
-    expect(generateMetadata()).toEqual({
-      title: "Portfólio",
+    expect(generateMetadata()).toMatchObject({
+      title: { absolute: "Portfólio | Gleydson Santos" },
       description: "O problema de partida, o produto construído e o que mudou depois dele.",
       alternates: { canonical: "https://gsantos.dev.br/portfolio" },
     });

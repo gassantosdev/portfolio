@@ -21,8 +21,8 @@ describe("página sobre", () => {
   afterEach(cleanup);
 
   it("publica título, a primeira frase como descrição e o endereço canônico", () => {
-    expect(metadata).toEqual({
-      title: "Sobre",
+    expect(metadata).toMatchObject({
+      title: { absolute: "Sobre Gleydson Santos, desenvolvedor de software" },
       description: opening,
       alternates: { canonical: "https://gsantos.dev.br/sobre" },
     });

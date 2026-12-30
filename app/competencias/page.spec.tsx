@@ -144,10 +144,10 @@ describe("página de competências", () => {
   afterEach(cleanup);
 
   it("publica título, descrição e endereço canônico", () => {
-    expect(metadata).toEqual({
-      title: "Competências",
-      description:
-        "Práticas, critérios e tecnologias aplicados em cada projeto, da primeira conversa ao sistema em uso.",
+    expect(metadata).toMatchObject({
+      title: { absolute: "Backend, arquitetura e IA | Gleydson Santos" },
+      description: 
+        "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
       alternates: { canonical: "https://gsantos.dev.br/competencias" },
     });
   });

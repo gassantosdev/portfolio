@@ -4,13 +4,14 @@ import { ProjectEntry } from "@/components/portfolio/ProjectEntry";
 import { ProjectPages } from "@/components/portfolio/ProjectPages";
 import { portfolioPageContent, siteConfig } from "@/lib/content";
 import { projects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export function generateMetadata(): Metadata {
   // A página que responde 404 não anuncia título nem canônico.
   if (projects.length === 0) return {};
 
   const { title, description } = portfolioPageContent;
-  return { title, description, alternates: { canonical: `${siteConfig.url}/portfolio` } };
+  return pageMetadata({ title: `${title} | ${siteConfig.name}`, description }, "/portfolio");
 }
 
 export default function PortfolioPage() {

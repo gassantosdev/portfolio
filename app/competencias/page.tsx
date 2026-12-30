@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { SkillAreaBlock } from "@/components/skills/SkillAreaBlock";
-import { siteConfig } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { seoContent } from "@/lib/seo-content";
 import { skillAreas, skillsPageContent } from "@/lib/skills-content";
 
-export const metadata: Metadata = {
-  title: skillsPageContent.title,
-  description: skillsPageContent.description,
-  alternates: { canonical: `${siteConfig.url}/competencias` },
-};
+export const metadata: Metadata = pageMetadata(seoContent.skills, "/competencias");
 
 export default function SkillsPage() {
   const { title, description } = skillsPageContent;

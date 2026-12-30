@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ProjectSteps } from "@/components/services/ProjectSteps";
 import { ServiceBlock } from "@/components/services/ServiceBlock";
-import { siteConfig } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { servicesData } from "@/lib/seo/structured-data";
+import { seoContent } from "@/lib/seo-content";
 import { services, servicesPageContent } from "@/lib/services-content";
 
-export const metadata: Metadata = {
-  title: servicesPageContent.title,
-  description: servicesPageContent.description,
-  alternates: { canonical: `${siteConfig.url}/servicos` },
-};
+export const metadata: Metadata = pageMetadata(seoContent.services, "/servicos");
 
 export default function ServicesPage() {
   const { title, description } = servicesPageContent;
@@ -29,6 +28,7 @@ export default function ServicesPage() {
       ))}
 
       <ProjectSteps />
+      <JsonLd data={servicesData()} />
     </>
   );
 }

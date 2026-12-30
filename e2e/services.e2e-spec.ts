@@ -6,10 +6,10 @@ const site = "https://gsantos.dev.br";
 test("/servicos publica título, descrição, canônico e entra no sitemap", async ({ page, request }) => {
   await page.goto("/servicos");
 
-  await expect(page).toHaveTitle("Serviços | Gleydson Santos");
+  await expect(page).toHaveTitle("Sistemas sob medida, integrações e IA | Gleydson Santos");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Cada projeto começa pelo que precisa melhorar na operação e volta a esse ponto depois da publicação, para comparar.",
+    "Sistemas sob medida, integrações com ERPs e pagamentos, painéis de gestão e IA aplicada: para quem serve, o que inclui e o que muda.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site}/servicos`);
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>${site}/servicos</loc>`);

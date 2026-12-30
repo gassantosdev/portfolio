@@ -3,15 +3,13 @@ import { BlogPostList } from "@/components/blog/BlogPostList";
 import { TrackOnce } from "@/components/analytics/TrackOnce";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 import { formatPostDateShort } from "@/lib/blog/format";
-import { blogPageContent, siteConfig } from "@/lib/content";
+import { blogPageContent } from "@/lib/content";
 import { getPostList } from "@/lib/sanity/fetch";
 import { tryRead } from "@/lib/sanity/try-read";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { seoContent } from "@/lib/seo-content";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Artigos sobre engenharia de software, arquitetura e desenvolvimento.",
-  alternates: { canonical: `${siteConfig.url}/blog` },
-};
+export const metadata: Metadata = pageMetadata(seoContent.blog, "/blog");
 
 export default async function BlogPage() {
   const posts = await tryRead(getPostList(), "post list");

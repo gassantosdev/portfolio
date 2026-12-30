@@ -188,9 +188,9 @@ describe("página do blog", () => {
   });
 
   it("mantém título, descrição e canônico", () => {
-    expect(metadata).toEqual({
-      title: "Blog",
-      description: "Artigos sobre engenharia de software, arquitetura e desenvolvimento.",
+    expect(metadata).toMatchObject({
+      title: { absolute: "Blog de engenharia de software e IA | Gleydson Santos" },
+      description: "Artigos sobre engenharia de software, arquitetura, bancos de dados e IA no desenvolvimento.",
       alternates: { canonical: "https://gsantos.dev.br/blog" },
     });
   });

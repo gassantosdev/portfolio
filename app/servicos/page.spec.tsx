@@ -87,10 +87,10 @@ describe("página de serviços", () => {
   afterEach(cleanup);
 
   it("publica título, descrição e endereço canônico", () => {
-    expect(metadata).toEqual({
-      title: "Serviços",
-      description:
-        "Cada projeto começa pelo que precisa melhorar na operação e volta a esse ponto depois da publicação, para comparar.",
+    expect(metadata).toMatchObject({
+      title: { absolute: "Sistemas sob medida, integrações e IA | Gleydson Santos" },
+      description: 
+        "Sistemas sob medida, integrações com ERPs e pagamentos, painéis de gestão e IA aplicada: para quem serve, o que inclui e o que muda.",
       alternates: { canonical: "https://gsantos.dev.br/servicos" },
     });
   });

@@ -3,11 +3,13 @@ import { services } from "@/lib/services-content";
 
 export const siteConfig = {
   name: "Gleydson Santos",
-  title: "Engenheiro de software",
-  description:
-    "Engenheiro de Software Backend e Fullstack com Node.js, NestJS e TypeScript — arquitetura limpa, testes e entrega com impacto mensurável.",
   url: "https://gsantos.dev.br",
   locale: "pt_BR",
+};
+
+export const companyContent = {
+  name: "G Santos Soluções Tecnológicas",
+  taxId: "44.623.610/0001-17",
 };
 
 export type NavItem = { label: string; href: string };
@@ -252,6 +254,6 @@ export const footerContent = {
   },
   recentPostsTitle: "Artigos recentes",
   contactTitle: "Contato",
-  legalNotice: "Serviços prestados pela G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17.",
+  legalNotice: `Serviços prestados pela ${companyContent.name}, CNPJ ${companyContent.taxId}.`,
   backToTop: "Voltar ao topo",
 };

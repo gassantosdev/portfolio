@@ -5,7 +5,9 @@ import { ContactSection } from "@/components/layout/ContactSection";
 import { FooterRecentPosts } from "@/components/layout/FooterRecentPosts";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { heroContent, siteConfig } from "@/lib/content";
+import { siteConfig } from "@/lib/content";
+import { sharingMetadata } from "@/lib/seo/page-metadata";
+import { seoContent } from "@/lib/seo-content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -26,10 +28,10 @@ const hankenGrotesk = Hanken_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.title}`,
+    default: seoContent.home.title,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: seoContent.home.description,
   keywords: [
     siteConfig.name,
     "Desenvolvedor Backend",
@@ -47,21 +49,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    title: `${siteConfig.name} — Desenvolvedor Backend · Node.js · NestJS · TypeScript`,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name} — ${heroContent.tagline}` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} — Desenvolvedor Backend · Node.js · NestJS · TypeScript`,
-    description: siteConfig.description,
-    images: ["/opengraph-image"],
-  },
+  ...sharingMetadata(seoContent.home, siteConfig.url),
   robots: {
     index: true,
     follow: true,
