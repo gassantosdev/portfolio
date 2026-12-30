@@ -110,6 +110,16 @@ export const deliveryPhasesContent = {
   link: { label: "Ver competências em detalhe", href: "/competencias" },
 };
 
+export const projectsContent = {
+  title: "Portfólio",
+  listLabel: "Projetos",
+  scrollableListLabel: "Projetos, role para o lado para ver todos",
+  previous: "Projeto anterior",
+  next: "Próximo projeto",
+  position: (current: number, total: number) => `${current} de ${total}`,
+  link: { label: "Ver os projetos em detalhe", href: "/portfolio" },
+};
+
 export const recentArticlesContent = {
   title: "Artigos recentes",
   link: { label: "Ir para o blog", href: "/blog" },

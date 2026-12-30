@@ -7,6 +7,8 @@ test("o início mostra as seções na ordem e sem artigos quando não há leitur
     "Sinais de que a operação cresceu",
     "Do problema de negócio à produção",
   ]);
+  // Sem projetos publicados, a faixa não existe.
+  await expect(page.getByRole("link", { name: "Ver os projetos em detalhe" })).toHaveCount(0);
   // O contato vem do layout, depois do conteúdo.
   await expect(page.getByRole("heading", { level: 2, name: "Contato para projetos" })).toBeVisible();
 });
