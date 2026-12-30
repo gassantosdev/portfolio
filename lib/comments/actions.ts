@@ -8,6 +8,7 @@ import { submitCommentSchema } from "@/lib/comments/validation";
 import { insertPendingComment, saveNotificationResult } from "@/lib/comments/repository";
 import { isDatabaseConfigured } from "@/lib/db/client";
 import { tryQuery } from "@/lib/db/try-query";
+import { getPostPathsByIds } from "@/lib/sanity/fetch";
 
 export type SubmitCommentState = {
   ok: boolean;
@@ -26,8 +27,6 @@ export async function submitComment(
 
   const parsed = submitCommentSchema.safeParse({
     postId: formData.get("postId"),
-    postSlug: formData.get("postSlug"),
-    postTitle: formData.get("postTitle"),
     authorName: formData.get("authorName") || undefined,
     body: formData.get("body"),
     website: formData.get("website") || "",
@@ -56,11 +55,18 @@ export async function submitComment(
     return { ok: false, message: "Comentário muito curto.", field: "body" };
   }
 
+  // Endereço e título vão para o e-mail de moderação: só valem os do Sanity.
+  const { postId } = parsed.data;
+  const post = (await getPostPathsByIds([postId]))[postId];
+  if (!post) {
+    return { ok: false, message: "Não foi possível enviar o comentário." };
+  }
+
   const comment = await tryQuery("comment insert", () =>
     insertPendingComment({
-      post_id: parsed.data.postId,
-      post_slug: parsed.data.postSlug,
-      post_title: parsed.data.postTitle,
+      post_id: postId,
+      post_slug: post.slug,
+      post_title: post.title,
       author_name: parsed.data.authorName,
       body,
       ip_hash: ipHash,

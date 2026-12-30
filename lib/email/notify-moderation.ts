@@ -47,7 +47,7 @@ export async function notifyModeration(comment: Comment): Promise<{
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
 
-  const postUrl = `${baseUrl}/blog/${comment.post_slug}`;
+  const postUrl = `${baseUrl}/blog/${encodeURIComponent(comment.post_slug)}`;
   const approveUrl = `${baseUrl}/api/moderate/approve?token=${encodeURIComponent(approveToken)}`;
   const rejectUrl = `${baseUrl}/api/moderate/reject?token=${encodeURIComponent(rejectToken)}`;
   const adminUrl = `${baseUrl}/blog/admin/comentarios`;
@@ -63,15 +63,15 @@ export async function notifyModeration(comment: Comment): Promise<{
       subject: `Novo comentário pendente — ${comment.post_title ?? comment.post_slug}`,
       html: `
         <h2>Novo comentário aguardando curadoria</h2>
-        <p><strong>Post:</strong> <a href="${postUrl}">${safeTitle}</a></p>
+        <p><strong>Post:</strong> <a href="${escapeHtml(postUrl)}">${safeTitle}</a></p>
         <p><strong>Nome:</strong> ${authorLabel}</p>
         <p><strong>Comentário:</strong></p>
         <blockquote style="white-space:pre-wrap;margin:0;padding-left:16px;border-left:3px solid #505a85;">${safeBody}</blockquote>
         <p>
-          <a href="${approveUrl}" style="display:inline-block;padding:12px 24px;background:#ff8a1f;color:#0a1030;text-decoration:none;font-weight:600;border:2px solid #ff8a1f;border-radius:999px;margin-right:8px;">Aprovar</a>
-          <a href="${rejectUrl}" style="display:inline-block;padding:12px 24px;background:transparent;color:inherit;text-decoration:none;font-weight:600;border:2px solid #505a85;border-radius:999px;">Rejeitar</a>
+          <a href="${escapeHtml(approveUrl)}" style="display:inline-block;padding:12px 24px;background:#ff8a1f;color:#0a1030;text-decoration:none;font-weight:600;border:2px solid #ff8a1f;border-radius:999px;margin-right:8px;">Aprovar</a>
+          <a href="${escapeHtml(rejectUrl)}" style="display:inline-block;padding:12px 24px;background:transparent;color:inherit;text-decoration:none;font-weight:600;border:2px solid #505a85;border-radius:999px;">Rejeitar</a>
         </p>
-        <p><a href="${adminUrl}">Abrir painel de curadoria</a></p>
+        <p><a href="${escapeHtml(adminUrl)}">Abrir painel de curadoria</a></p>
       `,
     });
 

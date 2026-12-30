@@ -26,8 +26,6 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
   return (
     <form action={form.formAction} className="flex flex-col gap-5">
       <input type="hidden" name="postId" value={postId} />
-      <input type="hidden" name="postSlug" value={postSlug} />
-      <input type="hidden" name="postTitle" value={postTitle} />
       <input
         type="text"
         name="website"

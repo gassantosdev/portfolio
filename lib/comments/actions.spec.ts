@@ -4,6 +4,7 @@ import { submitComment } from "@/lib/comments/actions";
 const send = vi.hoisted(() => vi.fn());
 const insert = vi.hoisted(() => vi.fn());
 const saveNotification = vi.hoisted(() => vi.fn());
+const sanityFetch = vi.hoisted(() => vi.fn());
 const count = vi.hoisted(() => ({ value: 0 }));
 
 vi.mock("resend", () => ({
@@ -16,6 +17,7 @@ vi.mock("next/headers", () => ({
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
+vi.mock("@/lib/sanity/client", () => ({ getSanityClient: () => ({ fetch: sanityFetch }) }));
 vi.mock("@/lib/comments/repository", () => ({
   countCommentsSince: async () => count.value,
   insertPendingComment: insert,
@@ -23,13 +25,15 @@ vi.mock("@/lib/comments/repository", () => ({
 }));
 
 const success = { ok: true, message: "Recebido! Seu comentário será exibido após curadoria." };
+const failure = { ok: false, message: "Não foi possível enviar o comentário." };
 
+// Endereço e título forjados: nada disso pode chegar ao banco nem ao e-mail.
 function submit(fields: Record<string, string> = {}) {
   const formData = new FormData();
   const values = {
     postId: "post-1",
-    postSlug: "um-post",
-    postTitle: "Um post",
+    postSlug: "endereco-forjado",
+    postTitle: "Título forjado",
     authorName: "Pessoa Fictícia",
     body: "Comentário fictício",
     ...fields,
@@ -48,6 +52,7 @@ describe("envio de comentário", () => {
     send.mockReset().mockResolvedValue({ data: { id: "email-1" }, error: null });
     insert.mockReset().mockImplementation(async (values: object) => ({ id: "comentario-1", ...values }));
     saveNotification.mockReset();
+    sanityFetch.mockReset().mockResolvedValue([{ _id: "post-1", slug: "um-post", title: "Um post" }]);
     count.value = 0;
   });
 
@@ -66,6 +71,37 @@ describe("envio de comentário", () => {
     expect(saveNotification).toHaveBeenCalledWith("comentario-1", null);
   });
 
+  it("envia o endereço e o título do Sanity, não os do formulário", async () => {
+    await submit();
+
+    expect(sanityFetch).toHaveBeenCalledWith(expect.any(String), { ids: ["post-1"] });
+    const email = send.mock.calls[0][0] as { subject: string; html: string };
+    expect(email.subject).toBe("Novo comentário pendente — Um post");
+    expect(email.html).toContain('/blog/um-post">Um post</a>');
+    expect(email.html).not.toMatch(/forjado/);
+  });
+
+  it("recusa post inexistente, sem gravar nem enviar e-mail", async () => {
+    sanityFetch.mockResolvedValue([]);
+
+    expect(await submit({ postId: "post-inexistente" })).toEqual(failure);
+
+    expect(insert).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("recusa com o Sanity fora do ar, sem dado do comentário no log", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    sanityFetch.mockRejectedValue(new Error("falha com Comentário fictício de Pessoa Fictícia"));
+
+    expect(await submit()).toEqual(failure);
+
+    expect(insert).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+    expect(log.mock.calls).toEqual([["post paths read failed"]]);
+    log.mockRestore();
+  });
+
   it("não perde o comentário quando o e-mail falha", async () => {
     send.mockResolvedValue({ data: null, error: { message: "Falha fictícia" } });
 
@@ -79,7 +115,7 @@ describe("envio de comentário", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     insert.mockRejectedValue(new Error("falha com Comentário fictício de Pessoa Fictícia"));
 
-    expect(await submit()).toEqual({ ok: false, message: "Não foi possível enviar o comentário." });
+    expect(await submit()).toEqual(failure);
 
     expect(send).not.toHaveBeenCalled();
     expect(log.mock.calls).toEqual([["comment insert failed (no database code)"]]);
@@ -94,9 +130,10 @@ describe("envio de comentário", () => {
     log.mockRestore();
   });
 
-  it("finge sucesso e não grava quando o campo armadilha é preenchido", async () => {
+  it("finge sucesso no campo armadilha, sem consultar o Sanity nem gravar", async () => {
     expect(await submit({ website: "https://robo.test" })).toEqual(success);
 
+    expect(sanityFetch).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
   });
@@ -113,13 +150,14 @@ describe("envio de comentário", () => {
     expect(insert).not.toHaveBeenCalled();
   });
 
-  it("não grava quando o limite por hora foi atingido", async () => {
+  it("não grava nem consulta o Sanity quando o limite por hora foi atingido", async () => {
     count.value = 3;
 
     expect(await submit()).toEqual({
       ok: false,
       message: "Limite de comentários atingido. Tente novamente mais tarde.",
     });
+    expect(sanityFetch).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
   });
 });

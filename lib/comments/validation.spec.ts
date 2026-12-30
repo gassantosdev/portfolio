@@ -3,8 +3,6 @@ import { submitCommentSchema } from "@/lib/comments/validation";
 
 const validInput = {
   postId: "post-1",
-  postSlug: "um-post",
-  postTitle: "Um post",
   body: "Comentário fictício",
 };
 
