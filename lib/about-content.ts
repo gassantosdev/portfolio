@@ -10,7 +10,7 @@ export const aboutPageContent = {
   /** A primeira frase da página, usada também nos metadados. */
   opening,
   paragraphs: [
-    "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário, imobiliário e automotivo. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
+    "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário e imobiliário, do crédito consignado e Pix ao monitoramento de recebíveis. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
     "A prestação de serviços é feita pela G Santos Tech. Convites para integrar times também são bem-vindos.",
   ],
   photoAlt: "Foto de Gleydson Santos",
@@ -32,6 +32,7 @@ export const experienceContent: { id: string; title: string; entries: TimelineEn
   id: "experiencia",
   title: "Experiência",
   entries: [
+    { period: "Desde 2026", title: "Backend", place: "Trino Pagamentos" },
     { period: "2025 a 2026", title: "Full-stack", place: "AutoInsp" },
     { period: "2025", title: "Backend", place: "MB Labs" },
     { period: "2022 a 2026", title: "Full-stack e Tech Lead", place: "Trinus Co" },
@@ -43,8 +44,8 @@ export const educationContent: { id: string; title: string; entries: TimelineEnt
   id: "formacao",
   title: "Formação",
   entries: [
-    { period: "2023 a 2025", title: "MBA em Arquitetura FullCycle", place: "Faculdade Brasília" },
+    { period: "2023 a 2025", title: "MBA em Arquitetura FullCycle", place: "Faculdade Full Cycle de Tecnologia" },
     { period: "2021 a 2022", title: "Pós em Engenharia de Software", place: "Estácio" },
-    { period: "2014 a 2017", title: "Gestão de Sistemas de Informação", place: "CESMAC" },
+    { period: "2014 a 2018", title: "Bacharelado em Sistemas de Informação", place: "CESMAC" },
   ],
 };

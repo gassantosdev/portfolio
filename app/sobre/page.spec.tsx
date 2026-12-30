@@ -35,7 +35,7 @@ describe("página sobre", () => {
     const intro = container.querySelector("h1")?.parentElement;
     expect([...(intro?.querySelectorAll("p") ?? [])].map((p) => p.textContent)).toEqual([
       opening,
-      "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário, imobiliário e automotivo. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
+      "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário e imobiliário, do crédito consignado e Pix ao monitoramento de recebíveis. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
       "A prestação de serviços é feita pela G Santos Tech. Convites para integrar times também são bem-vindos.",
     ]);
   });
@@ -68,6 +68,7 @@ describe("página sobre", () => {
     render(<AboutPage />);
 
     expect(readRows("Experiência")).toEqual([
+      ["Desde 2026", "Backend, Trino Pagamentos"],
       ["2025 a 2026", "Full-stack, AutoInsp"],
       ["2025", "Backend, MB Labs"],
       ["2022 a 2026", "Full-stack e Tech Lead, Trinus Co"],
@@ -79,9 +80,9 @@ describe("página sobre", () => {
     render(<AboutPage />);
 
     expect(readRows("Formação")).toEqual([
-      ["2023 a 2025", "MBA em Arquitetura FullCycle, Faculdade Brasília"],
+      ["2023 a 2025", "MBA em Arquitetura FullCycle, Faculdade Full Cycle de Tecnologia"],
       ["2021 a 2022", "Pós em Engenharia de Software, Estácio"],
-      ["2014 a 2017", "Gestão de Sistemas de Informação, CESMAC"],
+      ["2014 a 2018", "Bacharelado em Sistemas de Informação, CESMAC"],
     ]);
   });
 
