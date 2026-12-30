@@ -49,6 +49,12 @@ describe("tokens de cor", () => {
     expect((dark[`--color-${token}`] ?? light[`--color-${token}`])?.toLowerCase()).toBe(darkColor);
   });
 
+  it("tem uma cor própria para a malha em cada tema", () => {
+    expect(light["--color-mesh"]).toBeDefined();
+    expect(dark["--color-mesh"]).toBeDefined();
+    expect(dark["--color-mesh"]).not.toBe(light["--color-mesh"]);
+  });
+
   it("usa Sora nos títulos, Hanken Grotesk no texto e a mono do sistema no código", () => {
     expect(light["--font-display"]).toContain("var(--font-sora)");
     expect(light["--font-body"]).toContain("var(--font-hanken-grotesk)");

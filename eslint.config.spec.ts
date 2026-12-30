@@ -66,7 +66,7 @@ export function Example({ isOpen }: { isOpen: boolean }) {
 
   it.each([
     "app/page.tsx",
-    "components/sections/HeroSection.tsx",
+    "components/home/HomeHero.tsx",
     "lib/content.ts",
   ])("verifica %s", async (filePath) => {
     await expect(eslint.isPathIgnored(filePath)).resolves.toBe(false);

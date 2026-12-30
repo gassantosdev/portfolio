@@ -27,13 +27,16 @@ export const headerContent = {
 };
 
 export const heroContent = {
-  greeting: "Olá, meu nome é",
   name: "Gleydson Santos",
-  title: "Engenheiro de software",
-  subtitle:
-    "Unindo arquitetura, engenharia de software e visão de produto para entregar soluções robustas.",
-  hudLabel: "// SYS.ONLINE",
-  ctaSecondary: "LinkedIn",
+  tagline: "Sistemas, integrações e IA para empresas.",
+  contactLink: { id: "hero_contato", label: "Falar sobre um projeto", href: "#contato" },
+  servicesLink: { id: "hero_servicos", label: "Conhecer os serviços", href: "/servicos" },
+  markLabel:
+    "Um traço único em forma de infinito. A volta da esquerda é o produto, a da direita é o código.",
+  halves: [
+    { title: "Produto", text: "o que construir e por quê" },
+    { title: "Código", text: "como construir e manter" },
+  ],
 };
 
 export const experienceContent = {

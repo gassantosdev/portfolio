@@ -29,6 +29,8 @@
   --color-phase-5: #1b3bb3;
   --color-phase-6: #1f45d4;
   --color-phase-7: #2350f5;
+  /* Linhas da malha da hero; a opacidade vem de lib/mesh. */
+  --color-mesh: #2350f5;
 
   --color-glass-border: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
   --color-danger: #b42318;
@@ -67,6 +69,7 @@
   --color-phase-5: #809cff;
   --color-phase-6: #688aff;
   --color-phase-7: #4f78ff;
+  --color-mesh: #9db2ff;
   --color-danger: #fca5a5;
   --color-admin: #fcd34d;
 }
