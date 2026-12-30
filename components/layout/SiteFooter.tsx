@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { FooterColumn } from "@/components/layout/FooterColumn";
+import { WindMesh } from "@/components/ui/WindMesh";
 import { contactContent, footerContent, siteConfig } from "@/lib/content";
 
 const contactLinks = [
@@ -14,8 +15,10 @@ const contactLinks = [
 export function SiteFooter({ recentPosts }: { recentPosts?: ReactNode }) {
   return (
     // O contorno de foco do site não tem contraste sobre o fundo escuro do rodapé.
-    <footer className="bg-footer text-base text-on-footer [&_a:focus-visible]:outline-on-footer">
-      <div className="mx-auto max-w-[1080px] px-6 pt-[88px] pb-10">
+    <footer className="relative bg-footer text-base text-on-footer [&_a:focus-visible]:outline-on-footer">
+      {/* Da base até 65% da altura. O fundo é escuro nos dois temas, por isso a linha é clara. */}
+      <WindMesh className="bottom-0 left-0 h-[65%] w-full mask-t-from-0% mask-t-to-100% opacity-[0.075] [--color-mesh:var(--color-on-footer-muted)] lg:opacity-15" />
+      <div className="relative mx-auto max-w-[1080px] px-6 pt-[88px] pb-10">
         <div className="flex flex-wrap items-center gap-x-10 gap-y-6 pb-16">
           {/* A metade "produto" da marca fica clara sobre o fundo escuro. */}
           <BrandMark

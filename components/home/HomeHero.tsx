@@ -1,12 +1,13 @@
 import { HeroLink } from "@/components/home/HeroLink";
-import { HeroMesh } from "@/components/home/HeroMesh";
 import { BrandMark } from "@/components/layout/BrandMark";
+import { WindMesh } from "@/components/ui/WindMesh";
 import { heroContent } from "@/lib/content";
 
 export function HomeHero() {
   return (
     <div className="relative">
-      <HeroMesh />
+      {/* Da borda direita até 65% da largura; em tela pequena, onde o texto passa por cima, metade da opacidade. */}
+      <WindMesh className="top-0 right-0 h-full w-[65%] mesh-fade opacity-[0.075] lg:opacity-15" />
       <div className="relative mx-auto flex max-w-[1080px] flex-col items-center px-6 pt-20 pb-28 text-center">
         <h1 className="font-display m-0 text-[clamp(44px,7.4vw,88px)] leading-[1.04] tracking-[-0.045em]">
           {heroContent.name}

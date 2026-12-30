@@ -1,56 +1,66 @@
 import { expect, test, type Page } from "@playwright/test";
+import { maxAlpha, maxContrast } from "./support/mesh";
 
 const mesh = (page: Page) => page.locator("#inicio canvas");
 const title = (page: Page) => page.getByRole("heading", { level: 1, name: "Gleydson Santos" });
 const snapshot = (page: Page) => mesh(page).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 
-/** Maior opacidade (0 a 255) numa faixa vertical do canvas, dada em frações da largura. */
-function maxAlpha(page: Page, from: number, to: number) {
-  return mesh(page).evaluate(
-    (canvas: HTMLCanvasElement, [start, end]) => {
-      const x = Math.floor(canvas.width * start);
-      const width = Math.max(1, Math.floor(canvas.width * (end - start)));
-      const { data } = canvas.getContext("2d")!.getImageData(x, 0, width, canvas.height / 3);
-      return data.reduce((max, value, index) => (index % 4 === 3 ? Math.max(max, value) : max), 0);
-    },
-    [from, to],
-  );
-}
-
-test("a malha cobre a metade direita e some em direção ao meio", async ({ page }) => {
+test("a malha cobre 65% da largura, a partir da direita, e some para a esquerda", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/");
   const viewport = await page.evaluate(() => document.documentElement.clientWidth);
 
   const box = await mesh(page).boundingBox();
-  expect(box?.x).toBeCloseTo(viewport / 2, 0);
-  expect(box?.width).toBeCloseTo(viewport / 2, 0);
+  expect(box?.x).toBeCloseTo(viewport * 0.35, 0);
+  expect(box?.width).toBeCloseTo(viewport * 0.65, 0);
 
-  await expect.poll(() => maxAlpha(page, 0.9, 1)).toBeGreaterThan(0);
-  const limit = 255 * (viewport < 1024 ? 0.175 : 0.35);
-  expect(await maxAlpha(page, 0.9, 1)).toBeLessThanOrEqual(Math.ceil(limit) + 1);
-  expect(await maxAlpha(page, 0, 0.05)).toBeLessThanOrEqual(1);
+  await expect.poll(() => maxAlpha(mesh(page))).toBeGreaterThan(0);
+  // O alto da hero, onde não há texto.
+  const hero = page.locator("#inicio");
+  const contrast = (from: number, to: number) =>
+    maxContrast(hero, "body", ({ x, y, width }) => ({ x: x + width * from, y: y + 4, width: width * (to - from), height: 60 }));
+  const [left, limit, middle, edge] = [
+    await contrast(0, 0.34),
+    // Perto do limite ela já precisa ser vista, e não só existir.
+    await contrast(0.4, 0.45),
+    await contrast(0.65, 0.7),
+    await contrast(0.94, 1),
+  ];
+  expect(left).toBe(0);
+  expect(limit).toBeGreaterThanOrEqual(1);
+  expect(middle).toBeGreaterThan(limit);
+  expect(edge).toBeGreaterThan(middle);
+  expect(edge).toBeLessThanOrEqual(255 * (viewport < 1024 ? 0.075 : 0.15) + 1);
 });
 
-test("a malha se move", async ({ page }) => {
+test("em tela grande, a malha se move", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1024, height: 740 });
   await page.goto("/");
-  await expect.poll(() => maxAlpha(page, 0.9, 1)).toBeGreaterThan(0);
+  await expect.poll(() => maxAlpha(mesh(page))).toBeGreaterThan(0);
 
   const first = await snapshot(page);
 
   await expect.poll(() => snapshot(page)).not.toBe(first);
 });
 
-test("com movimento reduzido, a malha aparece parada", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect.poll(() => maxAlpha(page, 0.9, 1)).toBeGreaterThan(0);
+for (const { name, width, reducedMotion } of [
+  { name: "com movimento reduzido", width: 1280, reducedMotion: "reduce" },
+  { name: "em tela pequena", width: 1023, reducedMotion: "no-preference" },
+  { name: "no celular", width: 360, reducedMotion: "no-preference" },
+] as const) {
+  test(`${name}, a malha aparece parada`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    await expect.poll(() => maxAlpha(mesh(page))).toBeGreaterThan(0);
 
-  const first = await snapshot(page);
-  await page.waitForTimeout(300);
+    const first = await snapshot(page);
+    await page.waitForTimeout(300);
 
-  expect(await snapshot(page)).toBe(first);
-});
+    expect(await snapshot(page)).toBe(first);
+  });
+}
 
 test("os links da hero são clicáveis sobre a malha", async ({ page }) => {
   await page.goto("/");

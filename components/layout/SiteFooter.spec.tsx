@@ -86,4 +86,12 @@ describe("rodapé", () => {
     ).toBeDefined();
     expect(footer().getByRole("link", { name: "Voltar ao topo" }).getAttribute("href")).toBe("#topo");
   });
+
+  it("tem a malha decorativa atrás do conteúdo", () => {
+    render(<SiteFooter />);
+
+    const canvas = screen.getByRole("contentinfo").querySelector("canvas");
+    expect(canvas?.getAttribute("aria-hidden")).toBe("true");
+    expect(canvas?.className).toContain("pointer-events-none");
+  });
 });

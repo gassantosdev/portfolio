@@ -1,12 +1,13 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HeroMesh } from "@/components/home/HeroMesh";
+import { WindMesh } from "@/components/ui/WindMesh";
 
 const size = { width: 640, height: 600 };
 const frames = new Map<number, FrameRequestCallback>();
 const strokes: string[] = [];
 let lastFrameId = 0;
 let isReducedMotion = false;
+let isCompact = false;
 let visibility: DocumentVisibilityState = "visible";
 let intersect: (isIntersecting: boolean) => void;
 let resize: () => void;
@@ -15,16 +16,12 @@ const disconnect = vi.fn();
 
 const context = {
   strokeStyle: "",
-  fillStyle: "" as unknown,
   lineWidth: 0,
-  globalCompositeOperation: "source-over",
   setTransform: vi.fn(),
   clearRect: vi.fn(),
   beginPath: vi.fn(),
   moveTo: vi.fn(),
   lineTo: vi.fn(),
-  fillRect: vi.fn(),
-  createLinearGradient: () => ({ addColorStop: vi.fn() }),
   stroke: () => strokes.push(context.strokeStyle),
 };
 
@@ -40,7 +37,7 @@ function setVisibility(state: DocumentVisibilityState) {
 }
 
 function renderMesh() {
-  const view = render(<HeroMesh />);
+  const view = render(<WindMesh className="h-full" />);
   const canvas = view.container.querySelector("canvas") as HTMLCanvasElement;
   return { ...view, canvas };
 }
@@ -49,6 +46,7 @@ beforeEach(() => {
   frames.clear();
   strokes.length = 0;
   isReducedMotion = false;
+  isCompact = false;
   visibility = "visible";
   size.width = 640;
   motionListeners = new Set();
@@ -68,9 +66,9 @@ beforeEach(() => {
     return lastFrameId;
   });
   vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
-  vi.stubGlobal("matchMedia", () => ({
+  vi.stubGlobal("matchMedia", (query: string) => ({
     get matches() {
-      return isReducedMotion;
+      return query.includes("width") ? isCompact : isReducedMotion;
     },
     addEventListener: (_type: string, listener: () => void) => motionListeners.add(listener),
     removeEventListener: (_type: string, listener: () => void) => motionListeners.delete(listener),
@@ -103,7 +101,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("malha da hero", () => {
+describe("malha ao vento", () => {
   it("é decorativa e não recebe toque", () => {
     const { canvas } = renderMesh();
 
@@ -111,15 +109,61 @@ describe("malha da hero", () => {
     expect(canvas.className).toContain("pointer-events-none");
   });
 
+  it("só desenha quando aparece na tela", () => {
+    isReducedMotion = true;
+    renderMesh();
+    resize();
+    intersect(false);
+    expect(strokes).toEqual([]);
+
+    intersect(true);
+    expect(strokes).toHaveLength(1);
+  });
+
   it("anima quando está visível", () => {
     renderMesh();
     intersect(true);
     const before = strokes.length;
 
-    runFrame(16);
-    runFrame(32);
+    runFrame(0);
+    runFrame(33);
 
     expect(strokes.length).toBe(before + 2);
+    expect(frames.size).toBe(1);
+  });
+
+  it.each([60, 120, 144])("em tela de %i Hz, desenha no máximo 30 vezes por segundo", (rate) => {
+    renderMesh();
+    intersect(true);
+    const before = strokes.length;
+
+    for (let frame = 0; frame < rate; frame += 1) runFrame((frame * 1_000) / rate);
+
+    expect(strokes.length - before).toBeLessThanOrEqual(31);
+    expect(strokes.length - before).toBeGreaterThanOrEqual(28);
+  });
+
+  it("em tela pequena, desenha parada e com resolução menor", () => {
+    isCompact = true;
+    vi.stubGlobal("devicePixelRatio", 3);
+    const { canvas } = renderMesh();
+    intersect(true);
+
+    expect(strokes.length).toBeGreaterThan(0);
+    expect(frames.size).toBe(0);
+    expect(canvas.width).toBe(960);
+  });
+
+  it("para ao encolher a janela e volta ao alargar", () => {
+    renderMesh();
+    intersect(true);
+
+    isCompact = true;
+    motionListeners.forEach((listener) => listener());
+    expect(frames.size).toBe(0);
+
+    isCompact = false;
+    motionListeners.forEach((listener) => listener());
     expect(frames.size).toBe(1);
   });
 
@@ -197,6 +241,7 @@ describe("malha da hero", () => {
   it("trocar o tema redesenha com a cor do token novo", async () => {
     isReducedMotion = true;
     renderMesh();
+    intersect(true);
     expect(strokes.at(-1)).toBe("#2350f5");
 
     document.documentElement.setAttribute("data-theme", "dark");

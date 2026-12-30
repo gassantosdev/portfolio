@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { maxAlpha, maxContrast } from "./support/mesh";
 
 const paths = ["/", "/blog"];
 
@@ -120,5 +121,35 @@ for (const theme of ["light", "dark"] as const) {
       .analyze();
 
     expect(violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`no tema ${theme}, a malha do rodapé sobe da base até 65% da altura`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    const mesh = footer.locator("canvas");
+    await mesh.scrollIntoViewIfNeeded();
+    await expect.poll(() => maxAlpha(mesh)).toBeGreaterThan(0);
+
+    const [outer, inner] = [(await footer.boundingBox())!, (await mesh.boundingBox())!];
+    expect(inner.width).toBeCloseTo(outer.width, 0);
+    expect(inner.height).toBeCloseTo(outer.height * 0.65, 0);
+    expect(inner.y + inner.height).toBeCloseTo(outer.y + outer.height, 0);
+
+    // A margem esquerda, onde não há texto. As frações são da altura, de cima para baixo.
+    const contrast = (from: number, to: number) =>
+      maxContrast(footer, "footer", ({ x, y, height }) => ({ x, y: y + height * from, width: 20, height: height * (to - from) }));
+    const [top, limit, middle, base] = [
+      await contrast(0, 0.34),
+      await contrast(0.4, 0.47),
+      await contrast(0.65, 0.72),
+      await contrast(0.93, 1),
+    ];
+    expect(top).toBe(0);
+    expect(limit).toBeGreaterThanOrEqual(1);
+    expect(middle).toBeGreaterThan(limit);
+    expect(base).toBeGreaterThan(middle);
   });
 }

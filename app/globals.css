@@ -29,7 +29,7 @@
   --color-phase-5: #1b3bb3;
   --color-phase-6: #1f45d4;
   --color-phase-7: #2350f5;
-  /* Linhas da malha da hero; a opacidade vem de lib/mesh. */
+  /* Linhas da malha da hero; a opacidade vem das classes de WindMesh. */
   --color-mesh: #2350f5;
 
   --color-divider: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
@@ -72,6 +72,21 @@
   --color-syntax-string: #86efac;
   --color-syntax-number: #fdba74;
   --color-syntax-function: #d8b4fe;
+}
+
+/* A malha da hero some para a esquerda e, em curva suave, perto do fim da seção. */
+@utility mesh-fade {
+  mask-image:
+    linear-gradient(to right, transparent, black),
+    linear-gradient(
+      to bottom,
+      black 55%,
+      rgb(0 0 0 / 84%) 66.25%,
+      rgb(0 0 0 / 50%) 77.5%,
+      rgb(0 0 0 / 16%) 88.75%,
+      transparent
+    );
+  mask-composite: intersect;
 }
 
 @layer base {
