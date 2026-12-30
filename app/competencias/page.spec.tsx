@@ -133,7 +133,7 @@ const areas = [
       ],
       [
         "Liderança técnica",
-        "Experiência na coordenação de um time de quatro pessoas, do planejamento à entrega.",
+        "Experiência na coordenação de um time, do planejamento à entrega.",
       ],
     ],
     details: [],

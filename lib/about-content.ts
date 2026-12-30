@@ -24,7 +24,7 @@ export const principlesContent = {
     { name: "Dúvidas cedo", text: "Perguntas no início, quando mudar de ideia ainda custa pouco." },
     { name: "Decisões registradas", text: "Motivo, custo e alternativas descartadas ficam por escrito." },
     { name: "Medição", text: "Comparação com o ponto de partida antes de dar uma melhoria por concluída." },
-    { name: "Estudo contínuo", text: "Foco atual em nuvem com AWS e engenharia com IA." },
+    { name: "Estudo contínuo", text: "Foco atual em engenharia com IA e nuvem com AWS." },
   ],
 };
 

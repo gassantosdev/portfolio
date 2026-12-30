@@ -165,7 +165,7 @@ export const skillAreas: SkillArea[] = [
       },
       {
         name: "Liderança técnica",
-        text: "Experiência na coordenação de um time de quatro pessoas, do planejamento à entrega.",
+        text: "Experiência na coordenação de um time, do planejamento à entrega.",
       },
     ],
     details: [],

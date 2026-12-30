@@ -60,7 +60,7 @@ describe("página sobre", () => {
       ["Dúvidas cedo", "Perguntas no início, quando mudar de ideia ainda custa pouco."],
       ["Decisões registradas", "Motivo, custo e alternativas descartadas ficam por escrito."],
       ["Medição", "Comparação com o ponto de partida antes de dar uma melhoria por concluída."],
-      ["Estudo contínuo", "Foco atual em nuvem com AWS e engenharia com IA."],
+      ["Estudo contínuo", "Foco atual em engenharia com IA e nuvem com AWS."],
     ]);
   });
 
