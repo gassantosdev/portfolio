@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminSubpageHeader } from "@/components/admin/AdminSubpageHeader";
 import { CommentModerationPanel } from "@/components/admin/CommentModerationPanel";
+import { adminContent } from "@/lib/admin-content";
 import { auth } from "@/lib/auth";
 import { listCommentsByStatus } from "@/lib/comments/moderate";
 import type { Comment } from "@/lib/comments/types";
@@ -30,28 +32,22 @@ export default async function AdminCommentsPage() {
   const allComments = [...pending, ...approved, ...rejected] as Comment[];
   const postIds = allComments.map((comment) => comment.post_id).filter(Boolean) as string[];
   const postPaths = await getPostPathsByIds(postIds);
+  const { title, description, unavailable } = adminContent.moderation;
 
   return (
-    <div className="min-h-screen px-4 py-28 md:px-8">
-      <div className="mx-auto max-w-5xl">
-        <AdminSubpageHeader
-          title="Curadoria de comentários"
-          description="Aprove, rejeite ou revise comentários enviados nos posts."
-        />
+    <AdminShell signedIn>
+      <AdminSubpageHeader title={title} description={description} />
 
-        {!isSupabaseConfigured ? (
-          <p className="font-mono text-xs tracking-widest text-text-secondary uppercase">
-            Supabase não configurado.
-          </p>
-        ) : (
-          <CommentModerationPanel
-            pending={pending}
-            approved={approved}
-            rejected={rejected}
-            postPaths={postPaths}
-          />
-        )}
-      </div>
-    </div>
+      {!isSupabaseConfigured ? (
+        <p className="text-text-secondary">{unavailable}</p>
+      ) : (
+        <CommentModerationPanel
+          pending={pending}
+          approved={approved}
+          rejected={rejected}
+          postPaths={postPaths}
+        />
+      )}
+    </AdminShell>
   );
 }

@@ -15,6 +15,23 @@ test("o login do admin não tem violação séria nova", async ({ page }) => {
   expect(violations.filter((violation) => !knownViolations.includes(violation))).toEqual([]);
 });
 
+for (const width of [320, 360, 1280]) {
+  test(`em ${width} px, o login cabe na tela e os alvos têm 44 px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const targets = page.locator("header, main").locator("a, button");
+    await expect(targets).toHaveCount(3);
+    for (const target of await targets.all()) {
+      expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+}
+
 test("o apoio de acessibilidade aponta uma violação séria introduzida", async ({ page }) => {
   await page.evaluate(() => {
     const image = document.createElement("img");
