@@ -43,8 +43,8 @@ export function CopyEmailButton() {
   };
 
   return (
-    <>
-      <div className="inline-flex min-h-12 max-w-full items-center rounded-full bg-action text-on-action">
+    <div className="relative max-w-full">
+      <div className="flex min-h-12 w-fit max-w-full items-center rounded-full bg-action text-on-action">
         <a
           href={`${mailto}?subject=${contactContent.emailSubject}`}
           onClick={() => trackClick("contact_e-mail", contactContent.emailEventLabel)}
@@ -62,11 +62,14 @@ export function CopyEmailButton() {
           <CopyIcon isCopied={result === "copied"} />
         </button>
       </div>
-      {/* Último item da linha, para o aviso não empurrar os links. */}
-      <span role="status" className="order-last text-base text-text-secondary">
+      {/* O espaço do aviso é fixo no celular e fora do fluxo nas telas maiores: os links não se movem. */}
+      <span
+        role="status"
+        className="mt-1 block min-h-[1lh] pl-4 text-base text-text-secondary sm:absolute sm:top-full sm:left-0 sm:pl-[26px] sm:whitespace-nowrap"
+      >
         {result === "copied" && contactContent.copied}
         {result === "failed" && contactContent.copyFailed}
       </span>
-    </>
+    </div>
   );
 }

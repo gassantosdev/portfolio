@@ -67,6 +67,47 @@ test("copiar o e-mail avisa o resultado", async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("gassantos.dev@gmail.com");
 });
 
+for (const width of [320, 640, 1280]) {
+  test(`em ${width} px, o aviso de cópia aparece logo abaixo do e-mail, sem mover os links`, async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    const contact = page.locator("#contato");
+    const email = contact.getByRole("link", { name: "gassantos.dev@gmail.com" });
+    const linkedIn = contact.getByRole("link", { name: "LinkedIn" });
+    // Distâncias dentro da seção: a rolagem até o botão não as altera.
+    const linkOffset = async () => {
+      const [section, link] = [await contact.boundingBox(), await linkedIn.boundingBox()];
+      return [link!.x - section!.x, link!.y - section!.y].map(Math.round);
+    };
+    const before = await linkOffset();
+
+    const notice = contact.getByRole("status");
+    await expect(async () => {
+      await contact.getByRole("button", { name: "Copiar e-mail" }).click();
+      await expect(notice).toHaveText("E-mail copiado", { timeout: 1_000 });
+    }).toPass();
+
+    const boxes = await contact.evaluate((section) => {
+      const box = (element: Element) => element.getBoundingClientRect().toJSON() as DOMRect;
+      return {
+        notice: box(section.querySelector('[role="status"]')!),
+        email: box(section.querySelector('a[href^="mailto:"]')!),
+        linkedIn: box(section.querySelector('a[href*="linkedin"]')!),
+      };
+    });
+    expect(boxes.notice.top).toBeGreaterThanOrEqual(boxes.email.bottom);
+    expect(boxes.notice.top - boxes.email.bottom).toBeLessThanOrEqual(12);
+    expect(boxes.notice.left).toBeLessThan(boxes.email.right);
+    const isOverLink =
+      boxes.notice.bottom > boxes.linkedIn.top && boxes.notice.right > boxes.linkedIn.left &&
+      boxes.notice.top < boxes.linkedIn.bottom;
+    expect(isOverLink).toBe(false);
+    expect(await linkOffset()).toEqual(before);
+    await expect(email).toBeVisible();
+  });
+}
+
 for (const theme of ["light", "dark"] as const) {
   test(`cabeçalho, contato e rodapé no tema ${theme} não têm violação séria`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
