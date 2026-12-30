@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CommentBody } from "@/components/blog/CommentBody";
 import type { PublicComment } from "@/lib/comments/types";
+import { commentsContent } from "@/lib/content";
 
 function formatDateTime(date: string) {
   return new Intl.DateTimeFormat("pt-BR", {
@@ -13,59 +14,50 @@ function formatDateTime(date: string) {
 
 function displayName(name: string | null) {
   const trimmed = name?.trim();
-  return trimmed ? trimmed : "Anônimo";
+  return trimmed ? trimmed : commentsContent.anonymous;
 }
 
-type CommentListItemProps = {
-  comment: PublicComment;
-};
-
-function ChevronIcon({ collapsed }: { collapsed: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className={`h-4 w-4 text-text-secondary transition-transform duration-200 ${
-        collapsed ? "-rotate-90" : ""
-      }`}
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-export function CommentListItem({ comment }: CommentListItemProps) {
+export function CommentListItem({ comment }: { comment: PublicComment }) {
   const [collapsed, setCollapsed] = useState(false);
+  const panelId = useId();
 
   return (
-    <li className="glass-panel rounded-2xl p-6">
+    <li className="rounded-[28px] bg-bg-secondary px-6 py-4">
       <button
         type="button"
         onClick={() => setCollapsed((value) => !value)}
         aria-expanded={!collapsed}
-        className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-left transition-colors hover:text-accent"
+        aria-controls={panelId}
+        className="flex min-h-12 w-full items-center justify-between gap-3 text-left hover:text-accent"
       >
-        <span className="font-display min-w-0 text-lg font-semibold text-text-primary">
-          {displayName(comment.author_name)}
-        </span>
-        <span className="flex min-w-0 items-center gap-3">
-          <time
-            dateTime={comment.created_at}
-            className="font-mono text-xs tracking-widest text-accent uppercase"
-          >
+        <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
+          <span className="font-display min-w-0 font-semibold tracking-[-0.01em]">
+            {displayName(comment.author_name)}
+          </span>
+          <time dateTime={comment.created_at} className="text-base text-text-secondary">
             {formatDateTime(comment.created_at)}
           </time>
-          <ChevronIcon collapsed={collapsed} />
-          <span className="sr-only">{collapsed ? "Expandir comentário" : "Recolher comentário"}</span>
+        </span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`h-5 w-5 shrink-0 text-text-secondary transition-transform ${collapsed ? "" : "rotate-180"}`}
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+        <span className="sr-only">
+          {collapsed ? commentsContent.expand : commentsContent.collapse}
         </span>
       </button>
 
-      {!collapsed && <CommentBody body={comment.body} className="mt-3" />}
+      <div id={panelId} hidden={collapsed}>
+        {!collapsed && <CommentBody body={comment.body} className="mt-2 mb-2" />}
+      </div>
     </li>
   );
 }

@@ -202,6 +202,22 @@ export const blogFallbackContent = {
   articleUnavailable: "Não foi possível carregar este artigo agora. Tente novamente em instantes.",
 };
 
+export const commentsContent = {
+  title: "Comentários",
+  formTitle: "Deixe seu comentário",
+  unavailable: "Comentários indisponíveis no momento.",
+  empty: "Nenhum comentário ainda. Seja o primeiro.",
+  nameLabel: "Nome (opcional)",
+  namePlaceholder: "Seu nome",
+  bodyLabel: "Comentário",
+  bodyPlaceholder: "Escreva seu comentário...",
+  submit: "Enviar comentário",
+  submitting: "Enviando...",
+  anonymous: "Anônimo",
+  expand: "Expandir comentário",
+  collapse: "Recolher comentário",
+};
+
 export const footerContent = {
   tagline: "Sistemas, integrações e IA para empresas.",
   markLabel: "Símbolo de Gleydson Santos",

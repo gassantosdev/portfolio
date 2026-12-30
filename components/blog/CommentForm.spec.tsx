@@ -57,9 +57,63 @@ describe("formulário de comentário", () => {
     fireEvent.change(bodyField(), { target: { value: "Comentário fictício" } });
     fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
 
-    expect((await screen.findByRole("status")).textContent).toBe("Recebido!");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Recebido!"));
     await waitFor(() => expect(bodyField().value).toBe(""));
     expect(nameField().value).toBe("");
+  });
+
+  it("limpa os campos também no segundo envio com sucesso", async () => {
+    submitComment.mockImplementation(async () => ({ ok: true, message: "Recebido!" }));
+    fillAndSend();
+    await waitFor(() => expect(bodyField().value).toBe(""));
+
+    fireEvent.change(bodyField(), { target: { value: "Outro comentário fictício" } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
+
+    await waitFor(() => expect(submitComment).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(bodyField().value).toBe(""));
+  });
+
+  it("liga o erro do comentário ao campo e o anuncia", async () => {
+    submitComment.mockResolvedValue({ ok: false, message: "Comentário muito curto.", field: "body" });
+
+    fillAndSend();
+
+    const alert = await screen.findByRole("alert");
+    expect(bodyField().getAttribute("aria-invalid")).toBe("true");
+    expect(bodyField().getAttribute("aria-describedby")?.split(" ")).toContain(alert.id);
+    expect(nameField().getAttribute("aria-invalid")).toBeNull();
+  });
+
+  it("no limite por hora, mostra a mensagem e não perde o texto", async () => {
+    const message = "Limite de comentários atingido. Tente novamente mais tarde.";
+    submitComment.mockResolvedValue({ ok: false, message });
+    render(<CommentForm {...meta} />);
+    fireEvent.change(nameField(), { target: { value: "Pessoa Fictícia" } });
+    fireEvent.change(bodyField(), { target: { value: "Comentário fictício" } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
+
+    expect((await screen.findByRole("alert")).textContent).toBe(message);
+    expect(nameField().value).toBe("Pessoa Fictícia");
+    expect(bodyField().value).toBe("Comentário fictício");
+    expect(bodyField().getAttribute("aria-invalid")).toBeNull();
+  });
+
+  it("descreve cada campo pelo seu contador e esconde o campo armadilha", () => {
+    const { container } = render(<CommentForm {...meta} />);
+
+    for (const [field, counter] of [
+      [nameField(), "0/40"],
+      [bodyField(), "0/2000"],
+    ] as const) {
+      const id = screen.getByText(counter).id;
+      expect(id).not.toBe("");
+      expect(field.getAttribute("aria-describedby")?.split(" ")).toContain(id);
+    }
+
+    const trap = container.querySelector<HTMLInputElement>('input[name="website"]');
+    expect(trap?.tabIndex).toBe(-1);
+    expect(trap?.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("avisa quando os comentários estão indisponíveis", () => {

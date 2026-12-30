@@ -97,6 +97,18 @@ describe("envio de comentário", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["na validação", "a"],
+    ["depois de tirar o HTML", "<b></b>"],
+  ])("aponta o campo do comentário curto %s", async (_, body) => {
+    expect(await submit({ body })).toEqual({
+      ok: false,
+      message: "Comentário muito curto.",
+      field: "body",
+    });
+    expect(insert).not.toHaveBeenCalled();
+  });
+
   it("não grava quando o limite por hora foi atingido", async () => {
     count.value = 3;
 

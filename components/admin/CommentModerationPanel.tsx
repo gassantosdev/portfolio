@@ -129,7 +129,10 @@ export function CommentModerationPanel({
                 </div>
               </div>
 
-              <CommentBody body={comment.body} className="mt-4" />
+              <CommentBody
+                body={comment.body}
+                className="mt-4 text-sm leading-relaxed text-text-secondary md:text-base"
+              />
 
               {comment.rejection_reason && (
                 <p className="mt-3 font-mono text-xs text-danger">

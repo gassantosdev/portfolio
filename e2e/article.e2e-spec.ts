@@ -3,6 +3,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleShell } from "@/components/blog/ArticleShell";
 import { CodeBlock } from "@/components/blog/CodeBlock";
+import { CommentForm } from "@/components/blog/CommentForm";
+import { CommentList } from "@/components/blog/CommentList";
 import { PostTags } from "@/components/blog/PostTags";
 import { ReferenceItem } from "@/components/blog/ReferenceItem";
 import { findSeriousViolations } from "./support/a11y";
@@ -30,6 +32,12 @@ const markup = renderToStaticMarkup(
     createElement(CodeBlock, { code: table, language: "text" }),
     createElement(PostTags, { tags: [longWord] }),
     referenceList,
+    createElement(CommentForm, { postId: "post-1", postSlug: "um-post", postTitle: "Um post" }),
+    createElement(CommentList, {
+      comments: [
+        { id: "1", author_name: longWord, body: longWord, created_at: "2026-12-29T12:00:00-03:00" },
+      ],
+    }),
   ),
 );
 
