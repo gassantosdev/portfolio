@@ -154,7 +154,7 @@ describe("página de serviços", () => {
         "Conversa sobre o processo atual e o que precisa melhorar. Define como medir e se vale desenvolver.",
       ],
       ["Proposta", "Escopo, entregas, prazo e valor por escrito, com o que fica de fora."],
-      ["Construção", "Entregas parciais em ambiente de teste, com validação a cada etapa."],
+      ["Construção", "Entregas parciais com validação a cada etapa."],
       [
         "Publicação",
         "Entrada em produção, acompanhamento do uso e comparação com o ponto de partida.",

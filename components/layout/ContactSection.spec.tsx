@@ -35,7 +35,11 @@ describe("contato", () => {
 
     expect(container.querySelector("section#contato")).not.toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "Contato para projetos" })).toBeDefined();
-    expect(screen.getByText(/Algumas linhas bastam\./)).toBeDefined();
+    expect(
+      screen.getByText(
+        "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar.",
+      ),
+    ).toBeDefined();
     expect(screen.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       [email, `mailto:${email}?subject=Projeto`],
       ["LinkedIn", "https://www.linkedin.com/in/gassantosdev/"],

@@ -120,7 +120,7 @@ export const projectStepsContent = {
       text: "Conversa sobre o processo atual e o que precisa melhorar. Define como medir e se vale desenvolver.",
     },
     { name: "Proposta", text: "Escopo, entregas, prazo e valor por escrito, com o que fica de fora." },
-    { name: "Construção", text: "Entregas parciais em ambiente de teste, com validação a cada etapa." },
+    { name: "Construção", text: "Entregas parciais com validação a cada etapa." },
     {
       name: "Publicação",
       text: "Entrada em produção, acompanhamento do uso e comparação com o ponto de partida.",

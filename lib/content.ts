@@ -105,7 +105,7 @@ export const deliveryPhasesContent = {
     {
       name: "Desenvolvimento",
       text: "Incrementos verticais, do banco à interface, com a stack definida na fase anterior. Falhas de integração tratadas desde o primeiro incremento e código sempre revisado, com apoio de IA em todo o fluxo.",
-      delivery: "Funcionalidade completa em ambiente de teste a cada incremento",
+      delivery: "Funcionalidade completa validada a cada incremento",
     },
     {
       name: "Qualidade",
@@ -174,7 +174,7 @@ export const contactContent = {
   label: "Contato",
   title: "Contato para projetos",
   description:
-    "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar. Algumas linhas bastam.",
+    "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar.",
   email: "gassantos.dev@gmail.com",
   emailSubject: "Projeto",
   emailEventLabel: "E-mail",

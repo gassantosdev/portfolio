@@ -6,7 +6,7 @@ const phases = [
   ["Discovery", "Mapa do processo, glossário do domínio e escopo priorizado por produto"],
   ["Especificação", "Especificação executável e contratos de API versionados"],
   ["Arquitetura", "Arquitetura proposta, com a justificativa e as alternativas descartadas"],
-  ["Desenvolvimento", "Funcionalidade completa em ambiente de teste a cada incremento"],
+  ["Desenvolvimento", "Funcionalidade completa validada a cada incremento"],
   ["Qualidade", "Relatório de testes e de métricas por versão"],
   ["Produção", "Sistema no ar, documentado e pronto para os próximos passos"],
 ];
