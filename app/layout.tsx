@@ -74,6 +74,8 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className={`${sora.variable} ${hankenGrotesk.variable}`}
+      // Faz o Next não animar a rolagem ao trocar de página.
+      data-scroll-behavior="smooth"
       // O data-theme é posto pelo script antes da hidratação.
       suppressHydrationWarning
     >

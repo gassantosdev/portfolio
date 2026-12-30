@@ -77,7 +77,7 @@ function HeroSectionParallax() {
   return (
     <div
       ref={containerRef}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden scroll-mt-24"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
         <div className="h-[500px] w-[500px] rounded-full bg-accent/5 blur-[120px]" />
@@ -107,7 +107,7 @@ function HeroSectionParallax() {
 
 function HeroSectionStatic() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden scroll-mt-24">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden">
       <div className="relative z-10 w-full px-4 py-24 text-center">
         <HeroCopy animated={false} />
       </div>

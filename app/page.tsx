@@ -9,7 +9,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function Home() {
   return (
     <>
-      <section id="inicio" className="relative scroll-mt-24">
+      <section id="inicio" className="relative">
         <SectionViewTracker sectionId="inicio" sectionLabel="Início" />
         <HeroSection />
       </section>

@@ -100,37 +100,14 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: auto;
-  scroll-padding-top: 5.5rem;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+/* A rolagem é a do navegador; com movimento reduzido, fica imediata. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -148,18 +125,11 @@ body {
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 .glass-panel {
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-glass-border);
-}
-
-.nav-blur {
-  background: color-mix(in srgb, var(--color-bg-primary) 92%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 .hud-label {
@@ -256,10 +226,6 @@ body {
 
 .admin-card-title {
   transition: color 0.2s ease;
-}
-
-.nav-link-active {
-  color: var(--color-accent);
 }
 
 .blog-code-block span {

@@ -1,12 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function openMenu(page: Page) {
-  const toggle = page.getByRole("button", { name: "Abrir menu de navegação" });
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  const opened = page.getByRole("button", { name: "Fechar menu" });
 
   // Antes de a página ficar interativa o toque se perde; por isso a nova tentativa.
   await expect(async () => {
-    if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.tap();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 1_000 });
+    if (await toggle.isVisible()) await toggle.tap();
+    await expect(opened).toHaveAttribute("aria-expanded", "true", { timeout: 1_000 });
   }).toPass();
 }
 

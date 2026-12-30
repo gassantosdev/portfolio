@@ -8,17 +8,23 @@ export const siteConfig = {
   status: "DISPONÍVEL",
 };
 
-export type NavAnchorItem = { id: string; label: string; href?: never };
-export type NavLinkItem = { label: string; href: string; id?: never };
-export type NavItem = NavAnchorItem | NavLinkItem;
+export type NavItem = { label: string; href: string };
 
+// Portfólio entra depois de Competências quando houver projetos reais.
 export const navigation: NavItem[] = [
-  { id: "inicio", label: "Início" },
-  { id: "expertise", label: "Expertise" },
-  { id: "experiencia", label: "Trajetória" },
-  { id: "contato", label: "Contato" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Competências", href: "/competencias" },
+  { label: "Sobre", href: "/sobre" },
   { label: "Blog", href: "/blog" },
+  { label: "Contato", href: "#contato" },
 ];
+
+export const headerContent = {
+  skipLink: "Pular para o conteúdo",
+  navigationLabel: "Principal",
+  openMenu: "Abrir menu",
+  closeMenu: "Fechar menu",
+};
 
 export const heroContent = {
   greeting: "Olá, meu nome é",

@@ -1,40 +1,25 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AmbientOrbs } from "@/components/layout/AmbientOrbs";
-import { GridBackground } from "@/components/layout/GridBackground";
-import { HudNavigation } from "@/components/layout/HudNavigation";
-import { ScrollProgress, ScrollProgressGlow } from "@/components/layout/ScrollProgress";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { usePerfMode } from "@/lib/hooks/usePerfMode";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SkipLink } from "@/components/layout/SkipLink";
 
-type SiteChromeProps = {
-  children: React.ReactNode;
-};
+const CONTENT_ID = "conteudo";
 
-export function SiteChrome({ children }: SiteChromeProps) {
+export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { effectsEnabled } = usePerfMode();
-  const isBlogAdmin = pathname.startsWith("/blog/admin");
-  const isHome = pathname === "/";
-  const showHeavyEffects = effectsEnabled && isHome;
 
-  if (isBlogAdmin) {
+  if (pathname.startsWith("/blog/admin")) {
     return <>{children}</>;
   }
 
   return (
-    <SmoothScrollProvider enabled={effectsEnabled}>
-      {showHeavyEffects && (
-        <>
-          <ScrollProgress />
-          <ScrollProgressGlow />
-          <AmbientOrbs />
-        </>
-      )}
-      <GridBackground animated={showHeavyEffects} />
-      <HudNavigation reduceEffects={!effectsEnabled} />
-      <main className="relative z-10">{children}</main>
-    </SmoothScrollProvider>
+    <>
+      <SkipLink targetId={CONTENT_ID} />
+      <SiteHeader />
+      <main id={CONTENT_ID} tabIndex={-1}>
+        {children}
+      </main>
+    </>
   );
 }

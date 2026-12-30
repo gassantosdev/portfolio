@@ -41,7 +41,7 @@ export function BlogFiltersSidebar({
   onClearTags,
 }: BlogFiltersSidebarProps) {
   return (
-    <aside className="lg:w-52 lg:shrink-0 lg:sticky lg:top-28 lg:self-start">
+    <aside className="lg:w-52 lg:shrink-0 lg:sticky lg:top-6 lg:self-start">
       <div className="space-y-8">
         <div>
           <p className="hud-label mb-4">Buscar</p>

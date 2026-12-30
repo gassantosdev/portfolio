@@ -48,10 +48,12 @@ export function CommentListItem({ comment }: CommentListItemProps) {
         type="button"
         onClick={() => setCollapsed((value) => !value)}
         aria-expanded={!collapsed}
-        className="flex w-full items-baseline justify-between gap-4 text-left transition-colors hover:text-accent"
+        className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-left transition-colors hover:text-accent"
       >
-        <span className="font-display text-lg font-semibold text-text-primary">{displayName(comment.author_name)}</span>
-        <span className="flex shrink-0 items-center gap-3">
+        <span className="font-display min-w-0 text-lg font-semibold text-text-primary">
+          {displayName(comment.author_name)}
+        </span>
+        <span className="flex min-w-0 items-center gap-3">
           <time
             dateTime={comment.created_at}
             className="font-mono text-xs tracking-widest text-accent uppercase"

@@ -114,9 +114,9 @@ export function CommentModerationPanel({
             const postPath = resolvePostPath(comment, postPaths);
 
             return (
-            <li key={comment.id} className="glass-panel rounded-2xl p-5">
+            <li key={comment.id} className="glass-panel rounded-2xl p-5 wrap-break-word">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <p className="admin-kicker">{postPath.title}</p>
                   <p className="font-display mt-2 text-lg font-semibold text-text-primary">
                     {displayName(comment.author_name)}

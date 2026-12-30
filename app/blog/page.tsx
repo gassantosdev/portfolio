@@ -19,7 +19,7 @@ export default async function BlogPage() {
   ]);
 
   return (
-    <div className="min-h-screen px-4 py-28 md:px-8">
+    <div className="min-h-screen px-4 pt-12 pb-28 md:px-8">
       <TrackOnce event={AnalyticsEvents.blogListViewed} properties={{ total_posts: total }} />
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeading
