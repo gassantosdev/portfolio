@@ -10,7 +10,8 @@ const postListProjection = `{
   excerpt,
   publishedAt,
   "listImage": coalesce(listImage, heroImage),
-  tags
+  tags,
+  topic
 }`;
 
 export const postsPaginatedQuery = `{
@@ -28,6 +29,7 @@ export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
   "heroImage": coalesce(heroImage, listImage),
   "ogImage": coalesce(ogImage, heroImage, listImage),
   tags,
+  topic,
   body,
   references[]{
     _key,

@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import type { PostTopic } from "@/lib/blog/topics";
+import type { Post, PostListItem } from "@/lib/sanity/types";
 import {
   postBySlugQuery,
   postsByIdsQuery,
@@ -94,6 +96,45 @@ describe("leitura do Sanity", () => {
         { slug: "um-post" },
         { next: { tags: ["post:um-post"] } },
       );
+    });
+
+    it("pede o tema na lista e no artigo", () => {
+      expect(postsPaginatedQuery).toMatch(/\btags,\s+topic\b/);
+      expect(postBySlugQuery).toMatch(/\btags,\s+topic,/);
+      expectTypeOf<PostListItem["topic"]>().toEqualTypeOf<PostTopic | undefined>();
+      expectTypeOf<Post["topic"]>().toEqualTypeOf<PostTopic | undefined>();
+    });
+
+    it("mantém o tema da lista e descarta o que está fora dela", async () => {
+      const { getPostsPage, getPostBySlug } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValueOnce({
+        posts: [
+          { _id: "1", topic: "Banco de dados" },
+          { _id: "2", topic: "Culinária" },
+          { _id: "3", topic: null },
+          { _id: "4" },
+        ],
+        total: 4,
+      });
+
+      const { posts } = await getPostsPage({});
+
+      expect(posts.map((post) => post.topic)).toEqual([
+        "Banco de dados",
+        undefined,
+        undefined,
+        undefined,
+      ]);
+      expect(posts.map((post) => post._id)).toEqual(["1", "2", "3", "4"]);
+
+      sanity.fetch.mockResolvedValueOnce({ _id: "1", topic: "IA" });
+      expect((await getPostBySlug("um-post"))?.topic).toBe("IA");
+
+      sanity.fetch.mockResolvedValueOnce({ _id: "2", topic: ["Web"] });
+      expect((await getPostBySlug("outro-post"))?.topic).toBeUndefined();
+
+      sanity.fetch.mockResolvedValueOnce(null);
+      expect(await getPostBySlug("sem-post")).toBeNull();
     });
 
     it("lê as tags com a etiqueta posts e descarta as vazias", async () => {

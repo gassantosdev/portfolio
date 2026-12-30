@@ -1,4 +1,5 @@
 import type { PortableTextBlock } from "@portabletext/react";
+import type { PostTopic } from "@/lib/blog/topics";
 
 export type SanityImage = {
   asset?: {
@@ -35,6 +36,7 @@ export type PostListItem = {
   publishedAt: string;
   listImage?: SanityImage;
   tags?: string[];
+  topic?: PostTopic;
 };
 
 export type Post = PostListItem & {

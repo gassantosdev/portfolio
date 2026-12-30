@@ -9,6 +9,7 @@ import {
   postSlugsQuery,
 } from "./queries";
 import { buildPostSearchParams } from "./search";
+import { withKnownTopic } from "./topic";
 import { tryRead } from "./try-read";
 import type { Post, PostListItem } from "./types";
 
@@ -46,7 +47,7 @@ export async function getPostsPage({
     { next: { tags: ["posts"] } }
   );
 
-  const posts = result.posts ?? [];
+  const posts = (result.posts ?? []).map(withKnownTopic);
   const total = result.total ?? 0;
 
   return {
@@ -62,11 +63,13 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const sanity = getSanityClient();
   if (!sanity) return null;
 
-  return sanity.fetch<Post | null>(
+  const post = await sanity.fetch<Post | null>(
     postBySlugQuery,
     { slug },
     { next: { tags: [`post:${slug}`] } }
   );
+
+  return post && withKnownTopic(post);
 }
 
 export async function getAllPostTags(): Promise<string[]> {

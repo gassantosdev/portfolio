@@ -97,6 +97,8 @@ const referenceShape = {
   ],
 };
 
+const topics = ["Banco de dados", "Ferramentas", "Web", "IA"];
+
 function image(name: string) {
   return { name, type: "image", fields: [alt] };
 }
@@ -118,6 +120,8 @@ describe("schemas compilados pelo Sanity", () => {
       image("listImage"),
       image("heroImage"),
       image("ogImage"),
+      // Sem a regra "required": o tema é opcional.
+      { name: "topic", type: "string", rules: [["valid", topics]] },
       { name: "tags", type: "array", of: [{ type: "string" }] },
       {
         name: "body",

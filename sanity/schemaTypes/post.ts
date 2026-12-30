@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { POST_TOPICS } from "../../lib/blog/topics";
 
 export const post = defineType({
   name: "post",
@@ -73,6 +74,15 @@ export const post = defineType({
           type: "string",
         }),
       ],
+    }),
+    defineField({
+      name: "topic",
+      title: "Tema",
+      description: "Opcional. Aparece na lista do blog e serve de filtro.",
+      type: "string",
+      options: {
+        list: POST_TOPICS.map((topic) => ({ title: topic, value: topic })),
+      },
     }),
     defineField({
       name: "tags",
