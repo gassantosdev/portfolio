@@ -14,7 +14,7 @@ export function ContactOptions({ selected, onSelect }: ContactOptionsProps) {
         {contactFormContent.options.map(({ id, label }) => (
           <label
             key={id}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-field px-4 text-base has-checked:border-accent has-checked:bg-bg-control"
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-field bg-bg-primary px-4 text-base has-checked:border-accent has-checked:bg-bg-control"
           >
             <input
               type="radio"

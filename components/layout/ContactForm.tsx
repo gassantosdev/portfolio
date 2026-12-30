@@ -20,7 +20,7 @@ export function ContactForm() {
   const isShownOnField = state.field !== undefined && state.field !== "option";
 
   return (
-    <form action={formAction} onSubmit={submit} className="mt-8 flex max-w-[640px] flex-col gap-5">
+    <form action={formAction} onSubmit={submit} className="flex max-w-[640px] flex-col gap-5">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <ContactOptions selected={fields.option} onSelect={chooseOption} />
