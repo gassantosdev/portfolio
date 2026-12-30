@@ -1,0 +1,50 @@
+// Textos da página /sobre.
+
+export type TimelineEntry = { period: string; title: string; place: string };
+
+const opening =
+  "Desenvolvedor de software com início no frontend, em React, e evolução para APIs, dados e arquitetura.";
+
+export const aboutPageContent = {
+  title: "Sobre",
+  /** A primeira frase da página, usada também nos metadados. */
+  opening,
+  paragraphs: [
+    "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário, imobiliário e automotivo. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
+    "A prestação de serviços é feita pela G Santos Tech. Convites para integrar times também são bem-vindos.",
+  ],
+  photoAlt: "Foto de Gleydson Santos",
+};
+
+export const principlesContent = {
+  id: "principios",
+  title: "Princípios de trabalho",
+  summary: "Clareza antes de velocidade, e cuidado com o que vai para produção.",
+  items: [
+    { name: "Dúvidas cedo", text: "Perguntas no início, quando mudar de ideia ainda custa pouco." },
+    { name: "Decisões registradas", text: "Motivo, custo e alternativas descartadas ficam por escrito." },
+    { name: "Medição", text: "Comparação com o ponto de partida antes de dar uma melhoria por concluída." },
+    { name: "Estudo contínuo", text: "Foco atual em nuvem com AWS e engenharia com IA." },
+  ],
+};
+
+export const experienceContent: { id: string; title: string; entries: TimelineEntry[] } = {
+  id: "experiencia",
+  title: "Experiência",
+  entries: [
+    { period: "2025 a 2026", title: "Full-stack", place: "AutoInsp" },
+    { period: "2025", title: "Backend", place: "MB Labs" },
+    { period: "2022 a 2026", title: "Full-stack e Tech Lead", place: "Trinus Co" },
+    { period: "2021 a 2022", title: "React", place: "Confi" },
+  ],
+};
+
+export const educationContent: { id: string; title: string; entries: TimelineEntry[] } = {
+  id: "formacao",
+  title: "Formação",
+  entries: [
+    { period: "2023 a 2025", title: "MBA em Arquitetura FullCycle", place: "Faculdade Brasília" },
+    { period: "2021 a 2022", title: "Pós em Engenharia de Software", place: "Estácio" },
+    { period: "2014 a 2017", title: "Gestão de Sistemas de Informação", place: "CESMAC" },
+  ],
+};

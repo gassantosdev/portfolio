@@ -1,0 +1,104 @@
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import AboutPage, { metadata } from "@/app/sobre/page";
+
+const findAboutPhoto = vi.hoisted(() => vi.fn());
+
+vi.mock("@/lib/about-photo", () => ({ findAboutPhoto }));
+
+const opening =
+  "Desenvolvedor de software com início no frontend, em React, e evolução para APIs, dados e arquitetura.";
+
+function readRows(name: string) {
+  const region = screen.getByRole("region", { name });
+  return within(region)
+    .getAllByRole("listitem")
+    .map((item) => [...item.children].map((column) => column.textContent));
+}
+
+describe("página sobre", () => {
+  beforeEach(() => findAboutPhoto.mockReturnValue(null));
+  afterEach(cleanup);
+
+  it("publica título, a primeira frase como descrição e o endereço canônico", () => {
+    expect(metadata).toEqual({
+      title: "Sobre",
+      description: opening,
+      alternates: { canonical: "https://gsantos.dev.br/sobre" },
+    });
+  });
+
+  it("abre com o título e a apresentação, na ordem", () => {
+    const { container } = render(<AboutPage />);
+
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sobre");
+    const intro = container.querySelector("h1")?.parentElement;
+    expect([...(intro?.querySelectorAll("p") ?? [])].map((p) => p.textContent)).toEqual([
+      opening,
+      "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário, imobiliário e automotivo. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
+      "A prestação de serviços é feita pela G Santos Tech. Convites para integrar times também são bem-vindos.",
+    ]);
+  });
+
+  it("mostra as seções e os princípios, na ordem", () => {
+    render(<AboutPage />);
+
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Princípios de trabalho",
+      "Experiência",
+      "Formação",
+    ]);
+    const principles = screen.getByRole("region", { name: "Princípios de trabalho" });
+    expect(principles.querySelector("p")?.textContent).toBe(
+      "Clareza antes de velocidade, e cuidado com o que vai para produção.",
+    );
+    expect(
+      within(principles)
+        .getAllByRole("heading", { level: 3 })
+        .map((h) => [h.textContent, h.nextElementSibling?.textContent]),
+    ).toEqual([
+      ["Dúvidas cedo", "Perguntas no início, quando mudar de ideia ainda custa pouco."],
+      ["Decisões registradas", "Motivo, custo e alternativas descartadas ficam por escrito."],
+      ["Medição", "Comparação com o ponto de partida antes de dar uma melhoria por concluída."],
+      ["Estudo contínuo", "Foco atual em nuvem com AWS e engenharia com IA."],
+    ]);
+  });
+
+  it("lista anos, cargos e empresas da experiência, na ordem", () => {
+    render(<AboutPage />);
+
+    expect(readRows("Experiência")).toEqual([
+      ["2025 a 2026", "Full-stack, AutoInsp"],
+      ["2025", "Backend, MB Labs"],
+      ["2022 a 2026", "Full-stack e Tech Lead, Trinus Co"],
+      ["2021 a 2022", "React, Confi"],
+    ]);
+  });
+
+  it("lista anos, cursos e instituições da formação, na ordem", () => {
+    render(<AboutPage />);
+
+    expect(readRows("Formação")).toEqual([
+      ["2023 a 2025", "MBA em Arquitetura FullCycle, Faculdade Brasília"],
+      ["2021 a 2022", "Pós em Engenharia de Software, Estácio"],
+      ["2014 a 2017", "Gestão de Sistemas de Informação, CESMAC"],
+    ]);
+  });
+
+  it("sem foto, não mostra imagem nem a moldura dela", () => {
+    const { container } = render(<AboutPage />);
+
+    expect(screen.queryByRole("img")).toBeNull();
+    const intro = container.querySelector("h1")?.parentElement;
+    expect(intro?.parentElement?.children).toHaveLength(1);
+  });
+
+  it("com foto, mostra a imagem com texto alternativo", () => {
+    findAboutPhoto.mockReturnValue("/foto-ficticia.jpg");
+
+    render(<AboutPage />);
+
+    const photo = screen.getByRole("img", { name: "Foto de Gleydson Santos" });
+    expect(photo.getAttribute("src")).toContain("foto-ficticia.jpg");
+  });
+});

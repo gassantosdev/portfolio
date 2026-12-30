@@ -8,7 +8,7 @@ vi.mock("@/lib/sanity/fetch", () => ({ getPostsForSitemap }));
 const site = "https://gsantos.dev.br";
 
 describe("sitemap", () => {
-  it("lista o início, os serviços, as competências, o blog e cada artigo", async () => {
+  it("lista o início, os serviços, as competências, o sobre, o blog e cada artigo", async () => {
     getPostsForSitemap.mockResolvedValue([
       { slug: "post-novo", publishedAt: "2030-02-01T12:00:00Z" },
       { slug: "post-antigo", publishedAt: "2030-01-01T12:00:00Z" },
@@ -25,6 +25,12 @@ describe("sitemap", () => {
       },
       {
         url: `${site}/competencias`,
+        lastModified: expect.any(Date),
+        changeFrequency: "monthly",
+        priority: 0.8,
+      },
+      {
+        url: `${site}/sobre`,
         lastModified: expect.any(Date),
         changeFrequency: "monthly",
         priority: 0.8,
@@ -51,6 +57,7 @@ describe("sitemap", () => {
       site,
       `${site}/servicos`,
       `${site}/competencias`,
+      `${site}/sobre`,
       `${site}/blog`,
     ]);
   });
