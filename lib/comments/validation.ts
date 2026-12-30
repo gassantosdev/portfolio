@@ -12,9 +12,11 @@ export const submitCommentSchema = z.object({
       const trimmed = value?.trim().slice(0, COMMENT_NAME_MAX);
       return trimmed ? trimmed : null;
     }),
+  // Gravado como foi escrito: quem exibe é que escapa.
   body: z
     .string()
-    .transform((value) => value.slice(0, COMMENT_BODY_MAX))
+    // Antes do corte: o formulário envia a quebra de linha como `\r\n`.
+    .transform((value) => value.replace(/\r\n?/g, "\n").trim().slice(0, COMMENT_BODY_MAX).trimEnd())
     .pipe(z.string().min(3, "Comentário muito curto.")),
   website: z.string().optional(),
 });

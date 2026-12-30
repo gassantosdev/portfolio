@@ -177,6 +177,12 @@ describe("painel de comentários", () => {
     expect(screen.getByText("Notificação não enviada: erro fictício")).toBeDefined();
   });
 
+  it("mostra o texto do comentário como foi escrito", () => {
+    renderPanel({ body: "2 < 3 && List<String>" });
+
+    expect(screen.getByText("2 < 3 && List<String>")).toBeDefined();
+  });
+
   it("avisa quando a aba está vazia", () => {
     render(<CommentModerationPanel pending={[]} approved={[]} rejected={[]} postPaths={{}} />);
 

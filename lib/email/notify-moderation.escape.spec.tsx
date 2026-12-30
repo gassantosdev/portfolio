@@ -57,6 +57,12 @@ describe("dados no HTML do e-mail de moderação", () => {
     },
   );
 
+  it("mostra o texto do comentário como foi escrito", async () => {
+    const page = await emailDocument({ body: "2 < 3 && List<String>" });
+
+    expect(page.querySelector("blockquote")?.textContent).toBe("2 < 3 && List<String>");
+  });
+
   // O DOMParser tolera atributos colados; clientes de e-mail podem não tolerar.
   it("separa os atributos dos links por espaço", async () => {
     await emailDocument({});

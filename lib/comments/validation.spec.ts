@@ -25,6 +25,20 @@ describe("validação do envio de comentário", () => {
     expect(result.body).toBe("b".repeat(2000));
   });
 
+  it("mantém o texto, padroniza as quebras de linha e apara as pontas", () => {
+    const body = "  2 < 3 && List<String>\r\n&copy;\rfim  ";
+
+    expect(submitCommentSchema.parse({ ...validInput, body }).body).toBe(
+      "2 < 3 && List<String>\n&copy;\nfim",
+    );
+  });
+
+  it("conta cada quebra de linha como um caractere antes de cortar", () => {
+    const body = `${"b\r\n".repeat(999)}fi`;
+
+    expect(submitCommentSchema.parse({ ...validInput, body }).body).toBe(`${"b\n".repeat(999)}fi`);
+  });
+
   it("recusa comentário com menos de 3 caracteres", () => {
     const result = submitCommentSchema.safeParse({ ...validInput, body: "ab" });
 

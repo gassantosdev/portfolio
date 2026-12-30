@@ -5,7 +5,7 @@ const send = vi.hoisted(() => vi.fn());
 const insert = vi.hoisted(() => vi.fn());
 const saveNotification = vi.hoisted(() => vi.fn());
 const sanityFetch = vi.hoisted(() => vi.fn());
-const count = vi.hoisted(() => ({ value: 0 }));
+const count = vi.hoisted(() => ({ value: 0, error: null as Error | null }));
 
 vi.mock("resend", () => ({
   Resend: class {
@@ -19,7 +19,10 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
 vi.mock("@/lib/sanity/client", () => ({ getSanityClient: () => ({ fetch: sanityFetch }) }));
 vi.mock("@/lib/comments/repository", () => ({
-  countCommentsSince: async () => count.value,
+  countCommentsSince: async () => {
+    if (count.error) throw count.error;
+    return count.value;
+  },
   insertPendingComment: insert,
   saveNotificationResult: saveNotification,
 }));
@@ -54,6 +57,23 @@ describe("envio de comentário", () => {
     saveNotification.mockReset();
     sanityFetch.mockReset().mockResolvedValue([{ _id: "post-1", slug: "um-post", title: "Um post" }]);
     count.value = 0;
+    count.error = null;
+  });
+
+  it("recusa quando a consulta do limite falha, sem gravar nem enviar e-mail", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    count.error = new Error("falha com Comentário fictício de Pessoa Fictícia");
+
+    expect(await submit()).toEqual({
+      ok: false,
+      message: "Não foi possível enviar o comentário. Tente de novo em alguns instantes.",
+    });
+
+    expect(sanityFetch).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+    expect(log.mock.calls).toEqual([["rate-limit check failed (no database code)"]]);
+    log.mockRestore();
   });
 
   it("grava como pendente e avisa por e-mail", async () => {
@@ -138,9 +158,19 @@ describe("envio de comentário", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it("grava e envia o texto como foi escrito", async () => {
+    const body = "2 < 3 && List<String>";
+
+    expect(await submit({ body })).toEqual(success);
+
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ body }));
+    const { html } = send.mock.calls[0][0] as { html: string };
+    expect(html).toContain(">2 &lt; 3 &amp;&amp; List&lt;String&gt;</blockquote>");
+  });
+
   it.each([
     ["na validação", "a"],
-    ["depois de tirar o HTML", "<b></b>"],
+    ["depois de aparado", "  ab \r\n "],
   ])("aponta o campo do comentário curto %s", async (_, body) => {
     expect(await submit({ body })).toEqual({
       ok: false,

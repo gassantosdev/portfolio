@@ -52,6 +52,16 @@ describe("lista de comentários", () => {
     expect(container.querySelector("img, b")).toBeNull();
   });
 
+  it.each(["2 < 3 && List<String>", "<script>alert(1)</script>", "&lt; &amp;"])(
+    "mostra %s como foi escrito, sem criar elemento",
+    (body) => {
+      const { container } = render(<CommentsSection {...meta} comments={[{ ...comment, body }]} />);
+
+      expect(screen.getByText(body)).toBeDefined();
+      expect(container.querySelector("script, string")).toBeNull();
+    },
+  );
+
   it("sem comentários, mostra a mensagem", () => {
     render(<CommentsSection {...meta} comments={[]} />);
 
