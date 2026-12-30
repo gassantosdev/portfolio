@@ -107,16 +107,16 @@ const areas = [
       ],
       [
         "Metas de qualidade",
-        "Referência de 85% de cobertura e 75% em mutation testing, técnica que confirma se os testes percebem erros no código.",
+        "Referência de 85% de cobertura, com testes que partem dos critérios de aceitação.",
       ],
       [
         "Arquitetura protegida",
-        "Verificação das dependências entre módulos a cada alteração, para manter o código gerado dentro da estrutura definida.",
+        "Revisão das dependências entre módulos a cada alteração, para manter o código gerado dentro da estrutura definida.",
       ],
       ["Revisão humana", "Leitura e aprovação do código por uma pessoa antes de cada entrega."],
     ],
     details: [
-      ["Tecnologias", "Claude Code, Cursor, Stryker e dependency-cruiser."],
+      ["Tecnologias", "Claude Code, Cursor, Antigravity e MCP."],
       [
         "Resulta em",
         "Prazo menor para o sistema chegar a quem usa, com o mesmo critério de qualidade do código escrito à mão.",

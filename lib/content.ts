@@ -109,7 +109,7 @@ export const deliveryPhasesContent = {
     },
     {
       name: "Qualidade",
-      text: "Testes de unidade, integração e aceitação a cada entrega. Metas de 85% de cobertura e de 75% em mutation testing, com verificação de dependências entre módulos.",
+      text: "Testes de unidade, integração e aceitação a cada entrega. Meta de 85% de cobertura, com revisão das dependências entre módulos.",
       delivery: "Relatório de testes e de métricas por versão",
     },
     {

@@ -135,11 +135,11 @@ export const skillAreas: SkillArea[] = [
       },
       {
         name: "Metas de qualidade",
-        text: "Referência de 85% de cobertura e 75% em mutation testing, técnica que confirma se os testes percebem erros no código.",
+        text: "Referência de 85% de cobertura, com testes que partem dos critérios de aceitação.",
       },
       {
         name: "Arquitetura protegida",
-        text: "Verificação das dependências entre módulos a cada alteração, para manter o código gerado dentro da estrutura definida.",
+        text: "Revisão das dependências entre módulos a cada alteração, para manter o código gerado dentro da estrutura definida.",
       },
       {
         name: "Revisão humana",
@@ -147,7 +147,7 @@ export const skillAreas: SkillArea[] = [
       },
     ],
     details: [
-      { term: technologies, text: "Claude Code, Cursor, Stryker e dependency-cruiser." },
+      { term: technologies, text: "Claude Code, Cursor, Antigravity e MCP." },
       {
         term: results,
         text: "Prazo menor para o sistema chegar a quem usa, com o mesmo critério de qualidade do código escrito à mão.",

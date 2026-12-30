@@ -35,6 +35,16 @@ describe("do problema de negócio à produção", () => {
     expect(shown).toEqual(phases.map(([name, delivery]) => [name, `Entrega: ${delivery}`]));
   });
 
+  it("em Qualidade, promete só as metas que são medidas", () => {
+    render(<DeliveryPhases />);
+
+    expect(
+      screen.getByText(
+        "Testes de unidade, integração e aceitação a cada entrega. Meta de 85% de cobertura, com revisão das dependências entre módulos.",
+      ),
+    ).toBeDefined();
+  });
+
   it("leva às competências", () => {
     render(<DeliveryPhases />);
 
