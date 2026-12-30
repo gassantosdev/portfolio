@@ -1,7 +1,7 @@
 export function BlogNotice({ message }: { message: string }) {
   return (
-    <div className="glass-panel rounded-2xl p-10 text-center">
-      <p className="font-mono text-sm tracking-widest text-text-secondary uppercase">{message}</p>
+    <div className="rounded-[28px] bg-bg-secondary px-6 py-10 text-center">
+      <p className="m-0 text-text-secondary">{message}</p>
     </div>
   );
 }

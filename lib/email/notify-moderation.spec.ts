@@ -5,6 +5,9 @@ import { notifyModeration } from "@/lib/email/notify-moderation";
 
 const send = vi.hoisted(() => vi.fn());
 
+// Botão principal, texto dele e o texto secundário (borda da citação).
+const emailColors = { action: "#ff8a1f", onAction: "#0a1030", border: "#505a85" };
+
 vi.mock("resend", () => ({
   Resend: class {
     emails = { send };
@@ -47,6 +50,14 @@ describe("links do e-mail de moderação", () => {
 
     expect(await notifyModeration(comment)).toEqual({ sent: true });
     expect(sentLinks()).toEqual(expectedLinks(siteConfig.url));
+  });
+
+  it("usa só cores do design, sem as do visual antigo", async () => {
+    await notifyModeration(comment);
+
+    const { html } = send.mock.calls[0][0] as { html: string };
+    const colors = new Set(html.match(/#[0-9a-f]{3,8}\b/gi));
+    expect([...colors].sort()).toEqual(Object.values(emailColors).sort());
   });
 
   it("usa o endereço da variável quando preenchida", async () => {

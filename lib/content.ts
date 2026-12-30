@@ -8,7 +8,6 @@ export const siteConfig = {
     "Engenheiro de Software Backend e Fullstack com Node.js, NestJS e TypeScript — arquitetura limpa, testes e entrega com impacto mensurável.",
   url: "https://gsantos.dev.br",
   locale: "pt_BR",
-  status: "DISPONÍVEL",
 };
 
 export type NavItem = { label: string; href: string };

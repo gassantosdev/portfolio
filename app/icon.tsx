@@ -1,9 +1,11 @@
 import { ImageResponse } from "next/og";
+import { brandColors, brandMarkDataUri } from "@/lib/brand";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 export default function Icon() {
+  // ImageResponse não lê classes: o estilo aqui precisa ser inline.
   return new ImageResponse(
     (
       <div
@@ -13,16 +15,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#050508",
+          // Fundo claro: a metade escura do símbolo some numa aba escura.
+          background: brandColors["bg-primary"],
           borderRadius: 6,
-          border: "1px solid rgba(0,212,255,0.4)",
-          color: "#00d4ff",
-          fontSize: 14,
-          fontWeight: 700,
-          fontFamily: "system-ui, sans-serif",
         }}
       >
-        GS
+        <img src={brandMarkDataUri()} width={30} height={15} alt="" />
       </div>
     ),
     { ...size }

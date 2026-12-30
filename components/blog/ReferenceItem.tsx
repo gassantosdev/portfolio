@@ -3,7 +3,7 @@ import type { PostReference } from "@/lib/sanity/types";
 
 export function ReferenceItem({ reference }: { reference: PostReference }) {
   return (
-    <li className="flex gap-3 border-t border-glass-border py-3">
+    <li className="flex gap-3 border-t border-divider py-3">
       <ReferenceKindIcon kind={reference.kind} />
 
       <div className="min-w-0 flex-1">

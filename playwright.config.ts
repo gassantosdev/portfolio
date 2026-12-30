@@ -7,7 +7,6 @@ const baseURL = `http://localhost:${port}`;
 // Next a preencha com o valor de um arquivo .env local.
 const disabledIntegrations = Object.fromEntries(
   [
-    "NEXT_PUBLIC_SANITY_PROJECT_ID",
     "NEXT_PUBLIC_SANITY_DATASET",
     "SANITY_REVALIDATE_SECRET",
     "SUPABASE_URL",
@@ -31,6 +30,12 @@ const fakeSecrets = {
   ALLOWED_GITHUB_ID: "1",
   MODERATION_ACTION_SECRET: "segredo-ficticio-de-moderacao",
   IP_HASH_SALT: "sal-ficticio",
+};
+
+// O Sanity do e2e é fictício: o `--import` responde no servidor, sem sair para a rede.
+const fakeSanity = {
+  NEXT_PUBLIC_SANITY_PROJECT_ID: "projeto-ficticio",
+  NODE_OPTIONS: `--import ${new URL("e2e/support/fake-sanity.mjs", `file://${__dirname}/`).href}`,
 };
 
 export default defineConfig({
@@ -57,6 +62,6 @@ export default defineConfig({
     // Um servidor já aberto pode estar com as chaves reais.
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { ...disabledIntegrations, ...fakeSecrets, NEXT_TELEMETRY_DISABLED: "1" },
+    env: { ...disabledIntegrations, ...fakeSecrets, ...fakeSanity, NEXT_TELEMETRY_DISABLED: "1" },
   },
 });

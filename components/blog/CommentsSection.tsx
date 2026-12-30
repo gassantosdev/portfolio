@@ -15,7 +15,7 @@ const HEADING_CLASSES = "font-display mb-6 text-[28px] leading-tight font-semibo
 
 export function CommentsSection({ postId, postSlug, postTitle, comments }: CommentsSectionProps) {
   return (
-    <section className="mt-16 border-t border-glass-border pt-12">
+    <section className="mt-16 border-t border-divider pt-12">
       <h2 className={HEADING_CLASSES}>{commentsContent.formTitle}</h2>
       <CommentForm
         postId={postId}

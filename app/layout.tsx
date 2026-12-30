@@ -5,7 +5,7 @@ import { ContactSection } from "@/components/layout/ContactSection";
 import { FooterRecentPosts } from "@/components/layout/FooterRecentPosts";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { siteConfig } from "@/lib/content";
+import { heroContent, siteConfig } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — Desenvolvedor Backend · Node.js · NestJS · TypeScript`,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name} — Desenvolvedor Backend · Node.js · NestJS · TypeScript` }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name} — ${heroContent.tagline}` }],
   },
   twitter: {
     card: "summary_large_image",

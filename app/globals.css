@@ -32,7 +32,7 @@
   /* Linhas da malha da hero; a opacidade vem de lib/mesh. */
   --color-mesh: #2350f5;
 
-  --color-glass-border: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  --color-divider: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
   --color-danger: #b42318;
   /* Sintaxe do código no artigo, sobre bg-secondary. */
   --color-syntax-string: #0f6b3a;
@@ -129,11 +129,6 @@ body {
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.6;
-}
-
-.glass-panel {
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-glass-border);
 }
 
 /* Cores por classe do Prism, para o código acompanhar o tema. */

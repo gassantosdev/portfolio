@@ -24,7 +24,7 @@ export function HeaderNav() {
 
       <ul
         id={panelId}
-        className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full z-40 flex-col border-b border-glass-border bg-bg-primary px-6 pb-3 lg:static lg:flex lg:flex-row lg:gap-[26px] lg:border-0 lg:bg-transparent lg:p-0`}
+        className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full z-40 flex-col border-b border-divider bg-bg-primary px-6 pb-3 lg:static lg:flex lg:flex-row lg:gap-[26px] lg:border-0 lg:bg-transparent lg:p-0`}
       >
         {navigation.map((item) => (
           <li key={item.href}>

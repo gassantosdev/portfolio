@@ -66,10 +66,10 @@ export async function notifyModeration(comment: Comment): Promise<{
         <p><strong>Post:</strong> <a href="${postUrl}">${safeTitle}</a></p>
         <p><strong>Nome:</strong> ${authorLabel}</p>
         <p><strong>Comentário:</strong></p>
-        <blockquote style="white-space:pre-wrap;margin:0;padding-left:16px;border-left:3px solid #334155;">${safeBody}</blockquote>
+        <blockquote style="white-space:pre-wrap;margin:0;padding-left:16px;border-left:3px solid #505a85;">${safeBody}</blockquote>
         <p>
-          <a href="${approveUrl}" style="display:inline-block;padding:10px 16px;background:#00d4ff;color:#050508;text-decoration:none;border-radius:6px;margin-right:8px;">Aprovar</a>
-          <a href="${rejectUrl}" style="display:inline-block;padding:10px 16px;background:#ef4444;color:#fff;text-decoration:none;border-radius:6px;">Rejeitar</a>
+          <a href="${approveUrl}" style="display:inline-block;padding:12px 24px;background:#ff8a1f;color:#0a1030;text-decoration:none;font-weight:600;border:2px solid #ff8a1f;border-radius:999px;margin-right:8px;">Aprovar</a>
+          <a href="${rejectUrl}" style="display:inline-block;padding:12px 24px;background:transparent;color:inherit;text-decoration:none;font-weight:600;border:2px solid #505a85;border-radius:999px;">Rejeitar</a>
         </p>
         <p><a href="${adminUrl}">Abrir painel de curadoria</a></p>
       `,
