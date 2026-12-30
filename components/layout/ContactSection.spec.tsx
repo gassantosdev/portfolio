@@ -4,11 +4,13 @@ import { ContactSection } from "@/components/layout/ContactSection";
 import { captureButtonClick } from "@/lib/analytics/track";
 
 vi.mock("@/lib/analytics/track", () => ({ captureButtonClick: vi.fn() }));
+vi.mock("@/lib/contact/actions", () => ({ sendContactMessage: vi.fn() }));
 
 const email = "gassantos.dev@gmail.com";
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
-const status = () => screen.getByRole("status").textContent;
+// O formulário vem antes e tem o próprio aviso: o da cópia é o último.
+const status = () => screen.getAllByRole("status").at(-1)?.textContent;
 const advance = (milliseconds: number) => act(() => vi.advanceTimersByTimeAsync(milliseconds));
 
 async function copy() {
@@ -34,13 +36,14 @@ describe("contato", () => {
     const { container } = render(<ContactSection />);
 
     expect(container.querySelector("section#contato")).not.toBeNull();
-    expect(screen.getByRole("heading", { level: 2, name: "Contato para projetos" })).toBeDefined();
+    expect(screen.getByRole("heading", { level: 2, name: "O que está travando a sua operação?" })).toBeDefined();
     expect(
       screen.getByText(
         "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar.",
       ),
     ).toBeDefined();
     expect(screen.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Aviso de privacidade", "/privacidade"],
       [email, `mailto:${email}?subject=Projeto`],
       ["LinkedIn", "https://www.linkedin.com/in/gassantosdev/"],
       ["GitHub", "https://github.com/gassantosdev"],

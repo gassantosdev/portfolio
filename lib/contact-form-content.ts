@@ -36,6 +36,13 @@ export const contactFormContent = {
     },
   ],
   subject: SUBJECT,
+  optionsLabel: "Assunto (opcional)",
+  messageLabel: "Sua mensagem",
+  emailLabel: "Seu e-mail",
+  nameLabel: "Seu nome (opcional)",
+  submit: "Enviar mensagem",
+  submitting: "Enviando...",
+  privacyLink: { label: "Aviso de privacidade", href: "/privacidade" },
   errors: {
     messageTooShort: "Mensagem muito curta.",
     messageTooLong: "Mensagem muito longa.",

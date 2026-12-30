@@ -1,3 +1,4 @@
+import { ContactForm } from "@/components/layout/ContactForm";
 import { ContactLink } from "@/components/layout/ContactLink";
 import { CopyEmailButton } from "@/components/layout/CopyEmailButton";
 import { contactContent } from "@/lib/content";
@@ -13,6 +14,7 @@ export function ContactSection() {
         {contactContent.title}
       </h2>
       <p className="mt-3.5 max-w-[640px] text-pretty text-text-secondary">{contactContent.description}</p>
+      <ContactForm />
       <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
         <CopyEmailButton />
         {contactContent.links.map((link) => (

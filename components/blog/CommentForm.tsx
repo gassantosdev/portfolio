@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CommentField } from "@/components/blog/CommentField";
+import { FormField } from "@/components/ui/FormField";
 import { COMMENT_BODY_MAX, COMMENT_NAME_MAX } from "@/lib/comments/validation";
 import { commentsContent } from "@/lib/content";
 import { useCommentForm } from "@/lib/hooks/useCommentForm";
@@ -36,7 +36,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
         aria-hidden="true"
       />
 
-      <CommentField
+      <FormField
         name="authorName"
         label={commentsContent.nameLabel}
         placeholder={commentsContent.namePlaceholder}
@@ -46,7 +46,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
         onFocus={form.markStarted}
       />
 
-      <CommentField
+      <FormField
         name="body"
         label={commentsContent.bodyLabel}
         placeholder={commentsContent.bodyPlaceholder}

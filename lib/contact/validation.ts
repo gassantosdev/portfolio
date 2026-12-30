@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { contactFormContent } from "@/lib/contact-form-content";
-
-export const CONTACT_MESSAGE_MIN = 10;
-export const CONTACT_MESSAGE_MAX = 3000;
-export const CONTACT_EMAIL_MAX = 254;
-export const CONTACT_NAME_MAX = 80;
+import {
+  CONTACT_EMAIL_MAX,
+  CONTACT_MESSAGE_MAX,
+  CONTACT_MESSAGE_MIN,
+  CONTACT_NAME_MAX,
+} from "@/lib/contact/limits";
 
 const { errors, options } = contactFormContent;
 const readyTexts = new Set(options.map((option) => option.text.trim()));

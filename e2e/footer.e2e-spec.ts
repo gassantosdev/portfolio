@@ -12,7 +12,7 @@ for (const path of paths) {
     await page.goto(path);
 
     await expect(page.locator("#contato")).toHaveCount(1);
-    await expect(page.getByRole("heading", { name: "Contato para projetos" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "O que está travando a sua operação?" })).toBeVisible();
     await expect(page.getByRole("contentinfo")).toHaveCount(1);
     // Sem Sanity no e2e, o bloco dos artigos não aparece.
     await expect(page.getByRole("heading", { name: "Artigos recentes" })).toHaveCount(0);
@@ -66,7 +66,8 @@ test("copiar o e-mail avisa o resultado", async ({ page, context }) => {
   // Antes de a página ficar interativa o clique se perde; por isso a nova tentativa.
   await expect(async () => {
     await page.getByRole("button", { name: "Copiar e-mail" }).click();
-    await expect(page.locator("#contato").getByRole("status")).toHaveText("E-mail copiado", { timeout: 1_000 });
+    // O formulário vem antes e tem o próprio aviso: o da cópia é o último.
+    await expect(page.locator("#contato").getByRole("status").last()).toHaveText("E-mail copiado", { timeout: 1_000 });
   }).toPass();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("gassantos.dev@gmail.com");
 });
@@ -86,7 +87,7 @@ for (const width of [320, 640, 1280]) {
     };
     const before = await linkOffset();
 
-    const notice = contact.getByRole("status");
+    const notice = contact.getByRole("status").last();
     await expect(async () => {
       await contact.getByRole("button", { name: "Copiar e-mail" }).click();
       await expect(notice).toHaveText("E-mail copiado", { timeout: 1_000 });
@@ -95,7 +96,7 @@ for (const width of [320, 640, 1280]) {
     const boxes = await contact.evaluate((section) => {
       const box = (element: Element) => element.getBoundingClientRect().toJSON() as DOMRect;
       return {
-        notice: box(section.querySelector('[role="status"]')!),
+        notice: box([...section.querySelectorAll('[role="status"]')].at(-1)!),
         email: box(section.querySelector('a[href^="mailto:"]')!),
         linkedIn: box(section.querySelector('a[href*="linkedin"]')!),
       };
