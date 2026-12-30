@@ -8,5 +8,5 @@ export async function FooterRecentPosts() {
 
   const links = posts.map((post) => ({ label: post.title, href: `/blog/${post.slug}` }));
 
-  return <FooterColumn title={footerContent.recentPostsTitle} links={links} />;
+  return <FooterColumn title={footerContent.recentPostsTitle} links={links} isSingleLine />;
 }

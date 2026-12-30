@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BlogPostList } from "@/components/blog/BlogPostList";
 import { findSeriousViolations } from "./support/a11y";
+import { maxContrast } from "./support/mesh";
 
 const site = "https://gsantos.dev.br";
 const themes = ["light", "dark"] as const;
@@ -75,3 +76,20 @@ for (const width of [320, 360]) {
     });
   }
 }
+
+test("/blog tem a malha discreta no alto, à direita, sem invadir a esquerda", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/blog");
+  const viewport = await page.evaluate(() => document.documentElement.clientWidth);
+  const contrast = (from: number, to: number) =>
+    maxContrast(page.getByRole("main"), "body", ({ x, y, width }) => ({
+      x: x + width * from,
+      y: y + 4,
+      width: width * (to - from),
+      height: 60,
+    }));
+
+  await expect.poll(() => contrast(0.9, 1)).toBeGreaterThan(0);
+  expect(await contrast(0.9, 1)).toBeLessThanOrEqual(255 * (viewport < 1024 ? 0.075 : 0.15) + 1);
+  expect(await contrast(0, 0.34)).toBe(0);
+});

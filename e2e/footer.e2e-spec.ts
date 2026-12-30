@@ -1,6 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { maxAlpha, maxContrast } from "./support/mesh";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { FooterColumn } from "@/components/layout/FooterColumn";
 
 const paths = ["/", "/blog"];
 
@@ -153,3 +156,23 @@ for (const theme of ["light", "dark"] as const) {
     expect(base).toBeGreaterThan(middle);
   });
 }
+
+test("o título longo de um artigo fica em uma linha, com reticências", async ({ page }) => {
+  // O Sanity fictício não devolve lista: a coluna é inserida na página já carregada.
+  const title = "Um título fictício bem comprido ".repeat(8).trim();
+  const column = renderToStaticMarkup(
+    createElement(FooterColumn, {
+      title: "Artigos recentes",
+      links: [{ label: title, href: "https://exemplo.test/artigo" }],
+      isSingleLine: true,
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Rodapé" }).evaluate((nav, html) => nav.insertAdjacentHTML("beforeend", html), column);
+
+  const link = page.getByRole("contentinfo").getByRole("link", { name: title });
+  await expect(link).toHaveAttribute("title", title);
+  expect((await link.boundingBox())!.height).toBe(44);
+  expect(await link.locator("span").evaluate((text) => text.scrollWidth > text.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
