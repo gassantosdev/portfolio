@@ -36,7 +36,7 @@ describe("página sobre", () => {
     expect([...(intro?.querySelectorAll("p") ?? [])].map((p) => p.textContent)).toEqual([
       opening,
       "Atuação concentrada em backend e perto do produto, em sistemas dos setores financeiro, bancário e imobiliário, do crédito consignado e Pix ao monitoramento de recebíveis. São áreas em que uma regra mal interpretada tem custo direto para quem usa.",
-      "A prestação de serviços é feita pela G Santos Tech. Convites para integrar times também são bem-vindos.",
+      "A prestação de serviços é feita pela G Santos Soluções Tecnológicas. Convites para integrar times também são bem-vindos.",
     ]);
   });
 
