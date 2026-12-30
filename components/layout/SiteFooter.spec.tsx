@@ -82,7 +82,7 @@ describe("rodapé", () => {
     render(<SiteFooter />);
 
     expect(
-      footer().getByText("© 2031 Gleydson Santos. Serviços prestados pela G Santos Tech."),
+      footer().getByText("© 2031 Gleydson Santos. Serviços prestados pela G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17."),
     ).toBeDefined();
     expect(footer().getByRole("link", { name: "Voltar ao topo" }).getAttribute("href")).toBe("#topo");
   });

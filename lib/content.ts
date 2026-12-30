@@ -252,6 +252,6 @@ export const footerContent = {
   },
   recentPostsTitle: "Artigos recentes",
   contactTitle: "Contato",
-  legalNotice: "Serviços prestados pela G Santos Tech.",
+  legalNotice: "Serviços prestados pela G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17.",
   backToTop: "Voltar ao topo",
 };
