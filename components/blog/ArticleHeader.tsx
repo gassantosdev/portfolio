@@ -30,7 +30,7 @@ export function ArticleHeader({
 
       {excerpt && <p className="mt-5 text-[22px] leading-normal text-text-secondary">{excerpt}</p>}
 
-      <div className="mt-7 mb-14 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mt-7 mb-14 flex min-h-12 flex-wrap items-center gap-x-6 gap-y-3">
         <ArticleSpeechPlayer text={speechText} postSlug={slug} postTitle={title} />
 
         {publishedAt && (

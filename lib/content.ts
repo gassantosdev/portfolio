@@ -183,6 +183,20 @@ export const blogPageContent = {
   empty: "Nenhum artigo publicado ainda.",
 };
 
+export const articleSpeechContent = {
+  groupLabel: "Controles de leitura em voz alta",
+  play: "Ouvir o artigo",
+  pause: "Pausar",
+  resume: "Continuar",
+  stop: "Parar",
+  playing: "Lendo artigo.",
+  paused: "Leitura pausada.",
+  resumed: "Leitura retomada.",
+  stopped: "Leitura interrompida.",
+  completed: "Leitura concluída.",
+  failed: "Não foi possível iniciar a leitura.",
+};
+
 export const blogFallbackContent = {
   articleTitle: "Artigo indisponível",
   articleUnavailable: "Não foi possível carregar este artigo agora. Tente novamente em instantes.",

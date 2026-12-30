@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import BlogPostPage from "./page";
+import { stubSpeech } from "@/lib/hooks/speech-stub";
 
 const getPostBySlug = vi.hoisted(() => vi.fn());
 
@@ -59,8 +60,12 @@ function expectInOrder(elements: Element[]) {
 describe("página do artigo", () => {
   beforeEach(() => {
     getPostBySlug.mockReset();
+    stubSpeech();
   });
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
 
   it("segue a ordem: voltar, topo, capa, texto, tags, referências e comentários", async () => {
     const { container } = await renderArticle();

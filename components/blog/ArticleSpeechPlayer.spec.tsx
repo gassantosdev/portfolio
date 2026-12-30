@@ -1,21 +1,21 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ArticleSpeechPlayer } from "@/components/blog/ArticleSpeechPlayer";
+import { brazilianVoice, stubSpeech } from "@/lib/hooks/speech-stub";
 
 vi.mock("@/lib/analytics/track", () => ({ captureArticleSpeechControl: vi.fn() }));
 
 const player = <ArticleSpeechPlayer text="Texto fictício" postSlug="um-post" postTitle="Um post" />;
-const playButton = () => screen.getByRole<HTMLButtonElement>("button", { name: "Ouvir artigo" });
-const unavailable = "Leitura em voz alta não disponível neste navegador.";
-const brazilianVoice = { name: "Voz fictícia", lang: "pt-BR", localService: true };
+const button = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
+const buttonNames = () => screen.getAllByRole("button").map((element) => element.textContent);
+const announced = () => screen.getByRole("status").textContent;
 
-function stubSpeech(voices: object[]) {
-  const speech = Object.assign(new EventTarget(), {
-    getVoices: () => [...voices],
-    cancel: vi.fn(),
-  });
-  vi.stubGlobal("speechSynthesis", speech);
+function startReading() {
+  const speech = stubSpeech();
+  render(player);
+  fireEvent.click(button("Ouvir o artigo"));
+  act(() => speech.utterance().onstart?.());
   return speech;
 }
 
@@ -25,40 +25,69 @@ describe("leitura do artigo em voz alta", () => {
     vi.unstubAllGlobals();
   });
 
-  it("vem habilitada do servidor", () => {
-    const html = renderToString(player);
-
-    expect(html).not.toContain('disabled=""');
-    expect(html).not.toContain(unavailable);
+  it("não vem do servidor: só o navegador sabe se há voz", () => {
+    expect(renderToString(player)).toBe("");
   });
 
-  it("fica desabilitada sem suporte do navegador", () => {
-    render(player);
+  it("não tem botão nem erro sem suporte do navegador", () => {
+    const { container } = render(player);
 
-    expect(playButton().disabled).toBe(true);
-    expect(screen.getByText(unavailable)).toBeDefined();
+    expect(container.innerHTML).toBe("");
   });
 
-  it("fica habilitada com voz em português do Brasil", () => {
-    stubSpeech([brazilianVoice]);
+  it("não tem botão nem erro sem voz em português", () => {
+    stubSpeech([{ name: "Fictícia", lang: "en-US", localService: true }]);
 
-    render(player);
+    const { container } = render(player);
 
-    expect(playButton().disabled).toBe(false);
-    expect(screen.queryByText(unavailable)).toBeNull();
+    expect(container.innerHTML).toBe("");
   });
 
-  it("acompanha as vozes que o navegador carrega depois", () => {
+  it("aparece quando o navegador carrega a voz depois", () => {
     const voices: object[] = [];
     const speech = stubSpeech(voices);
     render(player);
-    expect(playButton().disabled).toBe(true);
+    expect(screen.queryByRole("button")).toBeNull();
 
     voices.push(brazilianVoice);
     act(() => {
       speech.dispatchEvent(new Event("voiceschanged"));
     });
 
-    expect(playButton().disabled).toBe(false);
+    expect(button("Ouvir o artigo").getAttribute("type")).toBe("button");
+  });
+
+  it("muda o nome dos botões com o estado, que é anunciado", () => {
+    startReading();
+    expect(buttonNames()).toEqual(["Pausar", "Parar"]);
+    expect(announced()).toBe("Lendo artigo.");
+
+    fireEvent.click(button("Pausar"));
+    expect(buttonNames()).toEqual(["Continuar", "Parar"]);
+    expect(announced()).toBe("Leitura pausada.");
+
+    fireEvent.click(button("Continuar"));
+    expect(buttonNames()).toEqual(["Pausar", "Parar"]);
+    expect(announced()).toBe("Leitura retomada.");
+
+    fireEvent.click(button("Parar"));
+    expect(buttonNames()).toEqual(["Ouvir o artigo"]);
+    expect(announced()).toBe("Leitura interrompida.");
+  });
+
+  it("mantém o foco do teclado ao trocar de estado e ao parar", () => {
+    const speech = stubSpeech();
+    render(player);
+    const main = button("Ouvir o artigo");
+    main.focus();
+
+    fireEvent.click(main);
+    act(() => speech.utterance().onstart?.());
+    fireEvent.click(main);
+    expect(document.activeElement).toBe(button("Continuar"));
+
+    button("Parar").focus();
+    fireEvent.click(button("Parar"));
+    expect(document.activeElement).toBe(button("Ouvir o artigo"));
   });
 });
