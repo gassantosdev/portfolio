@@ -39,123 +39,80 @@ export const heroContent = {
   ],
 };
 
-export const experienceContent = {
-  hudLabel: "// TRAJETÓRIA",
-  title: "Trajetória",
-  subtitle: "Experiência profissional e formação acadêmica.",
-  jobs: [
+export const serviceSignalsContent = {
+  title: "Sinais de que a operação cresceu",
+  subtitle: "E o serviço que resolve cada um.",
+  items: [
     {
-      company: "Trinus Co",
-      period: "07/2022 — 06/2026",
-      roles: [
-        {
-          title: "Desenvolvedor Full-stack",
-          impacts: [
-            "Reduzi o tempo de resposta de APIs de ~4s para <400ms com otimizações de arquitetura e banco de dados.",
-            "Elevei a cobertura de testes de 0 para ~90%, garantindo estabilidade em entregas de produção.",
-            "Integração de sistemas internos com ERPs de mercado no setor financeiro e imobiliário.",
-          ],
-        },
-        {
-          title: "Tech Lead",
-          impacts: [
-            "Liderança de squad de 4 desenvolvedores na automatização de monitoramento de recebíveis.",
-            "Redução de ~60% no tempo de configuração por operação com padronização e automação de fluxos.",
-            "Discovery e validação técnica com o time de produto.",
-          ],
-        },
-      ],
+      signal: "O controle depende de uma planilha que só uma pessoa entende.",
+      service: "Sistemas sob medida",
+      description:
+        "O processo inteiro em um só lugar, com acesso por perfil e histórico do que foi feito.",
     },
     {
-      company: "AutoInsp",
-      period: "10/2025 — 02/2026",
-      roles: [
-        {
-          title: "Desenvolvedor Full-stack",
-          impacts: [
-            "Comunicação com o time de produto e operações no levantamento de requisitos para novas features.",
-            "Refinamento e desenvolvimento de tarefas backend e frontend com Next.js, Node.js e arquitetura event-driven.",
-            "Integrações resilientes com webhooks + IA para padronizar contratos instáveis de parceiros externos.",
-          ],
-        },
-      ],
+      signal: "A mesma informação é digitada em dois lugares.",
+      service: "Integrações",
+      description:
+        "ERPs, bancos, pagamentos e parceiros trocando dados, mesmo com fornecedores diferentes.",
     },
     {
-      company: "MB Labs",
-      period: "04/2025 — 08/2025",
-      roles: [
-        {
-          title: "Desenvolvedor Backend",
-          impacts: [
-            "Aplicação prática de AWS (SQS, S3, EC2, CodeBuild) em produto bancário real.",
-            "Desenvolvimento backend com Node.js, inversão de dependências e Docker.",
-            "Integração com serviços de core na construção de apps bancários.",
-          ],
-        },
-      ],
+      signal: "Os números do mês levam dias para ficar prontos.",
+      service: "Painéis de gestão",
+      description:
+        "Vendas, finanças e operação em uma só tela, com dados dos sistemas que a empresa já usa.",
     },
     {
-      company: "Confi",
-      period: "08/2021 — 05/2022",
-      roles: [
-        {
-          title: "Desenvolvedor ReactJS",
-          impacts: [
-            "Plataformas web com React, Next.js, Prismic CMS e Sentry.",
-            "Testes unitários e estilização com Styled-components.",
-          ],
-        },
-      ],
+      signal: "O time gasta horas lendo, classificando e respondendo.",
+      service: "IA aplicada",
+      description:
+        "Documentos lidos, pedidos classificados e respostas prontas em menos tempo, com o time livre para decidir.",
     },
   ],
-  education: [
-    {
-      institution: "Faculdade Brasília",
-      period: "2023 — 2025",
-      degree: "MBA — Arquitetura FullCycle",
-    },
-    {
-      institution: "Estácio",
-      period: "2021 — 2022",
-      degree: "Pós-graduação — Engenharia de Software",
-    },
-    {
-      institution: "CESMAC",
-      period: "2014 — 2017",
-      degree: "Graduação — Gestão de Sistemas de Informação",
-    },
-  ],
+  link: { label: "Ver o que cada serviço inclui", href: "/servicos" },
 };
 
-export const expertiseContent = {
-  hudLabel: "// EXPERTISE",
-  title: "Expertise Técnica",
-  subtitle: "Stack, práticas e IA aplicada no ciclo de desenvolvimento.",
-  categories: [
+export const deliveryPhasesContent = {
+  title: "Do problema de negócio à produção",
+  subtitle: "Seis fases, cada uma com uma entrega que pode ser conferida.",
+  deliveryLabel: "Entrega:",
+  phases: [
     {
-      label: "Frontend",
-      skills: ["React", "Next.js", "TypeScript"],
+      name: "Discovery",
+      text: "Mapeamento do processo atual, das exceções e das restrições com as áreas envolvidas. Linguagem ubíqua e limites de domínio definidos antes da estimativa.",
+      delivery: "Mapa do processo, glossário do domínio e escopo priorizado por produto",
     },
     {
-      label: "Backend",
-      skills: ["Node.js", "NestJS", "Express", "Docker", "PrismaORM", "TypeORM", "Drizzle"],
+      name: "Especificação",
+      text: "Critérios de aceitação em Dado, Quando, Então (ATDD), contratos de API e requisitos não funcionais: volume, latência, segurança e proteção de dados.",
+      delivery: "Especificação executável e contratos de API versionados",
     },
     {
-      label: "Dados",
-      skills: ["PostgreSQL", "SQL Server", "MongoDB"],
+      name: "Arquitetura",
+      text: "Monólito modular, microsserviços, orientação a eventos ou serverless, com Clean Architecture ou camadas simples. A escolha depende do desafio, do volume e do custo de operação.",
+      delivery: "Arquitetura proposta, com a justificativa e as alternativas descartadas",
     },
     {
-      label: "Engenharia",
-      skills: ["SOLID", "Clean Code", "Testes", "Arquitetura", "Scrum"],
+      name: "Desenvolvimento",
+      text: "Incrementos verticais, do banco à interface, com a stack definida na fase anterior. Falhas de integração tratadas desde o primeiro incremento e código sempre revisado, com apoio de IA em todo o fluxo.",
+      delivery: "Funcionalidade completa em ambiente de teste a cada incremento",
     },
     {
-      label: "Inteligência Artificial",
-      context:
-        "Uso IA generativa como multiplicador no dia a dia — do planejamento ao código, revisão e entrega, com Cursor e Claude no fluxo de trabalho.",
-      skills: ["Cursor", "Claude", "LLMs", "Integração via API", "Automação de fluxos"],
-      highlight: true,
+      name: "Qualidade",
+      text: "Testes de unidade, integração e aceitação a cada entrega. Metas de 85% de cobertura e de 75% em mutation testing, com verificação de dependências entre módulos.",
+      delivery: "Relatório de testes e de métricas por versão",
+    },
+    {
+      name: "Produção",
+      text: "Sistema publicado e em uso pelo time, com apoio nos primeiros dias. É quando o ganho começa a aparecer na rotina.",
+      delivery: "Sistema no ar, documentado e pronto para os próximos passos",
     },
   ],
+  link: { label: "Ver competências em detalhe", href: "/competencias" },
+};
+
+export const recentArticlesContent = {
+  title: "Artigos recentes",
+  link: { label: "Ir para o blog", href: "/blog" },
 };
 
 export const contactContent = {

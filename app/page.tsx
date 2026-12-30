@@ -1,8 +1,8 @@
-import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { SectionViewTracker } from "@/components/analytics/SectionViewTracker";
+import { DeliveryPhases } from "@/components/home/DeliveryPhases";
 import { HomeHero } from "@/components/home/HomeHero";
-import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { RecentArticles } from "@/components/home/RecentArticles";
+import { ServiceSignals } from "@/components/home/ServiceSignals";
 
 export default function Home() {
   return (
@@ -12,13 +12,9 @@ export default function Home() {
         <HomeHero />
       </section>
 
-      <SectionWrapper id="expertise" analyticsLabel="Expertise">
-        <ExpertiseSection />
-      </SectionWrapper>
-
-      <SectionWrapper id="experiencia" analyticsLabel="Trajetória">
-        <ExperienceSection />
-      </SectionWrapper>
+      <ServiceSignals />
+      <DeliveryPhases />
+      <RecentArticles />
 
       {/* O contato vem do layout; o evento de seção vista continua só no início. */}
       <SectionViewTracker sectionId="contato" sectionLabel="Contato" />
