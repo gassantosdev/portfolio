@@ -3,10 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
-describe("comentários sem as chaves do Supabase", () => {
+describe("comentários sem o endereço do banco", () => {
   it("recusa o envio e lista vazio, sem lançar erro", async () => {
-    vi.stubEnv("SUPABASE_URL", "");
-    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+    vi.stubEnv("DATABASE_URL", "");
     const { submitComment } = await import("@/lib/comments/actions");
     const { getApprovedComments } = await import("@/lib/comments/moderate");
 

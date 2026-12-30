@@ -8,7 +8,7 @@ import { auth } from "@/lib/auth";
 import { listCommentsByStatus } from "@/lib/comments/moderate";
 import type { Comment } from "@/lib/comments/types";
 import { getPostPathsByIds } from "@/lib/sanity/fetch";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isDatabaseConfigured } from "@/lib/db/client";
 
 export const metadata: Metadata = {
   title: "Curadoria de comentários",
@@ -21,7 +21,7 @@ export default async function AdminCommentsPage() {
     redirect("/blog/admin");
   }
 
-  const [pending, approved, rejected] = isSupabaseConfigured
+  const [pending, approved, rejected] = isDatabaseConfigured
     ? await Promise.all([
         listCommentsByStatus("pending"),
         listCommentsByStatus("approved"),
@@ -38,7 +38,7 @@ export default async function AdminCommentsPage() {
     <AdminShell signedIn>
       <AdminSubpageHeader title={title} description={description} />
 
-      {!isSupabaseConfigured ? (
+      {!isDatabaseConfigured ? (
         <p className="text-text-secondary">{unavailable}</p>
       ) : (
         <CommentModerationPanel

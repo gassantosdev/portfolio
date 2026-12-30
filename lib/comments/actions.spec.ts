@@ -3,7 +3,7 @@ import { submitComment } from "@/lib/comments/actions";
 
 const send = vi.hoisted(() => vi.fn());
 const insert = vi.hoisted(() => vi.fn());
-const update = vi.hoisted(() => vi.fn());
+const saveNotification = vi.hoisted(() => vi.fn());
 const count = vi.hoisted(() => ({ value: 0 }));
 
 vi.mock("resend", () => ({
@@ -15,19 +15,11 @@ vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": "203.0.113.10" }),
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
-vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: true }));
-vi.mock("@/lib/supabase/admin", () => ({
-  getSupabaseAdmin: () => ({
-    from: () => ({
-      select: () => ({ eq: () => ({ gte: async () => ({ count: count.value, error: null }) }) }),
-      insert: (values: object) => {
-        insert(values);
-        const data = { id: "comentario-1", ...values };
-        return { select: () => ({ single: async () => ({ data, error: null }) }) };
-      },
-      update: (values: object) => ({ eq: async () => update(values) }),
-    }),
-  }),
+vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
+vi.mock("@/lib/comments/repository", () => ({
+  countCommentsSince: async () => count.value,
+  insertPendingComment: insert,
+  saveNotificationResult: saveNotification,
 }));
 
 const success = { ok: true, message: "Recebido! Seu comentário será exibido após curadoria." };
@@ -54,8 +46,8 @@ describe("envio de comentário", () => {
     vi.stubEnv("EMAIL_FROM", "site@exemplo.test");
     vi.stubEnv("MODERATION_ACTION_SECRET", "segredo-ficticio-de-teste");
     send.mockReset().mockResolvedValue({ data: { id: "email-1" }, error: null });
-    insert.mockReset();
-    update.mockReset();
+    insert.mockReset().mockImplementation(async (values: object) => ({ id: "comentario-1", ...values }));
+    saveNotification.mockReset();
     count.value = 0;
   });
 
@@ -68,14 +60,10 @@ describe("envio de comentário", () => {
       post_title: "Um post",
       author_name: "Pessoa Fictícia",
       body: "Comentário fictício",
-      status: "pending",
       ip_hash: expect.stringMatching(/^[0-9a-f]{64}$/),
     });
     expect(send).toHaveBeenCalledTimes(1);
-    expect(update).toHaveBeenCalledWith({
-      notification_sent_at: expect.any(String),
-      notification_error: null,
-    });
+    expect(saveNotification).toHaveBeenCalledWith("comentario-1", null);
   });
 
   it("não perde o comentário quando o e-mail falha", async () => {
@@ -84,10 +72,26 @@ describe("envio de comentário", () => {
     expect(await submit()).toEqual(success);
 
     expect(insert).toHaveBeenCalledTimes(1);
-    expect(update).toHaveBeenCalledWith({
-      notification_sent_at: null,
-      notification_error: "Falha fictícia",
-    });
+    expect(saveNotification).toHaveBeenCalledWith("comentario-1", "Falha fictícia");
+  });
+
+  it("avisa quando não consegue gravar, sem enviar e-mail nem registrar o comentário", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    insert.mockRejectedValue(new Error("falha com Comentário fictício de Pessoa Fictícia"));
+
+    expect(await submit()).toEqual({ ok: false, message: "Não foi possível enviar o comentário." });
+
+    expect(send).not.toHaveBeenCalled();
+    expect(log.mock.calls).toEqual([["comment insert failed (no database code)"]]);
+    log.mockRestore();
+  });
+
+  it("não perde o comentário quando o resultado do aviso não é gravado", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    saveNotification.mockRejectedValue(new Error("falha fictícia"));
+
+    expect(await submit()).toEqual(success);
+    log.mockRestore();
   });
 
   it("finge sucesso e não grava quando o campo armadilha é preenchido", async () => {

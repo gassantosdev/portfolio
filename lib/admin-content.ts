@@ -24,7 +24,7 @@ export const adminContent = {
   moderation: {
     title: "Curadoria de comentários",
     description: "Aprove, rejeite ou revise comentários enviados nos posts.",
-    unavailable: "Supabase não configurado.",
+    unavailable: "Banco de dados não configurado.",
     tabsLabel: "Situação dos comentários",
     tabs: { pending: "Pendentes", approved: "Aprovados", rejected: "Rejeitados" },
     empty: "Nenhum comentário nesta aba.",

@@ -1,31 +1,28 @@
 import { revalidatePath } from "next/cache";
-import type { Comment, CommentStatus } from "@/lib/comments/types";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import {
+  findApprovedComments,
+  findComment,
+  findCommentsByStatus,
+  markCommentApproved,
+  markCommentRejected,
+} from "@/lib/comments/repository";
+import type { Comment, CommentStatus, PublicComment } from "@/lib/comments/types";
+import { isDatabaseConfigured } from "@/lib/db/client";
+import { tryQuery } from "@/lib/db/try-query";
 
 export type ModerationResult =
   | { ok: true; comment: Comment; alreadyProcessed?: boolean }
   | { ok: false; error: string };
 
-async function getCommentById(id: string): Promise<Comment | null> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return null;
-
-  const { data, error } = await supabase.from("comments").select("*").eq("id", id).maybeSingle();
-
-  if (error || !data) return null;
-  return data as Comment;
-}
-
 export async function approveComment(
   commentId: string,
   moderatedBy: string
 ): Promise<ModerationResult> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return { ok: false, error: "Supabase não configurado." };
+  if (!isDatabaseConfigured) {
+    return { ok: false, error: "Banco de dados não configurado." };
   }
 
-  const existing = await getCommentById(commentId);
+  const existing = await tryQuery("comment read", () => findComment(commentId));
   if (!existing) {
     return { ok: false, error: "Comentário não encontrado." };
   }
@@ -38,29 +35,15 @@ export async function approveComment(
     return { ok: false, error: "Status do comentário não permite aprovação." };
   }
 
-  const approvedAt = new Date().toISOString();
+  const comment = await tryQuery("comment approval", () => markCommentApproved(commentId, moderatedBy));
 
-  const { data, error } = await supabase
-    .from("comments")
-    .update({
-      status: "approved",
-      approved_at: approvedAt,
-      rejected_at: null,
-      rejection_reason: null,
-      moderated_by: moderatedBy,
-    })
-    .eq("id", commentId)
-    .in("status", ["pending", "rejected"])
-    .select("*")
-    .maybeSingle();
-
-  if (error || !data) {
+  if (!comment) {
     return { ok: false, error: "Não foi possível aprovar o comentário." };
   }
 
-  revalidatePath(`/blog/${data.post_slug}`);
+  revalidatePath(`/blog/${comment.post_slug}`);
 
-  return { ok: true, comment: data as Comment };
+  return { ok: true, comment };
 }
 
 export async function rejectComment(
@@ -68,9 +51,8 @@ export async function rejectComment(
   reason: string,
   moderatedBy: string
 ): Promise<ModerationResult> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return { ok: false, error: "Supabase não configurado." };
+  if (!isDatabaseConfigured) {
+    return { ok: false, error: "Banco de dados não configurado." };
   }
 
   const trimmedReason = reason.trim();
@@ -78,7 +60,7 @@ export async function rejectComment(
     return { ok: false, error: "Motivo da rejeição é obrigatório." };
   }
 
-  const existing = await getCommentById(commentId);
+  const existing = await tryQuery("comment read", () => findComment(commentId));
   if (!existing) {
     return { ok: false, error: "Comentário não encontrado." };
   }
@@ -91,24 +73,12 @@ export async function rejectComment(
     return { ok: false, error: "Status do comentário não permite rejeição." };
   }
 
-  const rejectedAt = new Date().toISOString();
   const wasApproved = existing.status === "approved";
+  const comment = await tryQuery("comment rejection", () =>
+    markCommentRejected(commentId, trimmedReason, moderatedBy),
+  );
 
-  const { data, error } = await supabase
-    .from("comments")
-    .update({
-      status: "rejected",
-      rejected_at: rejectedAt,
-      rejection_reason: trimmedReason,
-      approved_at: null,
-      moderated_by: moderatedBy,
-    })
-    .eq("id", commentId)
-    .in("status", ["pending", "approved"])
-    .select("*")
-    .maybeSingle();
-
-  if (error || !data) {
+  if (!comment) {
     return { ok: false, error: "Não foi possível rejeitar o comentário." };
   }
 
@@ -116,34 +86,17 @@ export async function rejectComment(
     revalidatePath(`/blog/${existing.post_slug}`);
   }
 
-  return { ok: true, comment: data as Comment };
+  return { ok: true, comment };
 }
 
 export async function listCommentsByStatus(status: CommentStatus): Promise<Comment[]> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return [];
+  if (!isDatabaseConfigured) return [];
 
-  const { data, error } = await supabase
-    .from("comments")
-    .select("*")
-    .eq("status", status)
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-  return data as Comment[];
+  return (await tryQuery("comments list", () => findCommentsByStatus(status))) ?? [];
 }
 
-export async function getApprovedComments(postId: string) {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return [];
+export async function getApprovedComments(postId: string): Promise<PublicComment[]> {
+  if (!isDatabaseConfigured) return [];
 
-  const { data, error } = await supabase
-    .from("comments")
-    .select("id, author_name, body, created_at")
-    .eq("post_id", postId)
-    .eq("status", "approved")
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-  return data;
+  return (await tryQuery("approved comments", () => findApprovedComments(postId))) ?? [];
 }

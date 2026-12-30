@@ -32,7 +32,7 @@ const pixel = Buffer.from(
 
 /**
  * Deixa o artigo com todas as partes à vista: as referências abertas e, como o
- * Supabase fica desligado no e2e, o formulário e um comentário com dados fictícios.
+ * banco fica desligado no e2e, o formulário e um comentário com dados fictícios.
  */
 async function completeArticle(page: Page) {
   const references = page.getByRole("button", { name: /Referências, fontes e estudos/ });

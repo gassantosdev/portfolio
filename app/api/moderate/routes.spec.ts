@@ -4,37 +4,23 @@ import { createModerationToken } from "@/lib/moderation/tokens";
 import { GET as approve } from "./approve/route";
 import { GET as rejectPage, POST as reject } from "./reject/route";
 
-const db = vi.hoisted(() => ({ getSupabaseAdmin: vi.fn() }));
+const db = vi.hoisted(() => ({
+  findComment: vi.fn(),
+  markCommentApproved: vi.fn(),
+  markCommentRejected: vi.fn(),
+}));
 const revalidatePath = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/supabase/admin", () => ({ getSupabaseAdmin: db.getSupabaseAdmin }));
+vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
+vi.mock("@/lib/comments/repository", () => db);
 vi.mock("next/cache", () => ({ revalidatePath }));
 
 const commentId = "comentario-1";
 const baseUrl = "https://exemplo.test/api/moderate";
-const update = vi.fn();
 let row: { id: string; post_slug: string; status: string };
 
-function fakeSupabase() {
-  return {
-    from: () => ({
-      select: () => ({
-        eq: () => ({ maybeSingle: async () => ({ data: { ...row }, error: null }) }),
-      }),
-      update: (values: { status: string }) => {
-        update(values);
-        row = { ...row, ...values };
-        const query = {
-          eq: () => query,
-          in: () => query,
-          select: () => query,
-          maybeSingle: async () => ({ data: { ...row }, error: null }),
-        };
-        return query;
-      },
-    }),
-  };
-}
+const expectUntouchedDatabase = () =>
+  Object.values(db).forEach((query) => expect(query).not.toHaveBeenCalled());
 
 function get(path: string, token?: string) {
   const query = token === undefined ? "" : `?token=${encodeURIComponent(token)}`;
@@ -52,9 +38,11 @@ describe("rotas de moderação", () => {
   beforeEach(() => {
     vi.stubEnv("MODERATION_ACTION_SECRET", "segredo-ficticio-de-teste");
     row = { id: commentId, post_slug: "um-post", status: "pending" };
-    update.mockReset();
     revalidatePath.mockReset();
-    db.getSupabaseAdmin.mockReset().mockReturnValue(fakeSupabase());
+    const save = (status: string) => async () => (row = { ...row, status });
+    db.findComment.mockReset().mockImplementation(async () => row);
+    db.markCommentApproved.mockReset().mockImplementation(save("approved"));
+    db.markCommentRejected.mockReset().mockImplementation(save("rejected"));
   });
 
   it("aprova uma vez e, ao repetir, informa que já foi processado", async () => {
@@ -67,10 +55,8 @@ describe("rotas de moderação", () => {
     expect(first.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
     expect(await first.text()).toContain("Comentário aprovado");
     expect(await second.text()).toContain("Este comentário já havia sido aprovado anteriormente.");
-    expect(update).toHaveBeenCalledTimes(1);
-    expect(update).toHaveBeenCalledWith(
-      expect.objectContaining({ status: "approved", moderated_by: "email-link" }),
-    );
+    expect(db.markCommentApproved).toHaveBeenCalledTimes(1);
+    expect(db.markCommentApproved).toHaveBeenCalledWith(commentId, "email-link");
     expect(revalidatePath).toHaveBeenCalledWith("/blog/um-post");
   });
 
@@ -83,7 +69,7 @@ describe("rotas de moderação", () => {
     expect(response.status).toBe(200);
     expect(html).toContain('<form method="POST">');
     expect(html).toContain(`name="token" value="${token}"`);
-    expect(db.getSupabaseAdmin).not.toHaveBeenCalled();
+    expectUntouchedDatabase();
   });
 
   it("rejeita uma vez e, ao repetir, informa que já foi processado", async () => {
@@ -95,10 +81,8 @@ describe("rotas de moderação", () => {
     expect(first.status).toBe(200);
     expect(await first.text()).toContain("Comentário rejeitado");
     expect(await second.text()).toContain("Este comentário já havia sido rejeitado anteriormente.");
-    expect(update).toHaveBeenCalledTimes(1);
-    expect(update).toHaveBeenCalledWith(
-      expect.objectContaining({ status: "rejected", rejection_reason: "Motivo fictício" }),
-    );
+    expect(db.markCommentRejected).toHaveBeenCalledTimes(1);
+    expect(db.markCommentRejected).toHaveBeenCalledWith(commentId, "Motivo fictício", "email-link");
   });
 
   it("recusa rejeição sem motivo", async () => {
@@ -106,7 +90,7 @@ describe("rotas de moderação", () => {
 
     expect(response.status).toBe(400);
     expect(await response.text()).toContain("Motivo da rejeição é obrigatório.");
-    expect(update).not.toHaveBeenCalled();
+    expect(db.markCommentRejected).not.toHaveBeenCalled();
   });
 
   const expired = (action: "approve" | "reject") => {
@@ -125,7 +109,7 @@ describe("rotas de moderação", () => {
     const response = await approve(get("approve", token()));
 
     expect(response.status).toBe(400);
-    expect(db.getSupabaseAdmin).not.toHaveBeenCalled();
+    expectUntouchedDatabase();
   });
 
   it.each([
@@ -139,6 +123,6 @@ describe("rotas de moderação", () => {
 
     expect(page.status).toBe(400);
     expect(submit.status).toBe(400);
-    expect(db.getSupabaseAdmin).not.toHaveBeenCalled();
+    expectUntouchedDatabase();
   });
 });

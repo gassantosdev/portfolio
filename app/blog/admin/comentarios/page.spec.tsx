@@ -17,7 +17,7 @@ vi.mock("@/lib/comments/admin-actions", () => ({
   rejectCommentAction: vi.fn(),
 }));
 vi.mock("@/lib/sanity/fetch", () => ({ getPostPathsByIds: async () => ({}) }));
-vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: true }));
+vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
 vi.mock("next/navigation", () => ({
   redirect: mocks.redirect,
   useRouter: () => ({ refresh: vi.fn() }),

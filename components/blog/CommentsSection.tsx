@@ -2,7 +2,7 @@ import { CommentForm } from "@/components/blog/CommentForm";
 import { CommentList } from "@/components/blog/CommentList";
 import type { PublicComment } from "@/lib/comments/types";
 import { commentsContent } from "@/lib/content";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isDatabaseConfigured } from "@/lib/db/client";
 
 type CommentsSectionProps = {
   postId: string;
@@ -21,7 +21,7 @@ export function CommentsSection({ postId, postSlug, postTitle, comments }: Comme
         postId={postId}
         postSlug={postSlug}
         postTitle={postTitle}
-        disabled={!isSupabaseConfigured}
+        disabled={!isDatabaseConfigured}
       />
 
       <h2 className={`${HEADING_CLASSES} mt-14`}>
