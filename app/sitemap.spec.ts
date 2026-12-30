@@ -8,7 +8,7 @@ vi.mock("@/lib/sanity/fetch", () => ({ getPostsForSitemap }));
 const site = "https://gsantos.dev.br";
 
 describe("sitemap", () => {
-  it("lista o início, o blog e cada artigo", async () => {
+  it("lista o início, os serviços, o blog e cada artigo", async () => {
     getPostsForSitemap.mockResolvedValue([
       { slug: "post-novo", publishedAt: "2030-02-01T12:00:00Z" },
       { slug: "post-antigo", publishedAt: "2030-01-01T12:00:00Z" },
@@ -17,6 +17,12 @@ describe("sitemap", () => {
 
     expect(await sitemap()).toEqual([
       { url: site, lastModified: expect.any(Date), changeFrequency: "monthly", priority: 1 },
+      {
+        url: `${site}/servicos`,
+        lastModified: expect.any(Date),
+        changeFrequency: "monthly",
+        priority: 0.8,
+      },
       {
         url: `${site}/blog`,
         lastModified: new Date("2030-02-01T12:00:00Z"),
@@ -32,9 +38,13 @@ describe("sitemap", () => {
     ]);
   });
 
-  it("mantém o início e o blog sem artigos", async () => {
+  it("mantém as páginas fixas sem artigos", async () => {
     getPostsForSitemap.mockResolvedValue([]);
 
-    expect((await sitemap()).map((entry) => entry.url)).toEqual([site, `${site}/blog`]);
+    expect((await sitemap()).map((entry) => entry.url)).toEqual([
+      site,
+      `${site}/servicos`,
+      `${site}/blog`,
+    ]);
   });
 });

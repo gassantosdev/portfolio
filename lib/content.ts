@@ -1,3 +1,5 @@
+import { services } from "@/lib/services-content";
+
 export const siteConfig = {
   name: "Gleydson Santos",
   title: "Engenheiro de software",
@@ -39,35 +41,40 @@ export const heroContent = {
   ],
 };
 
+const serviceHref = (id: string) => `/servicos#${id}`;
+
+// Na mesma ordem de `services`, de onde vêm o nome e a âncora de cada um.
+const serviceSignals = [
+  {
+    signal: "O controle depende de uma planilha que só uma pessoa entende.",
+    description:
+      "O processo inteiro em um só lugar, com acesso por perfil e histórico do que foi feito.",
+  },
+  {
+    signal: "A mesma informação é digitada em dois lugares.",
+    description:
+      "ERPs, bancos, pagamentos e parceiros trocando dados, mesmo com fornecedores diferentes.",
+  },
+  {
+    signal: "Os números do mês levam dias para ficar prontos.",
+    description:
+      "Vendas, finanças e operação em uma só tela, com dados dos sistemas que a empresa já usa.",
+  },
+  {
+    signal: "O time gasta horas lendo, classificando e respondendo.",
+    description:
+      "Documentos lidos, pedidos classificados e respostas prontas em menos tempo, com o time livre para decidir.",
+  },
+];
+
 export const serviceSignalsContent = {
   title: "Sinais de que a operação cresceu",
   subtitle: "E o serviço que resolve cada um.",
-  items: [
-    {
-      signal: "O controle depende de uma planilha que só uma pessoa entende.",
-      service: "Sistemas sob medida",
-      description:
-        "O processo inteiro em um só lugar, com acesso por perfil e histórico do que foi feito.",
-    },
-    {
-      signal: "A mesma informação é digitada em dois lugares.",
-      service: "Integrações",
-      description:
-        "ERPs, bancos, pagamentos e parceiros trocando dados, mesmo com fornecedores diferentes.",
-    },
-    {
-      signal: "Os números do mês levam dias para ficar prontos.",
-      service: "Painéis de gestão",
-      description:
-        "Vendas, finanças e operação em uma só tela, com dados dos sistemas que a empresa já usa.",
-    },
-    {
-      signal: "O time gasta horas lendo, classificando e respondendo.",
-      service: "IA aplicada",
-      description:
-        "Documentos lidos, pedidos classificados e respostas prontas em menos tempo, com o time livre para decidir.",
-    },
-  ],
+  items: serviceSignals.map((item, index) => ({
+    ...item,
+    service: services[index].name,
+    href: serviceHref(services[index].id),
+  })),
   link: { label: "Ver o que cada serviço inclui", href: "/servicos" },
 };
 
@@ -154,9 +161,7 @@ export const footerContent = {
   navigationLabel: "Rodapé",
   services: {
     title: "Serviços",
-    links: ["Sistemas sob medida", "Integrações", "Painéis de gestão", "IA aplicada"].map(
-      (label) => ({ label, href: "/servicos" }),
-    ),
+    links: services.map(({ id, name }) => ({ label: name, href: serviceHref(id) })),
   },
   site: {
     title: "Site",

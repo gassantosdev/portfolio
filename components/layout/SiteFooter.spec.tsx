@@ -49,10 +49,10 @@ describe("rodapé", () => {
       "Contato",
     ]);
     expect(column("Serviços")).toEqual([
-      ["Sistemas sob medida", "/servicos"],
-      ["Integrações", "/servicos"],
-      ["Painéis de gestão", "/servicos"],
-      ["IA aplicada", "/servicos"],
+      ["Sistemas sob medida", "/servicos#sob-medida"],
+      ["Integrações", "/servicos#integracoes"],
+      ["Painéis de gestão", "/servicos#paineis"],
+      ["IA aplicada", "/servicos#ia-aplicada"],
     ]);
     expect(column("Site")).toEqual([
       ["Competências", "/competencias"],

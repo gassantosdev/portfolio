@@ -46,6 +46,20 @@ describe("sinais de que a operação cresceu", () => {
     expect(shown).toEqual(pairs);
   });
 
+  it("leva cada serviço ao seu bloco", () => {
+    render(<ServiceSignals />);
+
+    const shown = screen
+      .getAllByRole("heading", { level: 3 })
+      .map((heading) => within(heading).getByRole("link").getAttribute("href"));
+    expect(shown).toEqual([
+      "/servicos#sob-medida",
+      "/servicos#integracoes",
+      "/servicos#paineis",
+      "/servicos#ia-aplicada",
+    ]);
+  });
+
   it("leva aos serviços", () => {
     render(<ServiceSignals />);
 

@@ -1,4 +1,5 @@
-import { SectionLink } from "@/components/home/SectionLink";
+import Link from "next/link";
+import { SectionLink }from "@/components/home/SectionLink";
 import { SectionTitle } from "@/components/home/SectionTitle";
 import { serviceSignalsContent } from "@/lib/content";
 
@@ -17,7 +18,12 @@ export function ServiceSignals() {
                 {item.signal}
               </p>
               <div>
-                <h3 className="m-0 text-lg font-semibold text-accent">{item.service}</h3>
+                <h3 className="m-0 text-lg font-semibold text-accent">
+                  {/* A margem negativa dá os 44 px de alvo sem afastar o texto. */}
+                  <Link href={item.href} className="-my-2 inline-block py-2 underline underline-offset-[5px]">
+                    {item.service}
+                  </Link>
+                </h3>
                 <p className="mt-1 text-pretty text-text-secondary">{item.description}</p>
               </div>
             </li>
