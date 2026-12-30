@@ -73,7 +73,7 @@ const serviceSignals = [
 
 export const serviceSignalsContent = {
   title: "Sinais de que a operação cresceu",
-  subtitle: "E o serviço que resolve cada um.",
+  subtitle: "E o que você precisa fazer para não travar.",
   items: serviceSignals.map((item, index) => ({
     ...item,
     service: services[index].name,

@@ -32,7 +32,7 @@ describe("sinais de que a operação cresceu", () => {
     render(<ServiceSignals />);
 
     expect(screen.getByRole("region", { name: "Sinais de que a operação cresceu" })).toBeDefined();
-    expect(screen.getByText("E o serviço que resolve cada um.")).toBeDefined();
+    expect(screen.getByText("E o que você precisa fazer para não travar.")).toBeDefined();
   });
 
   it("mostra os quatro pares de sinal e serviço, na ordem", () => {
