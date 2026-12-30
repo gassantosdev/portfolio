@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { postBySlugQuery, postsPaginatedQuery } from "@/lib/sanity/queries";
+import { postBySlugQuery, postListQuery } from "@/lib/sanity/queries";
 
 // Cliente real: só o fetch global é simulado, então nada sai para a rede.
 const fetchMock = vi.fn<typeof fetch>();
@@ -42,17 +42,15 @@ describe("requisições do Sanity no servidor do Next", () => {
     vi.unstubAllGlobals();
   });
 
-  it("pede a página de posts à CDN com a etiqueta posts", async () => {
-    const { getPostsPage } = await import("@/lib/sanity/fetch");
-    respondWith({ posts: [{ _id: "1" }], total: 3 });
+  it("pede a lista de posts à CDN com a etiqueta posts", async () => {
+    const { getPostList } = await import("@/lib/sanity/fetch");
+    respondWith([{ _id: "1" }]);
 
-    const result = await getPostsPage({ page: 1, limit: 1, title: " Nest ", tag: " node " });
-
-    expect(result).toEqual({ posts: [{ _id: "1" }], total: 3, page: 1, limit: 1, hasMore: true });
+    expect(await getPostList()).toEqual([{ _id: "1" }]);
     expect(sentRequest()).toEqual({
       endpoint,
-      query: postsPaginatedQuery,
-      params: { titlePattern: "*nest*", filterTag: "node", start: 1, end: 2 },
+      query: postListQuery,
+      params: {},
       next: { tags: ["posts"] },
     });
   });

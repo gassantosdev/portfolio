@@ -36,7 +36,7 @@ export const post = defineType({
     defineField({
       name: "listImage",
       title: "Capa da listagem",
-      description: "1280×720 px (16:9). Aparece nos cards do blog.",
+      description: "1280×720 px (16:9). Usada no artigo quando a capa dele está vazia.",
       type: "image",
       options: { hotspot: true },
       fields: [

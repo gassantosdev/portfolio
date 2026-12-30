@@ -11,10 +11,9 @@ describe("endereços das imagens dos posts", () => {
     vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", undefined);
   });
 
-  it("recorta a listagem, a capa e a imagem social nos tamanhos de cada uma", async () => {
+  it("recorta a capa e a imagem social nos tamanhos de cada uma", async () => {
     const images = await import("@/lib/sanity/post-images");
 
-    expect(images.urlForListImage(image)).toBe(`${file}?rect=0,188,2000,1125&w=1280&h=720&fit=crop`);
     expect(images.urlForHeroImage(image)).toBe(`${file}?rect=0,188,2000,1125&w=1920&h=1080&fit=crop`);
     expect(images.urlForOgImage(image)).toBe(`${file}?rect=0,225,2000,1050&w=1200&h=630&fit=crop`);
   });

@@ -12,6 +12,12 @@ const databaseScripts = Object.entries(packageJson.scripts).filter(([name]) =>
   name.startsWith("db:"),
 );
 
+describe("libs removidas", () => {
+  it("não instala a framer-motion", () => {
+    expect(packageJson.dependencies).not.toHaveProperty("framer-motion");
+  });
+});
+
 describe("atalhos de banco", () => {
   it("mantém os três atalhos db:*", () => {
     expect(databaseScripts.map(([name]) => name)).toEqual([

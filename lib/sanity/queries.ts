@@ -1,22 +1,10 @@
-const postSearchFilter = `_type == "post" && defined(slug.current) && (
-  ($titlePattern == "" || lower(title) match $titlePattern) &&
-  ($filterTag == "" || $filterTag in tags)
-)`;
-
-const postListProjection = `{
+export const postListQuery = `*[_type == "post" && defined(slug.current) && defined(title)] | order(publishedAt desc) {
   _id,
   title,
   "slug": slug.current,
   excerpt,
   publishedAt,
-  "listImage": coalesce(listImage, heroImage),
-  tags,
   topic
-}`;
-
-export const postsPaginatedQuery = `{
-  "posts": *[${postSearchFilter}] | order(publishedAt desc) [$start...$end] ${postListProjection},
-  "total": count(*[${postSearchFilter}])
 }`;
 
 export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
@@ -61,5 +49,3 @@ export const postsByIdsQuery = `*[_type == "post" && _id in $ids]{
   title,
   "slug": slug.current
 }`;
-
-export const postTagsQuery = `array::unique(*[_type == "post" && defined(tags) && count(tags) > 0].tags[]) | order(@ asc)`;

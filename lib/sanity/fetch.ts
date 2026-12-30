@@ -1,62 +1,26 @@
-import { POSTS_PAGE_SIZE } from "@/lib/blog/constants";
 import { getSanityClient } from "./client";
 import {
   postBySlugQuery,
-  postTagsQuery,
+  postListQuery,
   postsByIdsQuery,
-  postsPaginatedQuery,
   postsSitemapQuery,
   postSlugsQuery,
 } from "./queries";
-import { buildPostSearchParams } from "./search";
 import { withKnownTopic } from "./topic";
 import { tryRead } from "./try-read";
 import type { Post, PostListItem } from "./types";
 
-export type PostsPageResult = {
-  posts: PostListItem[];
-  total: number;
-  page: number;
-  limit: number;
-  hasMore: boolean;
-};
-
-export async function getPostsPage({
-  page = 0,
-  limit = POSTS_PAGE_SIZE,
-  title = "",
-  tag = "",
-}: {
-  page?: number;
-  limit?: number;
-  title?: string;
-  tag?: string;
-}): Promise<PostsPageResult> {
+export async function getPostList(): Promise<PostListItem[]> {
   const sanity = getSanityClient();
-  if (!sanity) {
-    return { posts: [], total: 0, page, limit, hasMore: false };
-  }
+  if (!sanity) return [];
 
-  const { titlePattern, filterTag } = buildPostSearchParams(title, tag);
-  const start = page * limit;
-  const end = start + limit;
-
-  const result = await sanity.fetch<{ posts: PostListItem[]; total: number }>(
-    postsPaginatedQuery,
-    { titlePattern, filterTag, start, end },
-    { next: { tags: ["posts"] } }
+  const posts = await sanity.fetch<PostListItem[] | null>(
+    postListQuery,
+    {},
+    { next: { tags: ["posts"] } },
   );
 
-  const posts = (result.posts ?? []).map(withKnownTopic);
-  const total = result.total ?? 0;
-
-  return {
-    posts,
-    total,
-    page,
-    limit,
-    hasMore: start + posts.length < total,
-  };
+  return (posts ?? []).map(withKnownTopic);
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
@@ -70,14 +34,6 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   );
 
   return post && withKnownTopic(post);
-}
-
-export async function getAllPostTags(): Promise<string[]> {
-  const sanity = getSanityClient();
-  if (!sanity) return [];
-
-  const tags = await sanity.fetch<string[]>(postTagsQuery, {}, { next: { tags: ["posts"] } });
-  return (tags ?? []).filter(Boolean);
 }
 
 export async function getPostSlugs(): Promise<string[]> {

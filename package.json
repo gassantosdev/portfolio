@@ -19,7 +19,6 @@
     "@sanity/code-input": "8.0",
     "@sanity/image-url": "2.2",
     "@supabase/supabase-js": "2.121",
-    "framer-motion": "^12.23.12",
     "next": "16.5",
     "next-auth": "^5.0.0-beta.32",
     "next-sanity": "13.6",

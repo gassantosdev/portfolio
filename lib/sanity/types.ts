@@ -34,12 +34,12 @@ export type PostListItem = {
   slug: string;
   excerpt?: string;
   publishedAt: string;
-  listImage?: SanityImage;
-  tags?: string[];
   topic?: PostTopic;
 };
 
 export type Post = PostListItem & {
+  listImage?: SanityImage;
+  tags?: string[];
   heroImage?: SanityImage;
   ogImage?: SanityImage;
   // A consulta devolve null quando o documento foi gravado sem corpo.

@@ -21,7 +21,7 @@ describe("Sanity com variáveis vazias", () => {
     const reads = await import("@/lib/sanity/fetch");
 
     expect(client.config()).toMatchObject({ projectId: "placeholder", dataset: "production" });
-    expect((await reads.getPostsPage({})).posts).toEqual([]);
+    expect(await reads.getPostList()).toEqual([]);
     expect(await reads.getPostBySlug("um-post")).toBeNull();
     expect(await reads.getPostSlugs()).toEqual([]);
   });

@@ -3,11 +3,10 @@ import type { PostTopic } from "@/lib/blog/topics";
 import type { Post, PostListItem } from "@/lib/sanity/types";
 import {
   postBySlugQuery,
+  postListQuery,
   postsByIdsQuery,
-  postsPaginatedQuery,
   postsSitemapQuery,
   postSlugsQuery,
-  postTagsQuery,
 } from "@/lib/sanity/queries";
 
 const sanity = vi.hoisted(() => ({ fetch: vi.fn(), createClient: vi.fn() }));
@@ -31,15 +30,8 @@ describe("leitura do Sanity", () => {
     it("cada função devolve vazio ou nulo, sem consultar", async () => {
       const reads = await loadFetch(undefined);
 
-      expect(await reads.getPostsPage({ page: 2, limit: 5 })).toEqual({
-        posts: [],
-        total: 0,
-        page: 2,
-        limit: 5,
-        hasMore: false,
-      });
+      expect(await reads.getPostList()).toEqual([]);
       expect(await reads.getPostBySlug("um-post")).toBeNull();
-      expect(await reads.getAllPostTags()).toEqual([]);
       expect(await reads.getPostSlugs()).toEqual([]);
       expect(await reads.getPostsForSitemap()).toEqual([]);
       expect(await reads.getPostPathsByIds(["id-1"])).toEqual({});
@@ -59,31 +51,15 @@ describe("leitura do Sanity", () => {
       });
     });
 
-    it("pagina os posts com a etiqueta posts", async () => {
-      const { getPostsPage } = await loadFetch("projeto-ficticio");
-      sanity.fetch.mockResolvedValue({ posts: [{ _id: "1" }], total: 3 });
+    it("lê a lista inteira, da data mais nova para a mais antiga, com a etiqueta posts", async () => {
+      const { getPostList } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValue([{ _id: "1" }]);
 
-      const result = await getPostsPage({ page: 1, limit: 1, title: " Nest ", tag: " node " });
-
-      expect(sanity.fetch).toHaveBeenCalledWith(
-        postsPaginatedQuery,
-        { titlePattern: "*nest*", filterTag: "node", start: 1, end: 2 },
-        { next: { tags: ["posts"] } },
-      );
-      expect(result).toEqual({ posts: [{ _id: "1" }], total: 3, page: 1, limit: 1, hasMore: true });
-    });
-
-    it("usa a primeira página com 20 posts e sem filtro por padrão", async () => {
-      const { getPostsPage } = await loadFetch("projeto-ficticio");
-      sanity.fetch.mockResolvedValue({ posts: [], total: 0 });
-
-      await getPostsPage({});
-
-      expect(sanity.fetch).toHaveBeenCalledWith(
-        postsPaginatedQuery,
-        { titlePattern: "", filterTag: "", start: 0, end: 20 },
-        { next: { tags: ["posts"] } },
-      );
+      expect(await getPostList()).toEqual([{ _id: "1" }]);
+      expect(sanity.fetch).toHaveBeenCalledWith(postListQuery, {}, { next: { tags: ["posts"] } });
+      expect(postListQuery).toContain("| order(publishedAt desc) {");
+      // Sem paginação e sem capas.
+      expect(postListQuery).not.toMatch(/\[\$start|Image/);
     });
 
     it("lê o artigo com a etiqueta do próprio post", async () => {
@@ -99,25 +75,22 @@ describe("leitura do Sanity", () => {
     });
 
     it("pede o tema na lista e no artigo", () => {
-      expect(postsPaginatedQuery).toMatch(/\btags,\s+topic\b/);
+      expect(postListQuery).toMatch(/\bpublishedAt,\s+topic\b/);
       expect(postBySlugQuery).toMatch(/\btags,\s+topic,/);
       expectTypeOf<PostListItem["topic"]>().toEqualTypeOf<PostTopic | undefined>();
       expectTypeOf<Post["topic"]>().toEqualTypeOf<PostTopic | undefined>();
     });
 
     it("mantém o tema da lista e descarta o que está fora dela", async () => {
-      const { getPostsPage, getPostBySlug } = await loadFetch("projeto-ficticio");
-      sanity.fetch.mockResolvedValueOnce({
-        posts: [
-          { _id: "1", topic: "Banco de dados" },
-          { _id: "2", topic: "Culinária" },
-          { _id: "3", topic: null },
-          { _id: "4" },
-        ],
-        total: 4,
-      });
+      const { getPostList, getPostBySlug } = await loadFetch("projeto-ficticio");
+      sanity.fetch.mockResolvedValueOnce([
+        { _id: "1", topic: "Banco de dados" },
+        { _id: "2", topic: "Culinária" },
+        { _id: "3", topic: null },
+        { _id: "4" },
+      ]);
 
-      const { posts } = await getPostsPage({});
+      const posts = await getPostList();
 
       expect(posts.map((post) => post.topic)).toEqual([
         "Banco de dados",
@@ -135,14 +108,6 @@ describe("leitura do Sanity", () => {
 
       sanity.fetch.mockResolvedValueOnce(null);
       expect(await getPostBySlug("sem-post")).toBeNull();
-    });
-
-    it("lê as tags com a etiqueta posts e descarta as vazias", async () => {
-      const { getAllPostTags } = await loadFetch("projeto-ficticio");
-      sanity.fetch.mockResolvedValue(["nest", "", "node"]);
-
-      expect(await getAllPostTags()).toEqual(["nest", "node"]);
-      expect(sanity.fetch).toHaveBeenCalledWith(postTagsQuery, {}, { next: { tags: ["posts"] } });
     });
 
     it("lê os slugs e o sitemap com as consultas próprias, sem etiqueta", async () => {

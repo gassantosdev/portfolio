@@ -172,8 +172,18 @@ export const contactContent = {
   ],
 };
 
+export const blogPageContent = {
+  title: "Blog",
+  description: "O que muda na tecnologia e o que isso significa para quem constrói sistemas.",
+  listLabel: "Artigos",
+  searchLabel: "Buscar por título",
+  topicsLabel: "Temas",
+  allTopics: "Todos",
+  nothingFound: "Nenhum artigo com esse título. Tente outra palavra ou escolha “Todos”.",
+  empty: "Nenhum artigo publicado ainda.",
+};
+
 export const blogFallbackContent = {
-  listUnavailable: "Não foi possível carregar os artigos agora. Tente novamente em instantes.",
   articleTitle: "Artigo indisponível",
   articleUnavailable: "Não foi possível carregar este artigo agora. Tente novamente em instantes.",
 };
