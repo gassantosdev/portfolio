@@ -9,7 +9,7 @@ vi.mock("@/lib/sanity/client", () => ({
 }));
 
 const posts = [
-  { _id: "3", slug: "terceiro", title: "Um título fictício bem comprido, que aparece inteiro" },
+  { _id: "3", slug: "terceiro", title: "Um título fictício bem comprido, que não cabe em uma linha" },
   { _id: "2", slug: "segundo", title: "Segundo" },
   { _id: "1", slug: "primeiro", title: "Primeiro" },
 ];
@@ -40,6 +40,15 @@ describe("artigos recentes do rodapé", () => {
       ["Segundo", "/blog/segundo"],
       ["Primeiro", "/blog/primeiro"],
     ]);
+  });
+
+  it("corta em uma linha só e mostra o título inteiro ao passar o mouse", async () => {
+    render(await FooterRecentPosts());
+
+    for (const link of screen.getAllByRole("link")) {
+      expect(link.getAttribute("title")).toBe(link.textContent);
+      expect(link.querySelector(".truncate")?.textContent).toBe(link.textContent);
+    }
   });
 
   it.each([
