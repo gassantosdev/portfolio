@@ -6,7 +6,7 @@ import { PAGE_TITLE } from "@/components/admin/classes";
 import { adminContent } from "@/lib/admin-content";
 import { auth } from "@/lib/auth";
 import { listCommentsByStatus } from "@/lib/comments/moderate";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isDatabaseConfigured } from "@/lib/db/client";
 import { isSanityConfigured } from "@/sanity/env";
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default async function BlogAdminPage() {
     );
   }
 
-  const pendingCount = isSupabaseConfigured
+  const pendingCount = isDatabaseConfigured
     ? (await listCommentsByStatus("pending")).length
     : 0;
   const { comments, posts, description } = adminContent.home;

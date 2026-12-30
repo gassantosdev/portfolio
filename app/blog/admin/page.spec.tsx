@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/auth", () => ({ auth: mocks.auth, signIn: mocks.signIn, signOut: mocks.signOut }));
 vi.mock("@/lib/comments/moderate", () => ({ listCommentsByStatus: mocks.listCommentsByStatus }));
-vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: true }));
+vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: true }));
 vi.mock("@/sanity/env", () => ({
   get isSanityConfigured() {
     return mocks.sanity.isConfigured;

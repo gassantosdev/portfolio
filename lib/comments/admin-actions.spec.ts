@@ -5,11 +5,11 @@ const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
   approveComment: vi.fn(),
   rejectComment: vi.fn(),
-  getSupabaseAdmin: vi.fn(),
+  getDatabase: vi.fn(),
 }));
 
 vi.mock("@/lib/auth", () => ({ auth: mocks.auth }));
-vi.mock("@/lib/supabase/admin", () => ({ getSupabaseAdmin: mocks.getSupabaseAdmin }));
+vi.mock("@/lib/db/client", () => ({ getDatabase: mocks.getDatabase }));
 vi.mock("@/lib/comments/moderate", () => ({
   approveComment: mocks.approveComment,
   rejectComment: mocks.rejectComment,
@@ -30,7 +30,7 @@ describe("ações de moderação do painel", () => {
     expect(await rejectCommentAction(commentId, "Motivo fictício")).toEqual(denied);
     expect(mocks.approveComment).not.toHaveBeenCalled();
     expect(mocks.rejectComment).not.toHaveBeenCalled();
-    expect(mocks.getSupabaseAdmin).not.toHaveBeenCalled();
+    expect(mocks.getDatabase).not.toHaveBeenCalled();
   });
 
   it("modera em nome de quem está na sessão", async () => {

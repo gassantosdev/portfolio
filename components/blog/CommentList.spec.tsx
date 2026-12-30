@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CommentsSection } from "@/components/blog/CommentsSection";
 
 vi.mock("@/lib/comments/actions", () => ({ submitComment: vi.fn() }));
-vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: false }));
+vi.mock("@/lib/db/client", () => ({ isDatabaseConfigured: false }));
 
 const meta = { postId: "post-1", postSlug: "um-post", postTitle: "Um post" };
 const createdAt = "2026-12-29T12:00:00-03:00";
@@ -58,7 +58,7 @@ describe("lista de comentários", () => {
     expect(screen.getByText("Nenhum comentário ainda. Seja o primeiro.")).toBeDefined();
   });
 
-  it("sem Supabase, o formulário dá lugar ao aviso", () => {
+  it("sem banco de dados, o formulário dá lugar ao aviso", () => {
     const { container } = render(<CommentsSection {...meta} comments={[]} />);
 
     expect(screen.getByText("Comentários indisponíveis no momento.")).toBeDefined();

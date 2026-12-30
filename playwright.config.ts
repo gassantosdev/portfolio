@@ -9,8 +9,7 @@ const disabledIntegrations = Object.fromEntries(
   [
     "NEXT_PUBLIC_SANITY_DATASET",
     "SANITY_REVALIDATE_SECRET",
-    "SUPABASE_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
+    "DATABASE_URL",
     "RESEND_API_KEY",
     "MODERATION_EMAIL",
     "EMAIL_FROM",

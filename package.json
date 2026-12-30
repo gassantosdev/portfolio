@@ -9,16 +9,13 @@
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sanity": "sanity",
-    "db:push": "npx supabase db push",
-    "db:migration:new": "npx supabase migration new",
-    "db:types": "npx supabase gen types typescript --linked > lib/supabase/database.types.ts"
+    "sanity": "sanity"
   },
   "dependencies": {
+    "@neondatabase/serverless": "1.2",
     "@portabletext/react": "8.0",
     "@sanity/code-input": "8.0",
     "@sanity/image-url": "2.2",
-    "@supabase/supabase-js": "2.121",
     "next": "16.5",
     "next-auth": "^5.0.0-beta.32",
     "next-sanity": "13.6",

@@ -1,4 +1,6 @@
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { countCommentsSince } from "@/lib/comments/repository";
+import { isDatabaseConfigured } from "@/lib/db/client";
+import { tryQuery } from "@/lib/db/try-query";
 
 const DEFAULT_HOURLY_LIMIT = 3;
 
@@ -11,23 +13,10 @@ function getHourlyLimit(): number {
 }
 
 export async function isRateLimited(ipHash: string | null): Promise<boolean> {
-  if (!ipHash) return false;
-
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return false;
+  if (!ipHash || !isDatabaseConfigured) return false;
 
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const total = await tryQuery("rate-limit check", () => countCommentsSince(ipHash, since));
 
-  const { count, error } = await supabase
-    .from("comments")
-    .select("id", { count: "exact", head: true })
-    .eq("ip_hash", ipHash)
-    .gte("created_at", since);
-
-  if (error) {
-    console.error("rate-limit check failed", error);
-    return false;
-  }
-
-  return (count ?? 0) >= getHourlyLimit();
+  return (total ?? 0) >= getHourlyLimit();
 }

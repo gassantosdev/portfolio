@@ -5,9 +5,9 @@ import { notifyModeration } from "@/lib/email/notify-moderation";
 import { isRateLimited } from "@/lib/comments/rate-limit";
 import { sanitizeCommentBody } from "@/lib/comments/sanitize";
 import { submitCommentSchema } from "@/lib/comments/validation";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import type { Comment } from "@/lib/comments/types";
+import { insertPendingComment, saveNotificationResult } from "@/lib/comments/repository";
+import { isDatabaseConfigured } from "@/lib/db/client";
+import { tryQuery } from "@/lib/db/try-query";
 
 export type SubmitCommentState = {
   ok: boolean;
@@ -20,7 +20,7 @@ export async function submitComment(
   _prevState: SubmitCommentState,
   formData: FormData
 ): Promise<SubmitCommentState> {
-  if (!isSupabaseConfigured) {
+  if (!isDatabaseConfigured) {
     return { ok: false, message: "Comentários indisponíveis no momento." };
   }
 
@@ -56,39 +56,25 @@ export async function submitComment(
     return { ok: false, message: "Comentário muito curto.", field: "body" };
   }
 
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return { ok: false, message: "Comentários indisponíveis no momento." };
-  }
-
-  const { data, error } = await supabase
-    .from("comments")
-    .insert({
+  const comment = await tryQuery("comment insert", () =>
+    insertPendingComment({
       post_id: parsed.data.postId,
       post_slug: parsed.data.postSlug,
       post_title: parsed.data.postTitle,
       author_name: parsed.data.authorName,
       body,
-      status: "pending",
       ip_hash: ipHash,
-    })
-    .select("*")
-    .single();
+    }),
+  );
 
-  if (error || !data) {
+  if (!comment) {
     return { ok: false, message: "Não foi possível enviar o comentário." };
   }
 
-  const comment = data as Comment;
   const notification = await notifyModeration(comment);
-
-  await supabase
-    .from("comments")
-    .update({
-      notification_sent_at: notification.sent ? new Date().toISOString() : null,
-      notification_error: notification.sent ? null : notification.error ?? "Erro desconhecido",
-    })
-    .eq("id", comment.id);
+  const notificationError = notification.sent ? null : notification.error ?? "Erro desconhecido";
+  // O comentário já está gravado: uma falha aqui não muda a resposta.
+  await tryQuery("notification update", () => saveNotificationResult(comment.id, notificationError));
 
   return {
     ok: true,
