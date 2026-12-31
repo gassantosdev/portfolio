@@ -59,6 +59,15 @@ describe("consultas dos comentários", () => {
     expect(await repository.findComment(id)).toBeNull();
   });
 
+  it("apaga só o hash do IP dos comentários anteriores à data", async () => {
+    await repository.clearIpHashesBefore("2030-01-01T00:00:00.000Z");
+
+    expect(lastQuery().text).toBe(
+      "update comments set ip_hash = null where ip_hash is not null and created_at < ?",
+    );
+    expect(lastQuery().values).toEqual(["2030-01-01T00:00:00.000Z"]);
+  });
+
   it("guarda a data do aviso enviado ou o erro, nunca os dois", async () => {
     await repository.saveNotificationResult(id, null);
     expect(lastQuery().values).toEqual([expect.any(String), null, id]);

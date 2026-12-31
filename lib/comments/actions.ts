@@ -4,10 +4,16 @@ import { getIpHash } from "@/lib/comments/ip";
 import { notifyModeration } from "@/lib/email/notify-moderation";
 import { checkRateLimit } from "@/lib/comments/rate-limit";
 import { submitCommentSchema } from "@/lib/comments/validation";
-import { insertPendingComment, saveNotificationResult } from "@/lib/comments/repository";
+import {
+  clearIpHashesBefore,
+  insertPendingComment,
+  saveNotificationResult,
+} from "@/lib/comments/repository";
 import { isDatabaseConfigured } from "@/lib/db/client";
 import { tryQuery } from "@/lib/db/try-query";
 import { getPostPathsByIds } from "@/lib/sanity/fetch";
+
+const IP_HASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type SubmitCommentState = {
   ok: boolean;
@@ -77,6 +83,10 @@ export async function submitComment(
   if (!comment) {
     return { ok: false, message: "Não foi possível enviar o comentário." };
   }
+
+  // Sem serviço agendado: cada comentário gravado apaga os hashes vencidos.
+  const expiredBefore = new Date(Date.now() - IP_HASH_RETENTION_MS).toISOString();
+  await tryQuery("ip hash cleanup", () => clearIpHashesBefore(expiredBefore));
 
   const notification = await notifyModeration(comment);
   const notificationError = notification.sent ? null : notification.error ?? "Erro desconhecido";

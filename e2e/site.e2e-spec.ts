@@ -7,7 +7,7 @@ import { findSeriousViolations } from "./support/a11y";
 
 // O artigo vem do Sanity fictício de e2e/support/fake-sanity.mjs.
 const articlePath = "/blog/artigo-ficticio";
-const pages = ["/", "/servicos", "/competencias", "/sobre", "/blog", articlePath, "/blog/admin"];
+const pages = ["/", "/servicos", "/competencias", "/sobre", "/privacidade", "/blog", articlePath, "/blog/admin"];
 const widths = [320, 360, 768, 1024, 1280];
 
 const longWord = "palavrafictícia".repeat(6);

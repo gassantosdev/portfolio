@@ -53,6 +53,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${siteConfig.url}/privacidade`,
+      // Data do texto do aviso.
+      lastModified: new Date("2026-12-30"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: `${siteConfig.url}/blog`,
       lastModified: posts[0] ? new Date(posts[0].publishedAt) : new Date(),
       changeFrequency: "weekly",

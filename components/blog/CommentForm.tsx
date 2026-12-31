@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CommentField } from "@/components/blog/CommentField";
 import { COMMENT_BODY_MAX, COMMENT_NAME_MAX } from "@/lib/comments/validation";
 import { commentsContent } from "@/lib/content";
@@ -67,6 +68,13 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
       >
         {pending ? commentsContent.submitting : commentsContent.submit}
       </button>
+
+      <Link
+        href={commentsContent.privacyLink.href}
+        className="-mt-3 inline-flex min-h-11 items-center self-start text-base text-accent underline underline-offset-[5px]"
+      >
+        {commentsContent.privacyLink.label}
+      </Link>
 
       {message && !state.ok && !bodyError && (
         <p className="text-base text-danger" role="alert">
