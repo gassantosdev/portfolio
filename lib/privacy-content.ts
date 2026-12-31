@@ -30,6 +30,14 @@ export const privacyContent = {
       ],
     },
     {
+      // A âncora `contato` já é a do formulário.
+      id: "dados-de-contato",
+      title: "Contato",
+      paragraphs: [
+        "A mensagem, o seu e-mail e o nome, se informado, chegam por e-mail e servem para responder a você. O site não os guarda no banco. Ele guarda um código gerado a partir do seu IP, que vale por 1 hora, para limitar envios repetidos, e o apaga na tentativa de envio seguinte.",
+      ],
+    },
+    {
       id: "navegador",
       title: "No seu navegador",
       paragraphs: ["Fica guardada só a sua escolha de tema, claro ou escuro."],
@@ -38,7 +46,7 @@ export const privacyContent = {
       id: "processadores",
       title: "Quem processa os dados",
       paragraphs: [
-        "Vercel (hospedagem), Neon (banco dos comentários), Resend (aviso de novo comentário por e-mail) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
+        "Vercel (hospedagem), Neon (banco dos comentários e limite de envios), Resend (envio dos e-mails de contato e de aviso de comentário) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
       ],
     },
     {

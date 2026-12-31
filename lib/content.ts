@@ -174,7 +174,7 @@ export const errorPagesContent = {
 
 export const contactContent = {
   label: "Contato",
-  title: "Contato para projetos",
+  title: "O que está travando a sua operação?",
   description:
     "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar.",
   email: "gassantos.dev@gmail.com",

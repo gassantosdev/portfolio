@@ -10,7 +10,7 @@ test("o início mostra as seções na ordem e sem artigos quando não há leitur
   // Sem projetos publicados, a faixa não existe.
   await expect(page.getByRole("link", { name: "Ver os projetos em detalhe" })).toHaveCount(0);
   // O contato vem do layout, depois do conteúdo.
-  await expect(page.getByRole("heading", { level: 2, name: "Contato para projetos" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "O que está travando a sua operação?" })).toBeVisible();
 });
 
 for (const anchor of ["expertise", "experiencia"]) {
@@ -25,7 +25,7 @@ for (const anchor of ["expertise", "experiencia"]) {
 test("/#contato leva ao contato", async ({ page }) => {
   await page.goto("/#contato");
 
-  await expect(page.getByRole("heading", { name: "Contato para projetos" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "O que está travando a sua operação?" })).toBeInViewport();
 });
 
 // Medidas do design: o nome parte de 220 px, o texto de 480 px, e a sobra se divide em 1:3.

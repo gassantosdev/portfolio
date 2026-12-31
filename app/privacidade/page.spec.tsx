@@ -44,12 +44,17 @@ describe("página de privacidade", () => {
         "P",
         "O site também guarda um código gerado a partir do seu IP, para limitar envios repetidos. Depois de 30 dias, esse código é apagado assim que chega um novo comentário.",
       ],
+      ["H2", "Contato"],
+      [
+        "P",
+        "A mensagem, o seu e-mail e o nome, se informado, chegam por e-mail e servem para responder a você. O site não os guarda no banco. Ele guarda um código gerado a partir do seu IP, que vale por 1 hora, para limitar envios repetidos, e o apaga na tentativa de envio seguinte.",
+      ],
       ["H2", "No seu navegador"],
       ["P", "Fica guardada só a sua escolha de tema, claro ou escuro."],
       ["H2", "Quem processa os dados"],
       [
         "P",
-        "Vercel (hospedagem), Neon (banco dos comentários), Resend (aviso de novo comentário por e-mail) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
+        "Vercel (hospedagem), Neon (banco dos comentários e limite de envios), Resend (envio dos e-mails de contato e de aviso de comentário) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
       ],
       ["H2", "Seus direitos"],
       [
