@@ -163,6 +163,30 @@
   }
 }
 
+/*
+ * A resposta do <details> abre e fecha com a altura suave. Sem `interpolate-size`,
+ * o navegador não anima até `auto`: nada se aplica e a resposta abre inteira.
+ */
+@utility details-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 0.2s ease-out,
+          content-visibility 0.2s allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+
 @keyframes link-line {
   from {
     background-size: 0% 1px;

@@ -1,6 +1,9 @@
 import type { Ref } from "react";
 import { headerContent } from "@/lib/content";
 
+// Cada traço gira no próprio centro; os das pontas vão até o meio e formam o X.
+const LINE = "transition-[translate,rotate,opacity] duration-200 motion-reduce:transition-none";
+
 type MenuButtonProps = {
   ref: Ref<HTMLButtonElement>;
   isOpen: boolean;
@@ -32,7 +35,9 @@ export function MenuButton({ ref, isOpen, controls, onClick }: MenuButtonProps) 
         strokeLinecap="round"
         aria-hidden="true"
       >
-        <path d={isOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+        <path d="M4 7h16" className={`${LINE} origin-[12px_7px] ${isOpen ? "translate-y-[5px] rotate-45" : ""}`} />
+        <path d="M4 12h16" className={`${LINE} ${isOpen ? "opacity-0" : ""}`} />
+        <path d="M4 17h16" className={`${LINE} origin-[12px_17px] ${isOpen ? "-translate-y-[5px] -rotate-45" : ""}`} />
       </svg>
     </button>
   );
