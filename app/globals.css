@@ -119,6 +119,11 @@
   box-sizing: border-box;
 }
 
+/* Âncoras e foco param abaixo do cabeçalho flutuante (72 px). */
+html:has([data-site-header]) {
+  scroll-padding-top: 4.5rem;
+}
+
 /* A rolagem é a do navegador; com movimento reduzido, fica imediata. */
 @media (prefers-reduced-motion: no-preference) {
   html {

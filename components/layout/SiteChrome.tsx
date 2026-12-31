@@ -21,6 +21,8 @@ export function SiteChrome({ children, closing }: SiteChromeProps) {
 
   return (
     <>
+      {/* Alvo de "Voltar ao topo": o cabeçalho flutua e não serve de âncora. */}
+      <div id="topo" />
       <SkipLink targetId={CONTENT_ID} />
       <SiteHeader />
       <main id={CONTENT_ID} tabIndex={-1}>
