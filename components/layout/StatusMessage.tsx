@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import { errorPagesContent } from "@/lib/content";
 
 type StatusMessageProps = {
@@ -23,9 +24,9 @@ export function StatusMessage({ title, description, children }: StatusMessagePro
           <Link
             key={link.href}
             href={link.href}
-            className="inline-flex min-h-12 items-center font-semibold text-accent underline underline-offset-[5px]"
+            className="inline-flex min-h-12 items-center font-semibold text-accent"
           >
-            {link.label}
+            <UnderlinedText>{link.label}</UnderlinedText>
           </Link>
         ))}
       </div>

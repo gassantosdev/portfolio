@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ContactOptions } from "@/components/layout/ContactOptions";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import { FormField } from "@/components/ui/FormField";
 import { contactFormContent as content } from "@/lib/contact-form-content";
 import {
@@ -65,16 +66,16 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="min-h-12 self-start rounded-full bg-action px-6 font-semibold text-on-action disabled:opacity-50"
+        className="button-feedback min-h-12 self-start rounded-full bg-action px-6 font-semibold text-on-action disabled:opacity-50"
       >
         {pending ? content.submitting : content.submit}
       </button>
 
       <Link
         href={content.privacyLink.href}
-        className="-mt-3 inline-flex min-h-11 items-center self-start text-base text-accent underline underline-offset-[5px]"
+        className="-mt-3 inline-flex min-h-11 items-center self-start text-base text-accent"
       >
-        {content.privacyLink.label}
+        <UnderlinedText>{content.privacyLink.label}</UnderlinedText>
       </Link>
 
       {message && !state.ok && !isShownOnField && (

@@ -42,7 +42,7 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={trackBrandClick}
-          className="font-display flex min-h-11 items-center gap-2 text-[0.9375rem] tracking-[-0.01em] text-text-primary hover:text-accent sm:gap-3 sm:text-base"
+          className="font-display flex min-h-11 items-center gap-2 text-[0.9375rem] tracking-[-0.01em] text-text-primary transition-colors hover:text-accent sm:gap-3 sm:text-base"
         >
           <BrandMark className="h-[22px] w-11 shrink-0" />
           {siteConfig.name}

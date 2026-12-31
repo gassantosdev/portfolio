@@ -20,7 +20,7 @@ export function MenuButton({ ref, isOpen, controls, onClick }: MenuButtonProps) 
       aria-controls={controls}
       aria-label={label}
       title={label}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-primary transition-colors hover:text-accent"
+      className="button-feedback flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-primary hover:text-accent"
     >
       <svg
         width="20"

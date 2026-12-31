@@ -35,7 +35,7 @@ export function PageNav({ position, current, total, onChange }: PageNavProps) {
             aria-label={page(index + 1)}
             aria-current={index === current ? "page" : undefined}
             onClick={() => onChange(index)}
-            className="flex size-12 items-center justify-center rounded-full border-0 bg-bg-control p-0 font-semibold text-text-primary aria-[current]:bg-text-primary aria-[current]:text-bg-primary"
+            className="button-feedback flex size-12 items-center justify-center rounded-full border-0 bg-bg-control p-0 font-semibold text-text-primary aria-[current]:bg-text-primary aria-[current]:text-bg-primary"
           >
             {index + 1}
           </button>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 
 type SectionLinkProps = {
   label: string;
@@ -9,9 +10,9 @@ export function SectionLink({ label, href }: SectionLinkProps) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-[5px]"
+      className="inline-flex min-h-11 items-center font-semibold text-accent"
     >
-      {label}
+      <UnderlinedText>{label}</UnderlinedText>
     </Link>
   );
 }

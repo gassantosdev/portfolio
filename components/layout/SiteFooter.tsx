@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { FooterColumn } from "@/components/layout/FooterColumn";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import { WindMesh } from "@/components/ui/WindMesh";
 import { contactContent, footerContent, siteConfig } from "@/lib/content";
 
@@ -45,8 +46,8 @@ export function SiteFooter({ recentPosts }: { recentPosts?: ReactNode }) {
           <p>
             {`© ${new Date().getFullYear()} ${siteConfig.name}. ${footerContent.legalNotice}`}
           </p>
-          <a href="#topo" className="inline-flex min-h-11 items-center text-on-footer underline underline-offset-[5px]">
-            {footerContent.backToTop}
+          <a href="#topo" className="inline-flex min-h-11 items-center text-on-footer">
+            <UnderlinedText>{footerContent.backToTop}</UnderlinedText>
           </a>
         </div>
       </div>

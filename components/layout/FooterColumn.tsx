@@ -9,7 +9,7 @@ type FooterColumnProps = {
   isSingleLine?: boolean;
 };
 
-const linkClassName = "min-h-11 min-w-11 items-center text-on-footer-muted hover:text-on-footer";
+const linkClassName = "min-h-11 min-w-11 items-center text-on-footer-muted transition-colors hover:text-on-footer";
 
 export function FooterColumn({ title, links, isSingleLine = false }: FooterColumnProps) {
   return (

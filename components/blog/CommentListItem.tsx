@@ -28,7 +28,7 @@ export function CommentListItem({ comment }: { comment: PublicComment }) {
         onClick={() => setCollapsed((value) => !value)}
         aria-expanded={!collapsed}
         aria-controls={panelId}
-        className="flex min-h-12 w-full items-center justify-between gap-3 text-left hover:text-accent"
+        className="flex min-h-12 w-full items-center justify-between gap-3 text-left hover:text-accent button-feedback"
       >
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
           <span className="font-display min-w-0 font-semibold tracking-[-0.01em]">

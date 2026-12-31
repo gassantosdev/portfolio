@@ -36,7 +36,7 @@ const components: PortableTextComponents = {
     link: ({ children, value }) => (
       <a
         href={value?.href}
-        className="text-accent underline underline-offset-[5px]"
+        className="text-accent underline underline-offset-[5px] transition-colors hover:text-text-primary"
         target={value?.href?.startsWith("http") ? "_blank" : undefined}
         rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >

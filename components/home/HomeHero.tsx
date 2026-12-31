@@ -18,11 +18,12 @@ export function HomeHero() {
         <div className="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3">
           <HeroLink
             {...heroContent.contactLink}
-            className="inline-flex min-h-12 items-center rounded-full bg-action px-[26px] font-semibold text-on-action"
+            className="button-feedback inline-flex min-h-12 items-center rounded-full bg-action px-[26px] font-semibold text-on-action"
           />
           <HeroLink
             {...heroContent.servicesLink}
-            className="inline-flex min-h-12 items-center font-semibold text-accent underline underline-offset-[5px]"
+            className="inline-flex min-h-12 items-center font-semibold text-accent"
+            isUnderlined
           />
         </div>
         <div className="mt-16 w-full max-w-[620px]">

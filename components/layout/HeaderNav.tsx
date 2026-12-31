@@ -18,7 +18,7 @@ export function HeaderNav() {
   return (
     <nav ref={navRef} aria-label={headerContent.navigationLabel} className="flex items-center text-base">
       <div className="-mr-2.5 flex items-center lg:hidden">
-        <ThemeToggle />
+        <ThemeToggle className="button-feedback" />
         <MenuButton ref={buttonRef} isOpen={isOpen} controls={panelId} onClick={toggle} />
       </div>
 
@@ -34,7 +34,7 @@ export function HeaderNav() {
       </ul>
 
       <div className="hidden lg:-mr-3 lg:ml-3.5 lg:block">
-        <ThemeToggle />
+        <ThemeToggle className="button-feedback" />
       </div>
     </nav>
   );

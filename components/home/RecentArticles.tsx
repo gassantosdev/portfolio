@@ -24,7 +24,7 @@ export async function RecentArticles() {
             )}
             <Link
               href={`/blog/${post.slug}`}
-              className="font-display inline-flex min-h-11 min-w-0 items-center text-[21px] leading-[1.4] tracking-[-0.02em] wrap-anywhere hover:text-accent"
+              className="font-display inline-flex min-h-11 min-w-0 items-center text-[21px] leading-[1.4] tracking-[-0.02em] wrap-anywhere transition-colors hover:text-accent"
             >
               {post.title}
             </Link>
