@@ -47,7 +47,13 @@ describe("formulário de comentário", () => {
 
     expect((await screen.findByRole("alert")).textContent).toBe("Falha fictícia");
     const formData = submitComment.mock.calls[0][1] as FormData;
-    expect(Object.fromEntries(formData)).toMatchObject({ ...meta, body: "Comentário fictício" });
+    // Só o identificador do post: endereço e título são resolvidos no servidor.
+    expect(Object.fromEntries(formData)).toEqual({
+      postId: "post-1",
+      authorName: "",
+      body: "Comentário fictício",
+      website: "",
+    });
   });
 
   it("mostra o sucesso e limpa os campos", async () => {
