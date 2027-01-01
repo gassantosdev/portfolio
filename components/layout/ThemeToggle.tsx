@@ -47,7 +47,7 @@ export function ThemeToggle({ className = "transition-colors" }: { className?: s
   return (
     <button
       type="button"
-      onClick={() => chooseTheme(theme === "dark" ? "light" : "dark")}
+      onClick={(event) => chooseTheme(theme === "dark" ? "light" : "dark", event.currentTarget)}
       aria-label={label}
       title={label}
       className={`${className} flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-primary hover:text-accent`}

@@ -1,3 +1,5 @@
+import { revealWithInk } from "@/lib/theme-transition";
+
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
@@ -25,14 +27,15 @@ export function applyPreferredTheme() {
   setTheme(readStoredTheme() ?? (window.matchMedia(DARK_QUERY).matches ? "dark" : "light"));
 }
 
-export function chooseTheme(theme: Theme) {
-  setTheme(theme);
-
+/** Guarda a escolha na hora e aplica o tema com a mancha saindo de `origin`. */
+export function chooseTheme(theme: Theme, origin: Element) {
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {
     // Armazenamento bloqueado: a escolha vale só até a página ser fechada.
   }
+
+  revealWithInk(() => setTheme(theme), origin);
 }
 
 export function subscribeToTheme(onChange: () => void) {
