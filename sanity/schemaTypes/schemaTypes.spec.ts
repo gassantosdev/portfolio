@@ -108,6 +108,16 @@ describe("schemas compilados pelo Sanity", () => {
     expect((schema as unknown as { _validation: unknown[] })._validation).toEqual([]);
   });
 
+  // Controle do teste acima: a lista vazia de problemas só vale se um erro aparecer nela.
+  it("têm um tipo desconhecido apontado pelo Sanity", () => {
+    const invalid = createSchema({
+      name: "controle",
+      types: [{ name: "x", type: "object", fields: [{ name: "a", type: "naoExiste" }] }],
+    });
+
+    expect((invalid as unknown as { _validation: unknown[] })._validation).not.toEqual([]);
+  });
+
   it("mantêm os campos, tipos e obrigatoriedades do post", () => {
     const post = compiled("post");
 
