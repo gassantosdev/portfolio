@@ -1,3 +1,5 @@
+import { revealWithInk } from "@/lib/theme-transition";
+
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
@@ -25,14 +27,26 @@ export function applyPreferredTheme() {
   setTheme(readStoredTheme() ?? (window.matchMedia(DARK_QUERY).matches ? "dark" : "light"));
 }
 
-export function chooseTheme(theme: Theme) {
-  setTheme(theme);
+/** Escolha que ainda espera a transição para chegar ao <html>. */
+let pendingTheme: Theme | null = null;
+
+function applyPendingTheme() {
+  if (pendingTheme) setTheme(pendingTheme);
+  pendingTheme = null;
+}
+
+/** Inverte a última escolha, guarda na hora e aplica com a mancha saindo de `origin`. */
+export function toggleTheme(origin: Element) {
+  const theme = (pendingTheme ?? getCurrentTheme()) === "dark" ? "light" : "dark";
+  pendingTheme = theme;
 
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {
     // Armazenamento bloqueado: a escolha vale só até a página ser fechada.
   }
+
+  revealWithInk(applyPendingTheme, origin);
 }
 
 export function subscribeToTheme(onChange: () => void) {

@@ -11,6 +11,7 @@ import { seoContent } from "@/lib/seo-content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 import "./reveal.css";
+import "./theme-ink.css";
 
 const sora = Sora({
   subsets: ["latin"],

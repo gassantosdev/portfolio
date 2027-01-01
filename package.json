@@ -26,6 +26,7 @@
     "resend": "6.51",
     "sanity": "7.1",
     "styled-components": "6.7",
+    "three": "0.188",
     "zod": "4.6"
   },
   "devDependencies": {
@@ -37,6 +38,7 @@
     "@types/react": "19.3",
     "@types/react-dom": "19.3",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/three": "0.188",
     "eslint": "^9.35.0",
     "eslint-config-next": "16.5",
     "jsdom": "31.3",
