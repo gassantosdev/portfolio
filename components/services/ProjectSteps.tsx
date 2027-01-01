@@ -12,7 +12,7 @@ export function ProjectSteps() {
         </div>
         <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-x-10 gap-y-8 p-0">
           {steps.map((step) => (
-            <li key={step.name} className="min-w-0">
+            <li data-reveal key={step.name}className="min-w-0">
               <h3 className="font-display m-0 text-[21px] leading-[1.35] tracking-[-0.02em]">
                 {step.name}
               </h3>

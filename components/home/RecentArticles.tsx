@@ -16,7 +16,7 @@ export async function RecentArticles() {
       <SectionTitle id="artigos">{title}</SectionTitle>
       <ul className="m-0 mt-7 list-none p-0">
         {posts.map((post) => (
-          <li key={post.slug} className="flex flex-col gap-1 py-[18px] md:flex-row md:items-baseline md:gap-12">
+          <li data-reveal key={post.slug}className="flex flex-col gap-1 py-[18px] md:flex-row md:items-baseline md:gap-12">
             {post.publishedAt && (
               <time dateTime={post.publishedAt} className="shrink-0 text-text-secondary md:w-[150px]">
                 {formatPostDateShort(post.publishedAt).toLowerCase()}

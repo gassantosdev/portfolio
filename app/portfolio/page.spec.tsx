@@ -75,6 +75,14 @@ describe("página de portfólio", () => {
     ]);
   });
 
+  it("marca cada projeto para surgir ao rolar, e não o título", () => {
+    renderPage(2);
+
+    const entries = screen.getAllByRole("listitem");
+    expect(entries.map((entry) => entry.hasAttribute("data-reveal"))).toEqual([true, true]);
+    expect(screen.getByRole("heading", { level: 1 }).closest("[data-reveal]")).toBeNull();
+  });
+
   it("com seis, mostra cinco por página e a posição", () => {
     renderPage(6);
 

@@ -10,6 +10,7 @@ export function Questions() {
         {items.map(({ question, answer }, index) => (
           // O mesmo `name` em todos faz o navegador fechar os demais ao abrir um.
           <details
+            data-reveal
             key={question}
             name={id}
             open={index === 0}

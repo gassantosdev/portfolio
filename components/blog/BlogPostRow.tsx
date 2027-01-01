@@ -7,9 +7,9 @@ import type { PostListItem } from "@/lib/sanity/types";
 /** A data chega formatada do servidor, para o navegador não mudá-la pelo fuso. */
 export type BlogListPost = PostListItem & { date: string };
 
-export function BlogPostRow({ post }: { post: BlogListPost }) {
+export function BlogPostRow({ post, isRevealable }: { post: BlogListPost; isRevealable: boolean }) {
   return (
-    <li className="flex flex-col border-t border-divider gap-1.5 py-[26px] md:flex-row md:items-baseline md:gap-12">
+    <li data-reveal={isRevealable || undefined} className="flex flex-col border-t border-divider gap-1.5 py-[26px] md:flex-row md:items-baseline md:gap-12">
       <div className="shrink-0 text-text-secondary md:w-[170px]">
         {post.date && (
           <time dateTime={post.publishedAt} className="block">

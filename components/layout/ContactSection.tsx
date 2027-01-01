@@ -6,7 +6,7 @@ import { contactContent } from "@/lib/content";
 
 export function ContactSection() {
   return (
-    <section id="contato" aria-label={contactContent.label} className="mx-auto max-w-[1080px] px-6 pb-32">
+    <section data-reveal id="contato"aria-label={contactContent.label} className="mx-auto max-w-[1080px] px-6 pb-32">
       <div className="relative overflow-hidden rounded-[28px] bg-bg-secondary px-3 py-10 sm:px-10 lg:p-14">
         <WindMesh className="inset-0 size-full mesh-fade opacity-[0.075] lg:opacity-15" />
 
