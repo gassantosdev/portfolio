@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 
@@ -29,6 +30,7 @@ export function SiteChrome({ children, closing }: SiteChromeProps) {
         {children}
       </main>
       {closing}
+      <RevealOnScroll />
     </>
   );
 }

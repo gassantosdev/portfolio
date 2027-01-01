@@ -11,7 +11,7 @@ export function ProjectCard({ project, isAlone }: ProjectCardProps) {
   const { name, product, technologies, image } = project;
 
   return (
-    <li className={`min-w-0 shrink-0 snap-start ${isAlone ? "basis-full" : "basis-[86%]"}`}>
+    <li data-reveal className={`min-w-0 shrink-0 snap-start ${isAlone ? "basis-full" : "basis-[86%]"}`}>
       <div className="relative aspect-video w-full overflow-hidden rounded-[28px] bg-bg-secondary">
         <Image
           src={image.src}

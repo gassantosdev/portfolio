@@ -16,10 +16,12 @@ type HeroLinkProps = {
 export function HeroLink({ id, label, href, className, isUnderlined = false }: HeroLinkProps) {
   const trackClick = () =>
     captureButtonClick({ buttonId: id, buttonLabel: label, location: "hero", href });
+  // Só a âncora nativa atualiza o `:target`, que mostra na hora o bloco à espera; o `Link` não.
+  const Anchor = href.startsWith("#") ? "a" : Link;
 
   return (
-    <Link href={href} onClick={trackClick} className={className}>
+    <Anchor href={href} onClick={trackClick} className={className}>
       {isUnderlined ? <UnderlinedText>{label}</UnderlinedText> : label}
-    </Link>
+    </Anchor>
   );
 }

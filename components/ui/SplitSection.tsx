@@ -12,6 +12,7 @@ export function SplitSection({ id, title, summary, children }: SplitSectionProps
       <div className="flex flex-col gap-7 lg:flex-row lg:gap-16">
         <div className="min-w-0 lg:flex-[1_1_300px]">
           <h2
+            data-reveal
             id={id}
             className="font-display m-0 text-[clamp(30px,3.4vw,40px)] leading-[1.15] tracking-[-0.035em] text-balance"
           >
@@ -19,7 +20,7 @@ export function SplitSection({ id, title, summary, children }: SplitSectionProps
           </h2>
         </div>
         <div className="min-w-0 lg:flex-[2_1_520px]">
-          {summary && <p className="m-0 mb-9 text-[22px] leading-normal text-pretty">{summary}</p>}
+          {summary && <p data-reveal className="m-0 mb-9 text-[22px] leading-normal text-pretty">{summary}</p>}
           {children}
         </div>
       </div>

@@ -10,6 +10,7 @@ import { sharingMetadata } from "@/lib/seo/page-metadata";
 import { seoContent } from "@/lib/seo-content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
+import "./reveal.css";
 
 const sora = Sora({
   subsets: ["latin"],

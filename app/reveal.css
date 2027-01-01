@@ -1,0 +1,33 @@
+/*
+ * Blocos que surgem ao rolar: components/layout/RevealOnScroll.tsx marca o estado. Foco ou
+ * âncora mostram na hora o bloco que espera; na impressão e com movimento reduzido, nada some.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-state="wait"]:not(:focus-within, :target, :has(:target)) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  [data-reveal][data-reveal-state="in"] {
+    transition:
+      opacity 0.4s ease-out,
+      translate 0.4s ease-out;
+  }
+
+  /* Com os dois atributos, vencem o `transition` acima, que zera o atraso. */
+  [data-reveal][data-reveal-order="1"] {
+    transition-delay: 60ms;
+  }
+
+  [data-reveal][data-reveal-order="2"] {
+    transition-delay: 120ms;
+  }
+
+  [data-reveal][data-reveal-order="3"] {
+    transition-delay: 180ms;
+  }
+
+  [data-reveal][data-reveal-order="4"] {
+    transition-delay: 240ms;
+  }
+}

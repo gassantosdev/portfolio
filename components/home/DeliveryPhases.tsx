@@ -9,7 +9,7 @@ export function DeliveryPhases() {
   return (
     <section aria-labelledby="competencias" className="mx-auto max-w-[1080px] px-6 py-32">
       <SectionTitle id="competencias">{title}</SectionTitle>
-      <p className="mt-4 mb-16 text-[22px] leading-normal text-text-secondary">{subtitle}</p>
+      <p data-reveal className="mt-4 mb-16 text-[22px] leading-normal text-text-secondary">{subtitle}</p>
       <ol className="m-0 list-none p-0">
         {phases.map((phase, position) => (
           <PhaseItem key={phase.name} {...phase} position={position} deliveryLabel={deliveryLabel} />

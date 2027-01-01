@@ -75,6 +75,14 @@ describe("faixa de projetos", () => {
     );
   });
 
+  it("marca o título da seção e cada cartão para surgir ao rolar", () => {
+    renderCarousel();
+
+    expect(screen.getByRole("heading", { level: 2 }).hasAttribute("data-reveal")).toBe(true);
+    const cards = screen.getAllByRole("listitem");
+    expect(cards.map((card) => card.hasAttribute("data-reveal"))).toEqual([true, true, true]);
+  });
+
   it("usa só os três primeiros", () => {
     renderCarousel([1, 2, 3, 4].map(project));
 

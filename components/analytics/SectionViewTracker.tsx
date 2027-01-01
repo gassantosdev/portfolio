@@ -12,7 +12,7 @@ export function SectionViewTracker({ sectionId, sectionLabel }: SectionViewTrack
   const trackedRef = useRef(false);
 
   useEffect(() => {
-    if (trackedRef.current) return;
+    if (trackedRef.current || !("IntersectionObserver" in window)) return;
 
     const element = document.getElementById(sectionId);
     if (!element) return;

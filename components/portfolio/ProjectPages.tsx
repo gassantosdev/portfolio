@@ -34,7 +34,7 @@ export function ProjectPages({ children }: { children: ReactNode }) {
         className="m-0 flex scroll-mt-8 list-none flex-col gap-22 p-0"
       >
         {entries.map((entry, index) => (
-          <li key={index} hidden={index < start || index >= end}>
+          <li data-reveal key={index}hidden={index < start || index >= end}>
             {entry}
           </li>
         ))}

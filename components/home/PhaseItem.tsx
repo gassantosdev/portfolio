@@ -20,7 +20,7 @@ export function PhaseItem({ position, name, text, delivery, deliveryLabel }: Pha
   const style = phaseStyles[position];
 
   return (
-    <li className="relative pb-14 pl-12 last:pb-2 sm:pl-17">
+    <li data-reveal className="relative pb-14 pl-12 last:pb-2 sm:pl-17">
       <span
         aria-hidden="true"
         className={`absolute top-[18px] left-2.5 w-3 bg-linear-to-b ${style.line}`}

@@ -79,12 +79,14 @@ for (const width of [320, 640, 1280]) {
     await page.goto("/");
     const contact = page.locator("#contato");
     const email = contact.getByRole("link", { name: "gassantos.dev@gmail.com" });
-    const linkedIn = contact.getByRole("link", { name: "LinkedIn" });
-    // Distâncias dentro da seção: a rolagem até o botão não as altera.
-    const linkOffset = async () => {
-      const [section, link] = [await contact.boundingBox(), await linkedIn.boundingBox()];
-      return [link!.x - section!.x, link!.y - section!.y].map(Math.round);
-    };
+    // Distâncias dentro da seção: a rolagem até o botão não as altera. As duas caixas são lidas
+    // juntas, porque a seção ainda pode estar subindo ao surgir.
+    const linkOffset = () =>
+      contact.evaluate((section) => {
+        const outer = section.getBoundingClientRect();
+        const link = section.querySelector('a[href*="linkedin"]')!.getBoundingClientRect();
+        return [link.x - outer.x, link.y - outer.y].map(Math.round);
+      });
     const before = await linkOffset();
 
     const notice = contact.getByRole("status").last();
