@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${siteConfig.url}/privacidade`,
       // Data do texto do aviso.
-      lastModified: new Date("2026-12-30"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
