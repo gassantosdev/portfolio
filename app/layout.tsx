@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Sora } from "next/font/google";
 import { AnalyticsShell } from "@/components/analytics/AnalyticsShell";
 import { ContactSection } from "@/components/layout/ContactSection";
 import { FooterRecentPosts } from "@/components/layout/FooterRecentPosts";
@@ -9,21 +8,8 @@ import { siteConfig } from "@/lib/content";
 import { sharingMetadata } from "@/lib/seo/page-metadata";
 import { seoContent } from "@/lib/seo-content";
 import { themeScript } from "@/lib/theme";
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: "600",
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-hanken-grotesk",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -64,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${sora.variable} ${hankenGrotesk.variable}`}
+      className={fontVariables}
       // Faz o Next não animar a rolagem ao trocar de página.
       data-scroll-behavior="smooth"
       // O data-theme é posto pelo script antes da hidratação.
