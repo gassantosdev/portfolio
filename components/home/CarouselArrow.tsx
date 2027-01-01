@@ -18,7 +18,7 @@ export function CarouselArrow({ label, direction, isDisabled, onClick }: Carouse
       aria-label={label}
       aria-disabled={isDisabled}
       onClick={onClick}
-      className="flex size-12 items-center justify-center rounded-full border-0 bg-bg-control p-0 text-text-primary aria-disabled:cursor-not-allowed aria-disabled:text-disabled"
+      className="button-feedback flex size-12 items-center justify-center rounded-full border-0 bg-bg-control p-0 text-text-primary aria-disabled:cursor-not-allowed aria-disabled:text-disabled"
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path

@@ -1,5 +1,6 @@
 "use client";
 
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import { captureButtonClick } from "@/lib/analytics/track";
 
 type ContactLinkProps = {
@@ -22,9 +23,9 @@ export function ContactLink({ label, href }: ContactLinkProps) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={trackClick}
-      className="flex min-h-11 min-w-11 items-center font-semibold underline underline-offset-[5px] hover:text-accent"
+      className="flex min-h-11 min-w-11 items-center font-semibold transition-colors hover:text-accent"
     >
-      {label}
+      <UnderlinedText>{label}</UnderlinedText>
     </a>
   );
 }

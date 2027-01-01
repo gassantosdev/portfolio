@@ -29,7 +29,7 @@ export function PostReferences({ references }: { references: PostReference[] }) 
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={toggle}
-        className="flex min-h-12 w-full items-center justify-between gap-3 text-left font-semibold"
+        className="button-feedback flex min-h-12 w-full items-center justify-between gap-3 text-left font-semibold hover:text-accent"
       >
         <span>Referências, fontes e estudos ({references.length})</span>
         <svg

@@ -35,9 +35,11 @@ export function HeaderNavLink({ item, onSelect }: HeaderNavLinkProps) {
     onClick: handleClick,
     "aria-current": current,
     className:
-      "flex min-h-11 min-w-11 items-center text-text-primary hover:text-accent aria-[current]:font-semibold aria-[current]:text-accent lg:justify-center",
+      "flex min-h-11 min-w-11 items-center text-text-primary transition-colors hover:text-accent aria-[current]:font-semibold aria-[current]:text-accent lg:justify-center",
   } as const;
 
+  const label = <span className="link-reveal">{item.label}</span>;
+
   // A âncora é da própria página: o navegador rola sozinho, sem o roteador.
-  return isAnchor ? <a {...props}>{item.label}</a> : <Link {...props}>{item.label}</Link>;
+  return isAnchor ? <a {...props}>{label}</a> : <Link {...props}>{label}</Link>;
 }

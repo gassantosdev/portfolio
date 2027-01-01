@@ -20,8 +20,8 @@ export function ServiceSignals() {
               <div>
                 <h3 className="m-0 text-lg font-semibold text-accent">
                   {/* A margem negativa dá os 44 px de alvo sem afastar o texto. */}
-                  <Link href={item.href} className="-my-2 inline-block py-2 underline underline-offset-[5px]">
-                    {item.service}
+                  <Link href={item.href} className="-my-2 inline-block py-2">
+                    <span className="link-redraw">{item.service}</span>
                   </Link>
                 </h3>
                 <p className="mt-1 text-pretty text-text-secondary">{item.description}</p>

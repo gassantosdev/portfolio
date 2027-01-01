@@ -22,7 +22,7 @@ export function BlogPostRow({ post }: { post: BlogListPost }) {
         <h2 className="font-display m-0 text-2xl leading-[1.35] tracking-[-0.025em] wrap-anywhere">
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex min-h-11 items-center hover:text-accent"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-accent"
             onClick={() =>
               captureBlogPostClicked({
                 postId: post._id,

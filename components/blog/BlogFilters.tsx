@@ -35,7 +35,7 @@ export function BlogFilters({ query, onQueryChange, topic, topics, onTopicChange
               type="button"
               aria-pressed={option === topic}
               onClick={() => onTopicChange(option)}
-              className="min-h-11 rounded-full bg-bg-control px-5 text-base font-semibold text-text-primary aria-pressed:bg-text-primary aria-pressed:text-bg-primary"
+              className="button-feedback min-h-11 rounded-full bg-bg-control px-5 text-base font-semibold text-text-primary aria-pressed:bg-text-primary aria-pressed:text-bg-primary"
             >
               {option ?? blogPageContent.allTopics}
             </button>

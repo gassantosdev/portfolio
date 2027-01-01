@@ -44,6 +44,13 @@ describe("lista de comentários", () => {
     expect(screen.getByRole("button", { name: /Expandir comentário/ })).toBe(toggle);
   });
 
+  it("o botão de recolher responde ao mouse e ao clique como os demais", () => {
+    render(<CommentsSection {...meta} comments={[comment]} />);
+
+    const toggle = screen.getByRole("button", { name: /Recolher comentário/ });
+    expect(toggle.classList).toContain("button-feedback");
+  });
+
   it("mostra HTML como texto", () => {
     const body = '<img src="x" onerror="alert(1)"><b>negrito</b>';
     const { container } = render(<CommentsSection {...meta} comments={[{ ...comment, body }]} />);

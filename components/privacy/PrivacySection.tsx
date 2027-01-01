@@ -1,3 +1,5 @@
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
+
 type PrivacySectionProps = {
   id: string;
   title: string;
@@ -13,8 +15,8 @@ function linkEmail(text: string, email: string) {
   return (
     <>
       {before}
-      <a href={`mailto:${email}`} className="text-accent underline underline-offset-[5px]">
-        {email}
+      <a href={`mailto:${email}`} className="text-accent transition-colors hover:text-text-primary">
+        <UnderlinedText>{email}</UnderlinedText>
       </a>
       {after}
     </>

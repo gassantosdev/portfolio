@@ -132,6 +132,8 @@ for (const theme of ["light", "dark"] as const) {
   test(`no tema ${theme}, a malha do rodapé sobe da base até 65% da altura`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.goto("/");
+    // A captura de um rodapé mais alto que a tela pegaria o cabeçalho flutuante por cima.
+    await page.addStyleTag({ content: "header { display: none }" });
     const footer = page.getByRole("contentinfo");
     const mesh = footer.locator("canvas");
     await mesh.scrollIntoViewIfNeeded();

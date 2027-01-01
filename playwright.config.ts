@@ -57,7 +57,9 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run build && npm run start -- --port ${port}`,
-    url: baseURL,
+    // Só a conferência do servidor usa o IPv6: no WSL2 com rede espelhada, 127.0.0.1
+    // não recusa uma porta fechada, e cada execução esperava uns 130 s para começar.
+    url: `http://[::1]:${port}`,
     // Um servidor já aberto pode estar com as chaves reais.
     reuseExistingServer: false,
     timeout: 300_000,

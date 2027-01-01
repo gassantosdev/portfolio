@@ -1,4 +1,5 @@
 import { ReferenceKindIcon } from "@/components/blog/ReferenceKindIcon";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import type { PostReference } from "@/lib/sanity/types";
 
 export function ReferenceItem({ reference }: { reference: PostReference }) {
@@ -12,9 +13,9 @@ export function ReferenceItem({ reference }: { reference: PostReference }) {
             href={reference.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 max-w-full items-center underline underline-offset-[5px] hover:text-accent"
+            className="inline-flex min-h-11 max-w-full items-center transition-colors hover:text-accent"
           >
-            <span className="min-w-0">{reference.title}</span>
+            <UnderlinedText className="min-w-0">{reference.title}</UnderlinedText>
           </a>
         ) : (
           <p className="flex min-h-11 items-center">
