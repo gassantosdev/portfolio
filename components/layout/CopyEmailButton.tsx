@@ -43,7 +43,8 @@ export function CopyEmailButton() {
   };
 
   return (
-    <div className="relative max-w-full">
+    // Ocupa a linha inteira: os outros links ficam juntos, na de baixo.
+    <div className="relative max-w-full basis-full">
       <div className="flex min-h-12 w-fit max-w-full items-center rounded-full border-2 border-field bg-bg-primary text-text-primary">
         <a
           href={`${mailto}?subject=${contactContent.emailSubject}`}

@@ -12,22 +12,79 @@ const tokenColor = (page: Page, token: string) =>
     return color;
   }, token);
 
-test("o bloco de destaque tem fundo próprio, cantos de 28 px e a malha atrás do conteúdo", async ({ page }) => {
-  await page.goto("/");
-  const block = page.locator("#contato > div");
+for (const width of [360, 1024, 1920]) {
+  test(`em ${width} px, a faixa de contato vai de ponta a ponta e encosta no rodapé`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const band = page.locator("#contato");
+    await band.scrollIntoViewIfNeeded();
+    // Só depois de surgir a seção está no lugar definitivo.
+    await expect(band).toHaveCSS("translate", "none");
 
-  await expect(block).toHaveCSS("background-color", await tokenColor(page, "--color-bg-secondary"));
-  await expect(block).toHaveCSS("border-top-left-radius", "28px");
-  const [outer, mesh] = [(await block.boundingBox())!, (await block.locator("canvas").boundingBox())!];
-  expect(mesh.width).toBeCloseTo(outer.width, 0);
-  expect(mesh.height).toBeCloseTo(outer.height, 0);
+    await expect(band).toHaveCSS("background-color", await tokenColor(page, "--color-bg-secondary"));
+    await expect(band).toHaveCSS("border-radius", "0px");
+    const pageWidth = await page.evaluate(() => document.documentElement.clientWidth);
+    const outer = (await band.boundingBox())!;
+    const mesh = (await band.locator("canvas").boundingBox())!;
+    const footer = (await page.getByRole("contentinfo").boundingBox())!;
 
-  // O clique de teste falha se a malha, ou outra coisa, estiver por cima do alvo.
-  for (const name of ["gassantos.dev@gmail.com", "LinkedIn", "GitHub", "Aviso de privacidade"]) {
-    await block.getByRole("link", { name }).click({ trial: true });
-  }
-  await block.getByRole("button", { name: "Copiar e-mail" }).click({ trial: true });
-});
+    expect(outer.x).toBe(0);
+    expect(outer.width).toBe(pageWidth);
+    expect(mesh.width).toBeCloseTo(outer.width, 0);
+    expect(mesh.height).toBeCloseTo(outer.height, 0);
+    expect(footer.y).toBeCloseTo(outer.y + outer.height, 0);
+
+    // O clique de teste falha se a malha, ou outra coisa, estiver por cima do alvo.
+    for (const name of ["gassantos.dev@gmail.com", "LinkedIn", "GitHub", "Aviso de privacidade"]) {
+      await band.getByRole("link", { name }).click({ trial: true });
+    }
+    await band.getByRole("button", { name: "Copiar e-mail" }).click({ trial: true });
+  });
+}
+
+for (const width of [320, 360, 1024, 1920]) {
+  test(`em ${width} px, o título e o formulário seguem as margens do cabeçalho`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const contact = page.locator("#contato");
+
+    // A borda do conteúdo do cabeçalho: a caixa menos os 24 px de cada lado.
+    const margins = await page.locator("header > div").evaluate((row) => {
+      const { left, right } = row.getBoundingClientRect();
+      return { left: left + 24, right: right - 24 };
+    });
+    const title = (await contact.getByRole("heading", { level: 2 }).boundingBox())!;
+    const form = (await contact.locator("form").boundingBox())!;
+
+    expect(title.x).toBeCloseTo(margins.left, 0);
+    if (width < 1024) {
+      expect(margins.left).toBe(24);
+      expect(form.x).toBeCloseTo(margins.left, 0);
+    }
+    expect(form.x + form.width).toBeCloseTo(margins.right, 0);
+  });
+}
+
+for (const width of [360, 1024, 1920]) {
+  test(`em ${width} px, LinkedIn e GitHub ficam juntos, na linha abaixo do e-mail`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const contact = page.locator("#contato");
+
+    // As caixas são lidas juntas, porque a seção ainda pode estar subindo ao surgir.
+    const boxes = await contact.evaluate((section) => {
+      const box = (selector: string) => section.querySelector(selector)!.getBoundingClientRect().toJSON() as DOMRect;
+      return {
+        email: box('a[href^="mailto:"]'),
+        linkedIn: box('a[href*="linkedin"]'),
+        gitHub: box('a[href*="github"]'),
+      };
+    });
+
+    expect(boxes.linkedIn.top).toBeGreaterThanOrEqual(boxes.email.bottom);
+    expect(boxes.gitHub.top).toBe(boxes.linkedIn.top);
+  });
+}
 
 test("o botão de envio é o único destaque laranja", async ({ page }) => {
   await page.goto("/");
@@ -124,14 +181,3 @@ test("com movimento reduzido, a malha do contato fica parada", async ({ page }) 
 
   expect(await frame()).toBe(first);
 });
-
-for (const width of [320, 360, 1024]) {
-  test(`em ${width} px, a seção de contato mantém 24 px nas laterais`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 740 });
-    await page.goto("/");
-    const contact = page.locator("#contato");
-
-    await expect(contact).toHaveCSS("padding-left", "24px");
-    await expect(contact).toHaveCSS("padding-right", "24px");
-  });
-}

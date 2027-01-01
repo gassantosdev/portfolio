@@ -38,6 +38,10 @@ export function HeaderNav() {
             <HeaderNavLink item={item} onSelect={close} />
           </li>
         ))}
+        {/* No painel do celular, o botão fecha a lista, na largura toda. */}
+        <li className="pt-2 pb-1 lg:p-0">
+          <HeaderNavLink item={headerContent.contactLink} onSelect={close} isButton />
+        </li>
       </ul>
 
       <div className="hidden lg:-mr-3 lg:ml-3.5 lg:block">

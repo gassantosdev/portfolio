@@ -23,10 +23,10 @@ export const navigation: NavItem[] = [
   ...portfolioLinks,
   { label: "Sobre", href: "/sobre" },
   { label: "Blog", href: "/blog" },
-  { label: "Contato", href: "#contato" },
 ];
 
 export const headerContent = {
+  contactLink: { label: "Contato", href: "#contato" },
   skipLink: "Pular para o conteúdo",
   navigationLabel: "Principal",
   openMenu: "Abrir menu",
