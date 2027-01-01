@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import SkillsPage, { metadata } from "@/app/competencias/page";
+import ServicesPage from "@/app/servicos/page";
 
 const areas = [
   {
@@ -66,37 +66,6 @@ const areas = [
     ],
   },
   {
-    name: "IA em produtos",
-    summary:
-      "Cada demanda é avaliada em conjunto para chegar à melhor abordagem de implementação de IA.",
-    items: [
-      [
-        "Avaliação da demanda",
-        "Conversa sobre o problema, os dados disponíveis e o resultado esperado. A ideia pode chegar ainda sem forma definida.",
-      ],
-      [
-        "Escolha da abordagem",
-        "Modelos de IA, regras simples ou a combinação dos dois, considerando custo, prazo e precisão necessária.",
-      ],
-      [
-        "Teste com casos reais",
-        "Protótipo pequeno para verificar a qualidade das respostas antes do desenvolvimento completo.",
-      ],
-      [
-        "Segurança e custo",
-        "Proteção dos dados, revisão humana nas decisões importantes e limite de gasto combinado.",
-      ],
-    ],
-    details: [
-      [
-        "Possibilidades",
-        "Triagem de solicitações, leitura de documentos, assistentes que consultam documentos da empresa e busca em linguagem natural, entre outras.",
-      ],
-      ["Tecnologias", "Claude e outros LLMs por API."],
-      ["Resulta em", "Abordagem recomendada, resultado do teste e plano de desenvolvimento."],
-    ],
-  },
-  {
     name: "IA no desenvolvimento",
     summary:
       "Agentes de IA aceleram a escrita do código. Especificação, arquitetura e aprovação ficam com uma pessoa responsável.",
@@ -131,68 +100,54 @@ const areas = [
         "Frontend",
         "Interfaces em React e Next.js, de páginas públicas a painéis internos com grande volume de dados.",
       ],
-      [
-        "Liderança técnica",
-        "Experiência na coordenação de um time, do planejamento à entrega.",
-      ],
+      ["Liderança técnica", "Experiência na coordenação de um time, do planejamento à entrega."],
     ],
     details: [],
   },
 ];
 
-describe("página de competências", () => {
+describe("como o trabalho é feito", () => {
   afterEach(cleanup);
 
-  it("publica título, descrição e endereço canônico", () => {
-    expect(metadata).toMatchObject({
-      title: { absolute: "Backend, arquitetura e IA | Gleydson Santos" },
-      description: 
-        "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
-      alternates: { canonical: "https://gsantos.dev.br/competencias" },
-    });
+  const renderSection = () => {
+    render(<ServicesPage />);
+    return screen.getByRole("region", { name: "Como o trabalho é feito" });
+  };
+
+  it("fica depois das etapas e antes das perguntas, na âncora #competencias", () => {
+    const region = renderSection();
+
+    const titles = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
+    expect(titles.slice(-3)).toEqual([
+      "Etapas de um projeto",
+      "Como o trabalho é feito",
+      "Perguntas frequentes",
+    ]);
+    expect(within(region).getByRole("heading", { level: 2 }).id).toBe("competencias");
   });
 
-  it("abre com o título e a frase do design", () => {
-    render(<SkillsPage />);
-
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Competências");
-    expect(
-      screen.getByText(
-        "Práticas, critérios e tecnologias aplicados em cada projeto, da primeira conversa ao sistema em uso.",
-      ),
-    ).toBeDefined();
-  });
-
-  it("mostra as cinco áreas, com itens e detalhes, na ordem", () => {
-    render(<SkillsPage />);
-
-    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(
-      areas.map(({ name }) => name),
-    );
-
-    const shown = areas.map(({ name }) => {
-      const region = screen.getByRole("region", { name });
-      return {
-        name: within(region).getByRole("heading", { level: 2 }).textContent,
-        summary: region.querySelector("p")?.textContent,
-        items: within(region)
-          .getAllByRole("heading", { level: 3 })
-          .map((heading) => [heading.textContent, heading.nextElementSibling?.textContent]),
-        details: [...region.querySelectorAll("dt")].map((term) => [
-          term.textContent,
-          term.nextElementSibling?.textContent,
-        ]),
-      };
-    });
+  it("mostra as quatro áreas, com itens e detalhes, na ordem", () => {
+    // A área fechada continua no HTML, onde buscadores e IAs a leem.
+    const shown = [...renderSection().querySelectorAll("details")].map((area) => ({
+      name: area.querySelector("summary h3")?.textContent,
+      summary: area.querySelector("summary + div > p")?.textContent,
+      items: [...area.querySelectorAll("h4")].map((heading) => [
+        heading.textContent,
+        heading.nextElementSibling?.textContent,
+      ]),
+      details: [...area.querySelectorAll("dt")].map((term) => [
+        term.textContent,
+        term.nextElementSibling?.textContent,
+      ]),
+    }));
 
     expect(shown).toEqual(areas);
   });
 
-  it("dá uma âncora própria a cada área", () => {
-    render(<SkillsPage />);
+  it("começa com todas fechadas, em um acordeão separado do das perguntas", () => {
+    const items = [...renderSection().querySelectorAll("details")];
 
-    expect(
-      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.id),
-    ).toEqual(["produto", "arquitetura", "ia-produtos", "ia", "interface"]);
+    expect(items.map((item) => item.open)).toEqual([false, false, false, false]);
+    expect(new Set(items.map((item) => item.getAttribute("name")))).toEqual(new Set(["competencias"]));
   });
 });

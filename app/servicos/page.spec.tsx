@@ -76,6 +76,11 @@ const services = [
         "Triagem de solicitações, leitura de documentos, assistentes que consultam documentos da empresa e busca em linguagem natural, entre outras.",
       ],
       [
+        "Segurança e custo",
+        "Proteção dos dados, revisão humana nas decisões importantes e limite de gasto combinado.",
+      ],
+      ["Tecnologias", "Claude e outros LLMs por API."],
+      [
         "O que muda",
         "A decisão de investir em IA passa a ter base em custo, prazo e resultado de teste.",
       ],
@@ -90,7 +95,7 @@ describe("página de serviços", () => {
     expect(metadata).toMatchObject({
       title: { absolute: "Sistemas sob medida, integrações e IA | Gleydson Santos" },
       description: 
-        "Sistemas sob medida, integrações com ERPs e pagamentos, painéis de gestão e IA aplicada: para quem serve, o que inclui e o que muda.",
+        "Sistemas sob medida, integrações, painéis de gestão e IA aplicada, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
       alternates: { canonical: "https://gsantos.dev.br/servicos" },
     });
   });
@@ -145,7 +150,12 @@ describe("página de serviços", () => {
       ]);
 
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(
-      [...services.map(({ name }) => name), "Etapas de um projeto", "Perguntas frequentes"],
+      [
+        ...services.map(({ name }) => name),
+        "Etapas de um projeto",
+        "Como o trabalho é feito",
+        "Perguntas frequentes",
+      ],
     );
     expect(list.tagName).toBe("OL");
     expect(steps).toEqual([

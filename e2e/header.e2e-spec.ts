@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const itemNames = ["Serviços", "Competências", "Sobre", "Blog", "Contato"];
+const itemNames = ["Serviços", "Sobre", "Blog", "Contato"];
 const phone = { width: 360, height: 740 };
 
 const menu = (page: Page) => page.getByRole("navigation", { name: "Principal" });

@@ -9,12 +9,7 @@ export const seoContent = {
   services: {
     title: "Sistemas sob medida, integrações e IA | Gleydson Santos",
     description:
-      "Sistemas sob medida, integrações com ERPs e pagamentos, painéis de gestão e IA aplicada: para quem serve, o que inclui e o que muda.",
-  },
-  skills: {
-    title: "Backend, arquitetura e IA | Gleydson Santos",
-    description:
-      "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
+      "Sistemas sob medida, integrações, painéis de gestão e IA aplicada, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
   },
   aboutTitle: "Sobre Gleydson Santos, desenvolvedor de software",
   privacyTitle: "Privacidade | Gleydson Santos",

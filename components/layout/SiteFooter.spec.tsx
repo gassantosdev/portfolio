@@ -58,7 +58,7 @@ describe("rodapé", () => {
       ["IA aplicada", "/servicos#ia-aplicada"],
     ]);
     expect(column("Site")).toEqual([
-      ["Competências", "/competencias"],
+      ["Como o trabalho é feito", "/servicos#competencias"],
       ["Sobre", "/sobre"],
       ["Blog", "/blog"],
       ["Privacidade", "/privacidade"],

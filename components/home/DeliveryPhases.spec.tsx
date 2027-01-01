@@ -45,10 +45,10 @@ describe("do problema de negócio à produção", () => {
     ).toBeDefined();
   });
 
-  it("leva às competências", () => {
+  it("leva a como o trabalho é feito", () => {
     render(<DeliveryPhases />);
 
-    const link = screen.getByRole("link", { name: "Ver competências em detalhe" });
-    expect(link.getAttribute("href")).toBe("/competencias");
+    const link = screen.getByRole("link", { name: "Ver como o trabalho é feito" });
+    expect(link.getAttribute("href")).toBe("/servicos#competencias");
   });
 });

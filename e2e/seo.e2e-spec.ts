@@ -4,7 +4,6 @@ const site = "https://gsantos.dev.br";
 const pages = [
   { path: "/", title: "Gleydson Santos | Sistemas, integrações e IA para empresas", types: ["WebSite", "Person", "Organization"] },
   { path: "/servicos", title: "Sistemas sob medida, integrações e IA | Gleydson Santos", types: ["Service", "Service", "Service", "Service", "FAQPage"] },
-  { path: "/competencias", title: "Backend, arquitetura e IA | Gleydson Santos", types: [] },
   { path: "/sobre", title: "Sobre Gleydson Santos, desenvolvedor de software", types: ["WebSite", "Person", "Organization"] },
   { path: "/privacidade", title: "Privacidade | Gleydson Santos", types: [] },
   { path: "/blog", title: "Blog de engenharia de software e IA | Gleydson Santos", types: [] },

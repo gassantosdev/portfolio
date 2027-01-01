@@ -59,13 +59,13 @@ describe("portfólio no site", () => {
     expect(urls).not.toContain(url);
   });
 
-  it("com um projeto, aparece depois de Competências e entra no sitemap", async () => {
+  it("com um projeto, aparece antes de Sobre e entra no sitemap", async () => {
     const urls = await renderSite([fictitious]);
 
     for (const navigation of ["Principal", "Rodapé"]) {
       const labels = linksIn(navigation).map(([label]) => label);
       expect(linksIn(navigation)).toContainEqual(portfolio);
-      expect(labels.indexOf("Portfólio")).toBe(labels.indexOf("Competências") + 1);
+      expect(labels.indexOf("Portfólio")).toBe(labels.indexOf("Sobre") - 1);
     }
     expect(urls).toContain(url);
   });

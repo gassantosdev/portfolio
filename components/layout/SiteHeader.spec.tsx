@@ -51,7 +51,6 @@ describe("cabeçalho", () => {
 
     expect(items).toEqual([
       ["Serviços", "/servicos"],
-      ["Competências", "/competencias"],
       ["Sobre", "/sobre"],
       ["Blog", "/blog"],
       ["Contato", "#contato"],
