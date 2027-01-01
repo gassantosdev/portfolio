@@ -39,7 +39,7 @@ describe("sitemap", () => {
       },
       {
         url: `${site}/privacidade`,
-        lastModified: new Date("2026-12-30"),
+        lastModified: new Date("2027-01-01"),
         changeFrequency: "yearly",
         priority: 0.3,
       },

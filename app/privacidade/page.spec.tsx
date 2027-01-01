@@ -24,11 +24,11 @@ describe("página de privacidade", () => {
     ]);
     expect(blocks).toEqual([
       ["H1", "Privacidade"],
-      ["P", `${description} Atualizado em 30/12/2026.`],
+      ["P", `${description} Atualizado em 01/01/2027.`],
       ["H2", "Quem responde pelos dados"],
       [
         "P",
-        "Gleydson Santos, pela G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17. Contato: gassantos.dev@gmail.com.",
+        "A empresa G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17.",
       ],
       ["H2", "Estatísticas de visita"],
       [
@@ -51,15 +51,15 @@ describe("página de privacidade", () => {
       ],
       ["H2", "No seu navegador"],
       ["P", "Fica guardada só a sua escolha de tema, claro ou escuro."],
-      ["H2", "Quem processa os dados"],
+      ["H2", "Compartilhamento dos dados"],
       [
         "P",
-        "Vercel (hospedagem), Neon (banco dos comentários e limite de envios), Resend (envio dos e-mails de contato e de aviso de comentário) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
+        "Os dados passam por fornecedores de hospedagem, banco de dados, envio de e-mail e estatísticas, só para o site funcionar e para medir as visitas. Eles podem processar dados fora do Brasil.",
       ],
       ["H2", "Seus direitos"],
       [
         "P",
-        "Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail acima. Para apagar um comentário, informe o artigo e o texto.",
+        "Para acessar, corrigir ou apagar seus dados, escreva para gassantos.dev@gmail.com. No caso de um comentário, informe o artigo e o texto.",
       ],
     ]);
   });

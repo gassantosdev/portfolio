@@ -1,17 +1,17 @@
 // Aviso de privacidade. Ao mudar o que o site coleta, mude o texto e a data.
-import { companyContent, contactContent, siteConfig } from "@/lib/content";
+import { companyContent, contactContent } from "@/lib/content";
 
 export const privacyContent = {
   title: "Privacidade",
   description: "O que este site guarda, por quê e como pedir para apagar.",
-  updatedAt: "Atualizado em 30/12/2026.",
+  updatedAt: "Atualizado em 01/01/2027.",
   email: contactContent.email,
   sections: [
     {
       id: "responsavel",
       title: "Quem responde pelos dados",
       paragraphs: [
-        `${siteConfig.name}, pela ${companyContent.name}, CNPJ ${companyContent.taxId}. Contato: ${contactContent.email}.`,
+        `A empresa ${companyContent.name}, CNPJ ${companyContent.taxId}.`,
       ],
     },
     {
@@ -43,17 +43,17 @@ export const privacyContent = {
       paragraphs: ["Fica guardada só a sua escolha de tema, claro ou escuro."],
     },
     {
-      id: "processadores",
-      title: "Quem processa os dados",
+      id: "compartilhamento",
+      title: "Compartilhamento dos dados",
       paragraphs: [
-        "Vercel (hospedagem), Neon (banco dos comentários e limite de envios), Resend (envio dos e-mails de contato e de aviso de comentário) e PostHog (estatísticas). Eles podem processar dados fora do Brasil.",
+        "Os dados passam por fornecedores de hospedagem, banco de dados, envio de e-mail e estatísticas, só para o site funcionar e para medir as visitas. Eles podem processar dados fora do Brasil.",
       ],
     },
     {
       id: "direitos",
       title: "Seus direitos",
       paragraphs: [
-        "Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail acima. Para apagar um comentário, informe o artigo e o texto.",
+        `Para acessar, corrigir ou apagar seus dados, escreva para ${contactContent.email}. No caso de um comentário, informe o artigo e o texto.`,
       ],
     },
   ],
