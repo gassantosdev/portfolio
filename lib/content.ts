@@ -20,7 +20,6 @@ const portfolioLinks: NavItem[] =
 
 export const navigation: NavItem[] = [
   { label: "Serviços", href: "/servicos" },
-  { label: "Competências", href: "/competencias" },
   ...portfolioLinks,
   { label: "Sobre", href: "/sobre" },
   { label: "Blog", href: "/blog" },
@@ -120,7 +119,7 @@ export const deliveryPhasesContent = {
       delivery: "Sistema no ar, documentado e pronto para os próximos passos",
     },
   ],
-  link: { label: "Ver competências em detalhe", href: "/competencias" },
+  link: { label: "Ver como o trabalho é feito", href: "/servicos#competencias" },
 };
 
 export const projectsContent = {
@@ -247,7 +246,7 @@ export const footerContent = {
   site: {
     title: "Site",
     links: [
-      { label: "Competências", href: "/competencias" },
+      { label: "Como o trabalho é feito", href: "/servicos#competencias" },
       ...portfolioLinks,
       { label: "Sobre", href: "/sobre" },
       { label: "Blog", href: "/blog" },

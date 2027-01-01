@@ -1,4 +1,4 @@
-// Textos da página /competencias. O id de cada área é a âncora dela.
+// Áreas da seção "Como o trabalho é feito", em /servicos.
 
 export type SkillDetail = { term: string; text: string };
 
@@ -13,12 +13,6 @@ export type SkillArea = {
 const technologies = "Tecnologias";
 const results = "Resulta em";
 const example = "Exemplo";
-
-export const skillsPageContent = {
-  title: "Competências",
-  description:
-    "Práticas, critérios e tecnologias aplicados em cada projeto, da primeira conversa ao sistema em uso.",
-};
 
 export const skillAreas: SkillArea[] = [
   {
@@ -89,38 +83,6 @@ export const skillAreas: SkillArea[] = [
         term: example,
         text: "Ajustes de arquitetura e de banco de dados, com o tempo de resposta das APIs de cerca de 4 s para menos de 400 ms.",
       },
-    ],
-  },
-  {
-    id: "ia-produtos",
-    name: "IA em produtos",
-    summary:
-      "Cada demanda é avaliada em conjunto para chegar à melhor abordagem de implementação de IA.",
-    items: [
-      {
-        name: "Avaliação da demanda",
-        text: "Conversa sobre o problema, os dados disponíveis e o resultado esperado. A ideia pode chegar ainda sem forma definida.",
-      },
-      {
-        name: "Escolha da abordagem",
-        text: "Modelos de IA, regras simples ou a combinação dos dois, considerando custo, prazo e precisão necessária.",
-      },
-      {
-        name: "Teste com casos reais",
-        text: "Protótipo pequeno para verificar a qualidade das respostas antes do desenvolvimento completo.",
-      },
-      {
-        name: "Segurança e custo",
-        text: "Proteção dos dados, revisão humana nas decisões importantes e limite de gasto combinado.",
-      },
-    ],
-    details: [
-      {
-        term: "Possibilidades",
-        text: "Triagem de solicitações, leitura de documentos, assistentes que consultam documentos da empresa e busca em linguagem natural, entre outras.",
-      },
-      { term: technologies, text: "Claude e outros LLMs por API." },
-      { term: results, text: "Abordagem recomendada, resultado do teste e plano de desenvolvimento." },
     ],
   },
   {

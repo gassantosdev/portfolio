@@ -11,11 +11,6 @@ export const seoContent = {
     description:
       "Sistemas sob medida, integrações, painéis de gestão e IA aplicada, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
   },
-  skills: {
-    title: "Backend, arquitetura e IA | Gleydson Santos",
-    description:
-      "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
-  },
   aboutTitle: "Sobre Gleydson Santos, desenvolvedor de software",
   privacyTitle: "Privacidade | Gleydson Santos",
   blog: {

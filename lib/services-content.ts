@@ -137,8 +137,7 @@ export const projectStepsContent = {
 export const workContent = {
   id: "competencias",
   title: "Como o trabalho é feito",
-  // "IA em produtos" é apresentada no serviço "IA aplicada".
-  areas: skillAreas.filter(({ id }) => id !== "ia-produtos"),
+  areas: skillAreas,
 };
 
 export const questionsContent = {

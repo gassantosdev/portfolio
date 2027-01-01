@@ -38,7 +38,23 @@ test("cada serviço do início leva ao seu bloco", async ({ page }) => {
   }
 });
 
-test("as perguntas frequentes abrem uma de cada vez, por clique e por teclado", async ({ page }) => {
+for (const { origin, area, name } of [
+  { origin: "início", area: "main", name: "Ver como o trabalho é feito" },
+  { origin: "rodapé", area: "contentinfo", name: "Como o trabalho é feito" },
+] as const) {
+  test(`o link do ${origin} leva à seção, com o título na tela`, async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole(area).getByRole("link", { name }).click();
+
+    await expect(page).toHaveURL(/\/servicos#competencias$/);
+    const title = page.getByRole("heading", { level: 2, name: "Como o trabalho é feito" });
+    await expect(title).toBeInViewport();
+    await expect(title).toHaveCSS("opacity", "1");
+  });
+}
+
+test("as perguntas frequentes abrem uma de cada vez, por clique e por teclado",async ({ page }) => {
   await page.goto("/servicos");
   const questions = page.getByRole("region", { name: "Perguntas frequentes" }).locator("details");
   const openQuestions = () =>

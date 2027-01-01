@@ -33,7 +33,7 @@ test("um bloco abaixo da tela surge ao rolar até ele e não repete", async ({ p
 });
 
 test("o que já está na tela não é escondido", async ({ page }) => {
-  await page.goto("/competencias");
+  await page.goto("/servicos");
   await expect(contact(page)).toHaveCSS("opacity", "0");
 
   const hiddenOnScreen = await blocks(page).evaluateAll((elements) =>
@@ -82,8 +82,6 @@ for (const { path, selector } of [
   { path: "/servicos", selector: "main dl > [data-reveal]" },
   { path: "/servicos", selector: "main ol > li[data-reveal]" },
   { path: "/servicos", selector: "main details[data-reveal]" },
-  { path: "/competencias", selector: "main h2[data-reveal]" },
-  { path: "/competencias", selector: "main div[data-reveal] > h3" },
   { path: "/sobre", selector: "main h2[data-reveal]" },
   { path: "/sobre", selector: "main li[data-reveal]" },
   { path: "/blog", selector: "#contato[data-reveal]" },
