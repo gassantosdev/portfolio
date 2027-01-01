@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { maxAlpha, maxContrast } from "./support/mesh";
 
-const mesh = (page: Page) => page.locator("#inicio canvas");
+const mesh = (page: Page) => page.locator("#inicio canvas.mesh-fade");
 const title = (page: Page) => page.getByRole("heading", { level: 1, name: "Gleydson Santos" });
 const snapshot = (page: Page) => mesh(page).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 

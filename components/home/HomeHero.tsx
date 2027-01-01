@@ -1,5 +1,5 @@
 import { HeroLink } from "@/components/home/HeroLink";
-import { BrandMark } from "@/components/layout/BrandMark";
+import { HeroMark } from "@/components/home/HeroMark";
 import { WindMesh } from "@/components/ui/WindMesh";
 import { heroContent } from "@/lib/content";
 
@@ -27,7 +27,7 @@ export function HomeHero() {
           />
         </div>
         <div className="mt-16 w-full max-w-[620px]">
-          <BrandMark className="block h-auto w-full" label={heroContent.markLabel} />
+          <HeroMark label={heroContent.markLabel} />
           <div className="mt-7 grid grid-cols-2 gap-6">
             {heroContent.halves.map((half) => (
               <div key={half.title}>
