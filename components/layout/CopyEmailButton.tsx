@@ -44,11 +44,11 @@ export function CopyEmailButton() {
 
   return (
     <div className="relative max-w-full">
-      <div className="flex min-h-12 w-fit max-w-full items-center rounded-full bg-action text-on-action">
+      <div className="flex min-h-12 w-fit max-w-full items-center rounded-full border-2 border-field bg-bg-primary text-text-primary">
         <a
           href={`${mailto}?subject=${contactContent.emailSubject}`}
           onClick={() => trackClick("contact_e-mail", contactContent.emailEventLabel)}
-          className="flex min-h-12 min-w-0 items-center rounded-full pr-1.5 pl-4 text-[0.9375rem] font-semibold wrap-anywhere sm:pl-[26px] sm:text-lg"
+          className="flex min-h-12 min-w-0 items-center rounded-full pl-3 text-[0.9375rem] font-semibold wrap-anywhere transition-colors hover:text-accent sm:pr-1.5 sm:pl-[26px] sm:text-lg"
         >
           {contactContent.email}
         </a>
@@ -57,7 +57,7 @@ export function CopyEmailButton() {
           onClick={handleCopy}
           aria-label={contactContent.copyLabel}
           title={contactContent.copyLabel}
-          className="mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:mr-2"
+          className="button-feedback mr-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:mr-2"
         >
           <CopyIcon isCopied={result === "copied"} />
         </button>

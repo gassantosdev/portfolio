@@ -61,6 +61,7 @@ describe("rodapé", () => {
       ["Competências", "/competencias"],
       ["Sobre", "/sobre"],
       ["Blog", "/blog"],
+      ["Privacidade", "/privacidade"],
     ]);
     expect(column("Contato")).toEqual([
       ["gassantos.dev@gmail.com", "mailto:gassantos.dev@gmail.com?subject=Projeto"],

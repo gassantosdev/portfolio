@@ -59,6 +59,12 @@ describe("referências do artigo", () => {
     expect(screen.getByText("Fonte sem endereço").closest("a")).toBeNull();
   });
 
+  it("o botão responde ao mouse e ao clique como os demais", () => {
+    render(<PostReferences references={references} />);
+
+    expect(toggle().classList).toContain("button-feedback");
+  });
+
   it("não aparece sem referências", () => {
     const { container } = render(<PostReferences references={[]} />);
 

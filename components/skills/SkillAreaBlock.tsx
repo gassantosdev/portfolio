@@ -7,7 +7,7 @@ export function SkillAreaBlock({ id, name, summary, items, details }: SkillArea)
     <SplitSection id={id} title={name} summary={summary}>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-10 gap-y-8">
         {items.map((item) => (
-          <div key={item.name} className="min-w-0">
+          <div data-reveal key={item.name}className="min-w-0">
             <h3 className="font-display m-0 text-[21px] leading-[1.35] tracking-[-0.02em]">
               {item.name}
             </h3>

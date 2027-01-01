@@ -174,7 +174,7 @@ export const errorPagesContent = {
 
 export const contactContent = {
   label: "Contato",
-  title: "Contato para projetos",
+  title: "O que está travando a sua operação?",
   description:
     "Um processo que toma tempo demais ou uma ideia ainda no começo já são bons motivos para conversar.",
   email: "gassantos.dev@gmail.com",
@@ -233,6 +233,7 @@ export const commentsContent = {
   anonymous: "Anônimo",
   expand: "Expandir comentário",
   collapse: "Recolher comentário",
+  privacyLink: { label: "Aviso de privacidade", href: "/privacidade" },
 };
 
 export const footerContent = {
@@ -250,6 +251,7 @@ export const footerContent = {
       ...portfolioLinks,
       { label: "Sobre", href: "/sobre" },
       { label: "Blog", href: "/blog" },
+      { label: "Privacidade", href: "/privacidade" },
     ],
   },
   recentPostsTitle: "Artigos recentes",

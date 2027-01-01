@@ -3,9 +3,9 @@
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import {
   applyPreferredTheme,
-  chooseTheme,
   getCurrentTheme,
   subscribeToTheme,
+  toggleTheme,
   type Theme,
 } from "@/lib/theme";
 
@@ -34,7 +34,8 @@ function ThemeIcon() {
   );
 }
 
-export function ThemeToggle() {
+/** `className` troca o efeito: o site público dá resposta de botão, e o admin só muda a cor. */
+export function ThemeToggle({ className = "transition-colors" }: { className?: string }) {
   const theme = useSyncExternalStore(subscribeToTheme, getCurrentTheme, getServerTheme);
   const label = theme === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro";
 
@@ -46,10 +47,10 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => chooseTheme(theme === "dark" ? "light" : "dark")}
+      onClick={(event) => toggleTheme(event.currentTarget)}
       aria-label={label}
       title={label}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-primary transition-colors hover:text-accent"
+      className={`${className} flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-primary hover:text-accent`}
     >
       <ThemeIcon />
     </button>

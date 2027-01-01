@@ -4,6 +4,7 @@ import { submitComment } from "@/lib/comments/actions";
 const send = vi.hoisted(() => vi.fn());
 const insert = vi.hoisted(() => vi.fn());
 const saveNotification = vi.hoisted(() => vi.fn());
+const clearIpHashes = vi.hoisted(() => vi.fn());
 const sanityFetch = vi.hoisted(() => vi.fn());
 const count = vi.hoisted(() => ({ value: 0, error: null as Error | null }));
 
@@ -25,6 +26,7 @@ vi.mock("@/lib/comments/repository", () => ({
   },
   insertPendingComment: insert,
   saveNotificationResult: saveNotification,
+  clearIpHashesBefore: clearIpHashes,
 }));
 
 const success = { ok: true, message: "Recebido! Seu comentário será exibido após curadoria." };
@@ -55,6 +57,7 @@ describe("envio de comentário", () => {
     send.mockReset().mockResolvedValue({ data: { id: "email-1" }, error: null });
     insert.mockReset().mockImplementation(async (values: object) => ({ id: "comentario-1", ...values }));
     saveNotification.mockReset();
+    clearIpHashes.mockReset();
     sanityFetch.mockReset().mockResolvedValue([{ _id: "post-1", slug: "um-post", title: "Um post" }]);
     count.value = 0;
     count.error = null;
@@ -189,5 +192,26 @@ describe("envio de comentário", () => {
     });
     expect(sanityFetch).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
+    expect(clearIpHashes).not.toHaveBeenCalled();
+  });
+
+  it("apaga o hash do IP com mais de 30 dias ao gravar", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2030-03-31T12:00:00Z") });
+
+    await submit();
+    vi.useRealTimers();
+
+    expect(clearIpHashes.mock.calls).toEqual([["2030-03-01T12:00:00.000Z"]]);
+  });
+
+  it("mantém o sucesso do envio quando a limpeza falha, sem dado no log", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    clearIpHashes.mockRejectedValue(new Error("falha com Comentário fictício de Pessoa Fictícia"));
+
+    expect(await submit()).toEqual(success);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(log.mock.calls).toEqual([["ip hash cleanup failed (no database code)"]]);
+    log.mockRestore();
   });
 });

@@ -122,6 +122,15 @@ describe("formulário de comentário", () => {
     expect(trap?.getAttribute("aria-hidden")).toBe("true");
   });
 
+  it("leva ao aviso de privacidade, abaixo do botão de enviar", () => {
+    render(<CommentForm {...meta} />);
+
+    const link = screen.getByRole("link", { name: "Aviso de privacidade" });
+    expect(link.getAttribute("href")).toBe("/privacidade");
+    const button = screen.getByRole("button", { name: "Enviar comentário" });
+    expect(button.compareDocumentPosition(link)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("avisa quando os comentários estão indisponíveis", () => {
     render(<CommentForm {...meta} disabled />);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 
@@ -21,12 +22,15 @@ export function SiteChrome({ children, closing }: SiteChromeProps) {
 
   return (
     <>
+      {/* Alvo de "Voltar ao topo": o cabeçalho flutua e não serve de âncora. */}
+      <div id="topo" />
       <SkipLink targetId={CONTENT_ID} />
       <SiteHeader />
       <main id={CONTENT_ID} tabIndex={-1}>
         {children}
       </main>
       {closing}
+      <RevealOnScroll />
     </>
   );
 }

@@ -17,6 +17,7 @@ export const seoContent = {
       "Produto, arquitetura, backend e IA no desenvolvimento, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
   },
   aboutTitle: "Sobre Gleydson Santos, desenvolvedor de software",
+  privacyTitle: "Privacidade | Gleydson Santos",
   blog: {
     title: "Blog de engenharia de software e IA | Gleydson Santos",
     description: "Artigos sobre engenharia de software, arquitetura, bancos de dados e IA no desenvolvimento.",

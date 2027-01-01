@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
 import { captureButtonClick } from "@/lib/analytics/track";
 
 export function BackToBlogLink() {
@@ -15,9 +16,9 @@ export function BackToBlogLink() {
           href: "/blog",
         })
       }
-      className="mb-5 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-[5px]"
+      className="mb-5 inline-flex min-h-11 items-center font-semibold text-accent"
     >
-      Voltar ao blog
+      <UnderlinedText>Voltar ao blog</UnderlinedText>
     </Link>
   );
 }

@@ -13,7 +13,8 @@ const FRAME_TOLERANCE_MS = 2;
 /** Desenha e anima a malha no canvas. Devolve a função que para tudo. */
 export function animateMesh(canvas: HTMLCanvasElement): () => void {
   const context = canvas.getContext("2d");
-  if (!context) return () => {};
+  // Sem o observador, não há como saber se a malha está na tela: a página segue sem ela.
+  if (!context || !("IntersectionObserver" in window)) return () => {};
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
   const compact = window.matchMedia(COMPACT_QUERY);

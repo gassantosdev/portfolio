@@ -1,6 +1,8 @@
 "use client";
 
-import { CommentField } from "@/components/blog/CommentField";
+import Link from "next/link";
+import { UnderlinedText } from "@/components/layout/UnderlinedText";
+import { FormField } from "@/components/ui/FormField";
 import { COMMENT_BODY_MAX, COMMENT_NAME_MAX } from "@/lib/comments/validation";
 import { commentsContent } from "@/lib/content";
 import { useCommentForm } from "@/lib/hooks/useCommentForm";
@@ -35,7 +37,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
         aria-hidden="true"
       />
 
-      <CommentField
+      <FormField
         name="authorName"
         label={commentsContent.nameLabel}
         placeholder={commentsContent.namePlaceholder}
@@ -45,7 +47,7 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
         onFocus={form.markStarted}
       />
 
-      <CommentField
+      <FormField
         name="body"
         label={commentsContent.bodyLabel}
         placeholder={commentsContent.bodyPlaceholder}
@@ -63,10 +65,17 @@ export function CommentForm({ postId, postSlug, postTitle, disabled = false }: C
         type="submit"
         disabled={pending}
         onClick={form.markStarted}
-        className="min-h-12 self-start rounded-full bg-action px-6 font-semibold text-on-action disabled:opacity-50"
+        className="button-feedback min-h-12 self-start rounded-full bg-action px-6 font-semibold text-on-action disabled:opacity-50"
       >
         {pending ? commentsContent.submitting : commentsContent.submit}
       </button>
+
+      <Link
+        href={commentsContent.privacyLink.href}
+        className="-mt-3 inline-flex min-h-11 items-center self-start text-base text-accent"
+      >
+        <UnderlinedText>{commentsContent.privacyLink.label}</UnderlinedText>
+      </Link>
 
       {message && !state.ok && !bodyError && (
         <p className="text-base text-danger" role="alert">

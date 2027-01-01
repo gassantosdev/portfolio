@@ -17,7 +17,7 @@ export default function ErrorPage({ retry }: ErrorPageProps) {
       <button
         type="button"
         onClick={() => retry()}
-        className="min-h-12 rounded-full bg-action px-6 font-semibold text-on-action"
+        className="button-feedback min-h-12 rounded-full bg-action px-6 font-semibold text-on-action"
       >
         {retryLabel}
       </button>

@@ -16,7 +16,7 @@ export async function RecentArticles() {
       <SectionTitle id="artigos">{title}</SectionTitle>
       <ul className="m-0 mt-7 list-none p-0">
         {posts.map((post) => (
-          <li key={post.slug} className="flex flex-col gap-1 py-[18px] md:flex-row md:items-baseline md:gap-12">
+          <li data-reveal key={post.slug}className="flex flex-col gap-1 py-[18px] md:flex-row md:items-baseline md:gap-12">
             {post.publishedAt && (
               <time dateTime={post.publishedAt} className="shrink-0 text-text-secondary md:w-[150px]">
                 {formatPostDateShort(post.publishedAt).toLowerCase()}
@@ -24,7 +24,7 @@ export async function RecentArticles() {
             )}
             <Link
               href={`/blog/${post.slug}`}
-              className="font-display inline-flex min-h-11 min-w-0 items-center text-[21px] leading-[1.4] tracking-[-0.02em] wrap-anywhere hover:text-accent"
+              className="font-display inline-flex min-h-11 min-w-0 items-center text-[21px] leading-[1.4] tracking-[-0.02em] wrap-anywhere transition-colors hover:text-accent"
             >
               {post.title}
             </Link>

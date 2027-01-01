@@ -10,10 +10,11 @@ export function Questions() {
         {items.map(({ question, answer }, index) => (
           // O mesmo `name` em todos faz o navegador fechar os demais ao abrir um.
           <details
+            data-reveal
             key={question}
             name={id}
             open={index === 0}
-            className="group border-divider not-first:border-t"
+            className="details-reveal group border-divider not-first:border-t"
           >
             <summary className="flex min-h-11 list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
               <h3 className="font-display m-0 min-w-0 text-[21px] leading-[1.35] tracking-[-0.02em]">{question}</h3>

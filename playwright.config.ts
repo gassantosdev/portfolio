@@ -37,6 +37,9 @@ const fakeSanity = {
   NODE_OPTIONS: `--import ${new URL("e2e/support/fake-sanity.mjs", `file://${__dirname}/`).href}`,
 };
 
+/** O navegador só alcança o próprio site. */
+export const offlineBrowserArg = "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost";
+
 export default defineConfig({
   testDir: "e2e",
   testMatch: "**/*.e2e-spec.ts",
@@ -45,8 +48,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
-    // O navegador só alcança o próprio site.
-    launchOptions: { args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"] },
+    // Sem WebGL: desenhado por software, o 3D da hero atrasaria os outros testes. O dele liga de volta.
+    launchOptions: { args: [offlineBrowserArg, "--disable-3d-apis"] },
   },
   projects: [
     {
@@ -57,7 +60,9 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run build && npm run start -- --port ${port}`,
-    url: baseURL,
+    // Só a conferência do servidor usa o IPv6: no WSL2 com rede espelhada, 127.0.0.1
+    // não recusa uma porta fechada, e cada execução esperava uns 130 s para começar.
+    url: `http://[::1]:${port}`,
     // Um servidor já aberto pode estar com as chaves reais.
     reuseExistingServer: false,
     timeout: 300_000,
