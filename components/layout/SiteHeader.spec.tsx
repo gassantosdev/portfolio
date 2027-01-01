@@ -42,7 +42,7 @@ describe("cabeçalho", () => {
     expect(brand.getAttribute("href")).toBe("/");
   });
 
-  it("tem os itens do design, na ordem, sem Portfólio", () => {
+  it("tem os itens do design, na ordem, com o contato no fim e sem Portfólio", () => {
     render(<SiteHeader />);
 
     const items = menu()
@@ -54,6 +54,27 @@ describe("cabeçalho", () => {
       ["Sobre", "/sobre"],
       ["Blog", "/blog"],
       ["Contato", "#contato"],
+    ]);
+  });
+
+  it("mostra o contato como botão, e os outros itens como links", () => {
+    render(<SiteHeader />);
+
+    const outlined = menu()
+      .getAllByRole("link")
+      .filter((link) => link.classList.contains("button-feedback"))
+      .map((link) => link.textContent);
+
+    expect(outlined).toEqual(["Contato"]);
+  });
+
+  it("mantém o evento do clique no contato", () => {
+    render(<SiteHeader />);
+
+    fireEvent.click(menu().getByRole("link", { name: "Contato" }));
+
+    expect(vi.mocked(captureButtonClick).mock.calls.map(([click]) => click)).toEqual([
+      { buttonId: "nav_contato", buttonLabel: "Contato", location: "navigation", href: "#contato" },
     ]);
   });
 
