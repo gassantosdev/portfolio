@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ProjectSteps } from "@/components/services/ProjectSteps";
 import { Questions } from "@/components/services/Questions";
 import { ServiceBlock } from "@/components/services/ServiceBlock";
+import { WorkAreas } from "@/components/services/WorkAreas";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { questionsData, servicesData } from "@/lib/seo/structured-data";
 import { seoContent } from "@/lib/seo-content";
@@ -29,6 +30,7 @@ export default function ServicesPage() {
       ))}
 
       <ProjectSteps />
+      <WorkAreas />
       <Questions />
       <JsonLd data={servicesData()} />
       <JsonLd data={questionsData()} />

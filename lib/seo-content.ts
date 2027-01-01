@@ -9,7 +9,7 @@ export const seoContent = {
   services: {
     title: "Sistemas sob medida, integrações e IA | Gleydson Santos",
     description:
-      "Sistemas sob medida, integrações com ERPs e pagamentos, painéis de gestão e IA aplicada: para quem serve, o que inclui e o que muda.",
+      "Sistemas sob medida, integrações, painéis de gestão e IA aplicada, com Node.js, NestJS, TypeScript, PostgreSQL, AWS, React e Next.js.",
   },
   skills: {
     title: "Backend, arquitetura e IA | Gleydson Santos",

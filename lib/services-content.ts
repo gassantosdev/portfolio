@@ -1,4 +1,5 @@
 // Textos da página /servicos. O id de cada serviço é a âncora usada pelo início e pelo rodapé.
+import { skillAreas } from "@/lib/skills-content";
 
 export type ServiceDetail = { term: string; text: string; isHighlighted?: boolean };
 
@@ -103,6 +104,11 @@ export const services: Service[] = [
         text: "Triagem de solicitações, leitura de documentos, assistentes que consultam documentos da empresa e busca em linguagem natural, entre outras.",
       },
       {
+        term: "Segurança e custo",
+        text: "Proteção dos dados, revisão humana nas decisões importantes e limite de gasto combinado.",
+      },
+      { term: "Tecnologias", text: "Claude e outros LLMs por API." },
+      {
         term: whatChanges,
         text: "A decisão de investir em IA passa a ter base em custo, prazo e resultado de teste.",
         isHighlighted: true,
@@ -126,6 +132,13 @@ export const projectStepsContent = {
       text: "Entrada em produção, acompanhamento do uso e comparação com o ponto de partida.",
     },
   ],
+};
+
+export const workContent = {
+  id: "competencias",
+  title: "Como o trabalho é feito",
+  // "IA em produtos" é apresentada no serviço "IA aplicada".
+  areas: skillAreas.filter(({ id }) => id !== "ia-produtos"),
 };
 
 export const questionsContent = {
