@@ -7,6 +7,9 @@ test.use({
   launchOptions: { args: [offlineBrowserArg, "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
 });
 
+// A peça em movimento, desenhada por software, disputa o processador: um teste por vez, com folga.
+test.describe.configure({ mode: "default", timeout: 60_000 });
+
 const hero = (page: Page) => page.locator("#inicio");
 const mark = (page: Page) => hero(page).getByRole("img");
 const piece = (page: Page) => hero(page).locator("canvas[data-mark-3d]");
@@ -31,8 +34,9 @@ async function productLightness(page: Page) {
       context.drawImage(image, 0, 0);
       // O meio da parte mais à esquerda do anel, em coordenadas do viewBox.
       const [minX, minY, width, height] = viewBox.split(" ").map(Number);
-      const x = Math.round(((10 - minX) / width) * image.width);
-      const y = Math.round(((100 - minY) / height) * image.height);
+      // O canvas sobra 6% de cada lado do viewBox.
+      const x = Math.round((((10 - minX) / width + 0.06) / 1.12) * image.width);
+      const y = Math.round((((100 - minY) / height + 0.06) / 1.12) * image.height);
       const { data } = context.getImageData(x - 2, y - 2, 5, 5);
       return data.reduce((sum, value, index) => (index % 4 === 3 ? sum : sum + value), 0) / 75;
     },
@@ -166,6 +170,8 @@ test("com falha ao baixar, fica o SVG sem erro", async ({ page }) => {
   await expect(mark(page)).toHaveCSS("opacity", "1");
   await expect(piece(page)).toHaveCSS("opacity", "0");
   expect(errors).toEqual([]);
+  // Um script ainda em trânsito pela rota não pode derrubar o teste ao fechar a página.
+  await page.unrouteAll({ behavior: "ignoreErrors" });
 });
 
 test("com o contexto gráfico perdido, o SVG volta", async ({ page }) => {

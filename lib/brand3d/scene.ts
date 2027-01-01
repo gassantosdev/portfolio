@@ -1,5 +1,6 @@
 import {
   DataTexture,
+  Group,
   Mesh,
   MeshPhysicalMaterial,
   PerspectiveCamera,
@@ -10,6 +11,7 @@ import {
   LinearFilter,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { animateMark } from "@/lib/brand3d/animate";
 import { createMarkGeometries, DEPTH, viewBoxSize } from "@/lib/brand3d/geometry";
 import { paintGradient } from "@/lib/brand3d/gradient";
 import { subscribeToTheme } from "@/lib/theme";
@@ -19,11 +21,16 @@ const MAX_PIXEL_RATIO = 2;
 const COMPACT_PIXEL_RATIO = 1.5;
 const FIELD_OF_VIEW = 20;
 const GRADIENT_STEPS = 256;
+/** Quanto o canvas é maior que o SVG: as mesmas sobras das classes em `HeroMark`. */
+const BLEED = 1.12;
 
-/** A face da frente enquadra exatamente o viewBox, para a peça cair sobre o SVG. */
+/** A face da frente cai sobre o viewBox do SVG, com sobra em volta para o giro não cortar a peça. */
 function createCamera() {
-  const camera = new PerspectiveCamera(FIELD_OF_VIEW, viewBoxSize.width / viewBoxSize.height, 1, 2_000);
-  camera.position.z = viewBoxSize.height / 2 / Math.tan((FIELD_OF_VIEW * Math.PI) / 360) + DEPTH / 2;
+  const halfTangent = Math.tan((FIELD_OF_VIEW * Math.PI) / 360);
+  const distance = viewBoxSize.height / 2 / halfTangent;
+  const fieldOfView = (Math.atan(halfTangent * BLEED) * 360) / Math.PI;
+  const camera = new PerspectiveCamera(fieldOfView, viewBoxSize.width / viewBoxSize.height, 1, 2_000);
+  camera.position.z = distance + DEPTH / 2;
   return camera;
 }
 
@@ -35,7 +42,7 @@ function createGradientTexture() {
   return texture;
 }
 
-/** Desenha a peça no canvas, acompanha o tamanho e o tema, e devolve a função que libera tudo. */
+/** Desenha e anima a peça no canvas, acompanha o tamanho e o tema, e devolve a função que libera tudo. */
 export function showMark(canvas: HTMLCanvasElement, onChange: (isShown: boolean) => void): () => void {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   const pmrem = new PMREMGenerator(renderer);
@@ -49,11 +56,14 @@ export function showMark(canvas: HTMLCanvasElement, onChange: (isShown: boolean)
   const productMaterial = new MeshPhysicalMaterial(metal);
   const codeMaterial = new MeshPhysicalMaterial({ ...metal, map: gradient });
   const geometries = createMarkGeometries();
-  scene.add(new Mesh(geometries.product, productMaterial), new Mesh(geometries.code, codeMaterial));
+  const piece = new Group().add(
+    new Mesh(geometries.product, productMaterial),
+    new Mesh(geometries.code, codeMaterial),
+  );
+  scene.add(piece);
 
   const camera = createCamera();
   const compact = window.matchMedia(COMPACT_QUERY);
-  const draw = () => renderer.render(scene, camera);
 
   const applyTheme = () => {
     const styles = getComputedStyle(canvas);
@@ -63,34 +73,40 @@ export function showMark(canvas: HTMLCanvasElement, onChange: (isShown: boolean)
     gradient.needsUpdate = true;
   };
 
+  applyTheme();
+  const animation = animateMark(canvas, {
+    draw: ({ x, y }) => {
+      piece.rotation.set(x, y, 0);
+      renderer.render(scene, camera);
+    },
+    onChange,
+  });
+
   const resize = () => {
     const maxRatio = compact.matches ? COMPACT_PIXEL_RATIO : MAX_PIXEL_RATIO;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-    draw();
+    animation.redraw();
   };
 
   const sizeObserver = new ResizeObserver(resize);
   const unsubscribeFromTheme = subscribeToTheme(() => {
     applyTheme();
-    draw();
+    animation.redraw();
   });
-  const handleLost = () => onChange(false);
-
-  applyTheme();
   resize();
   sizeObserver.observe(canvas);
-  canvas.addEventListener("webglcontextlost", handleLost);
-  onChange(true);
 
   return () => {
+    animation.stop();
     sizeObserver.disconnect();
     unsubscribeFromTheme();
-    canvas.removeEventListener("webglcontextlost", handleLost);
     [geometries.product, geometries.code, productMaterial, codeMaterial, gradient, environment, pmrem].forEach(
       (resource) => resource.dispose(),
     );
     room.dispose();
     renderer.dispose();
+    // Sem isto, o contexto gráfico só sai da memória quando o navegador decidir.
+    renderer.forceContextLoss();
   };
 }

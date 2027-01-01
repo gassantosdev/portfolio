@@ -104,7 +104,8 @@ test.describe("sem JavaScript", () => {
   });
 });
 
-for (const width of [320, 360]) {
+// Em 600 e 667 px (celular deitado) a sobra do canvas do 3D é maior que a margem da tela.
+for (const width of [320, 360, 600, 667]) {
   test(`em ${width} px não há rolagem lateral`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto("/");

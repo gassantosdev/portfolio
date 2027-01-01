@@ -20,7 +20,8 @@ export function HeroMark({ label }: { label: string }) {
         ref={canvasRef}
         data-mark-3d
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full ${FADE} ${isShown ? "" : "opacity-0"}`}
+        // Sobra 6% de cada lado: girando, a peça passa um pouco do contorno do SVG.
+        className={`pointer-events-none absolute -top-[6%] -left-[6%] h-[112%] w-[112%] ${FADE} ${isShown ? "" : "opacity-0"}`}
       />
     </div>
   );
