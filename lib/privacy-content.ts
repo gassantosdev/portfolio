@@ -1,5 +1,5 @@
 // Aviso de privacidade. Ao mudar o que o site coleta, mude o texto e a data.
-import { companyContent, contactContent, siteConfig } from "@/lib/content";
+import { companyContent, contactContent } from "@/lib/content";
 
 export const privacyContent = {
   title: "Privacidade",
@@ -11,7 +11,7 @@ export const privacyContent = {
       id: "responsavel",
       title: "Quem responde pelos dados",
       paragraphs: [
-        `${siteConfig.name}, pela ${companyContent.name}, CNPJ ${companyContent.taxId}. Contato: ${contactContent.email}.`,
+        `A empresa ${companyContent.name}, CNPJ ${companyContent.taxId}.`,
       ],
     },
     {
@@ -53,7 +53,7 @@ export const privacyContent = {
       id: "direitos",
       title: "Seus direitos",
       paragraphs: [
-        "Para acessar, corrigir ou apagar seus dados, escreva para o e-mail acima. No caso de um comentário, informe o artigo e o texto.",
+        `Para acessar, corrigir ou apagar seus dados, escreva para ${contactContent.email}. No caso de um comentário, informe o artigo e o texto.`,
       ],
     },
   ],

@@ -28,7 +28,7 @@ describe("página de privacidade", () => {
       ["H2", "Quem responde pelos dados"],
       [
         "P",
-        "Gleydson Santos, pela G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17. Contato: gassantos.dev@gmail.com.",
+        "A empresa G Santos Soluções Tecnológicas, CNPJ 44.623.610/0001-17.",
       ],
       ["H2", "Estatísticas de visita"],
       [
@@ -59,7 +59,7 @@ describe("página de privacidade", () => {
       ["H2", "Seus direitos"],
       [
         "P",
-        "Para acessar, corrigir ou apagar seus dados, escreva para o e-mail acima. No caso de um comentário, informe o artigo e o texto.",
+        "Para acessar, corrigir ou apagar seus dados, escreva para gassantos.dev@gmail.com. No caso de um comentário, informe o artigo e o texto.",
       ],
     ]);
   });
