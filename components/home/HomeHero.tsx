@@ -1,11 +1,12 @@
 import { HeroLink } from "@/components/home/HeroLink";
-import { BrandMark } from "@/components/layout/BrandMark";
+import { HeroMark } from "@/components/home/HeroMark";
 import { WindMesh } from "@/components/ui/WindMesh";
 import { heroContent } from "@/lib/content";
 
 export function HomeHero() {
   return (
-    <div className="relative">
+    // O canvas do 3D sobra além da marca e, em tela média, além da margem: o corte na borda evita a rolagem lateral.
+    <div className="relative overflow-x-clip">
       {/* Da borda direita até 65% da largura; em tela pequena, onde o texto passa por cima, metade da opacidade. */}
       <WindMesh className="top-0 right-0 h-full w-[65%] mesh-fade opacity-[0.075] lg:opacity-15" />
       <div className="relative mx-auto flex max-w-[1080px] flex-col items-center px-6 pt-20 pb-28 text-center">
@@ -27,7 +28,7 @@ export function HomeHero() {
           />
         </div>
         <div className="mt-16 w-full max-w-[620px]">
-          <BrandMark className="block h-auto w-full" label={heroContent.markLabel} />
+          <HeroMark label={heroContent.markLabel} />
           <div className="mt-7 grid grid-cols-2 gap-6">
             {heroContent.halves.map((half) => (
               <div key={half.title}>

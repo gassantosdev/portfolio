@@ -37,6 +37,9 @@ const fakeSanity = {
   NODE_OPTIONS: `--import ${new URL("e2e/support/fake-sanity.mjs", `file://${__dirname}/`).href}`,
 };
 
+/** O navegador só alcança o próprio site. */
+export const offlineBrowserArg = "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost";
+
 export default defineConfig({
   testDir: "e2e",
   testMatch: "**/*.e2e-spec.ts",
@@ -45,8 +48,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
-    // O navegador só alcança o próprio site.
-    launchOptions: { args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"] },
+    // Sem WebGL: desenhado por software, o 3D da hero atrasaria os outros testes. O dele liga de volta.
+    launchOptions: { args: [offlineBrowserArg, "--disable-3d-apis"] },
   },
   projects: [
     {

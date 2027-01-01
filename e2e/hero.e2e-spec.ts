@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { maxAlpha, maxContrast } from "./support/mesh";
 
-const mesh = (page: Page) => page.locator("#inicio canvas");
+const mesh = (page: Page) => page.locator("#inicio canvas.mesh-fade");
 const title = (page: Page) => page.getByRole("heading", { level: 1, name: "Gleydson Santos" });
 const snapshot = (page: Page) => mesh(page).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 
@@ -104,7 +104,8 @@ test.describe("sem JavaScript", () => {
   });
 });
 
-for (const width of [320, 360]) {
+// Em 600 e 667 px (celular deitado) a sobra do canvas do 3D é maior que a margem da tela.
+for (const width of [320, 360, 600, 667]) {
   test(`em ${width} px não há rolagem lateral`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto("/");
