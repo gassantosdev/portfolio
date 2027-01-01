@@ -192,3 +192,102 @@ for (const [mode, name] of [
     expect(errors).toEqual([]);
   });
 }
+
+/** Estado da camada nova em um instante da animação já pausada. */
+const inkAt = (page: Page, time: number) =>
+  page.evaluate((currentTime) => {
+    for (const animation of document.getAnimations()) {
+      if ((animation.effect as KeyframeEffect).pseudoElement) animation.currentTime = currentTime;
+    }
+    const style = getComputedStyle(document.documentElement, "::view-transition-new(root)");
+    const [stain, splashes] = style.maskSize.split(",").map((size) => parseFloat(size));
+    const drawings = [...style.maskImage.matchAll(/url\("(data:[^"]+)"\)/g)];
+
+    return {
+      stain,
+      splashes,
+      circles: decodeURIComponent(drawings[1]?.[1] ?? "").split("<circle").length - 1,
+    };
+  }, time);
+
+const waitForInk = (page: Page, index: number) =>
+  page.evaluate(
+    (at) => (window as unknown as InkWindow).inkTransitions[at].finished.then(() => undefined),
+    index,
+  );
+
+test("o pingo bate no botão antes de a mancha e os respingos abrirem", async ({ page }) => {
+  await spyOnTransitions(page);
+  await openLight(page);
+
+  await clickToDark(page);
+  const [{ duration }] = await pauseInk(page);
+  expect(duration).toBeLessThanOrEqual(700);
+
+  // Pingo: uma gota do tamanho do botão, ainda sem respingos.
+  const drop = await inkAt(page, 100);
+  expect(drop.stain).toBeGreaterThan(40);
+  expect(drop.stain).toBeLessThanOrEqual(90);
+  expect(drop.splashes).toBe(0);
+  expect(drop.circles).toBeGreaterThanOrEqual(5);
+  expect(drop.circles).toBeLessThanOrEqual(8);
+
+  // Os respingos saltam à frente da mancha. O mais perto fica a 0,27 do lado do desenho,
+  // e a borda da mancha, a no máximo 0,5.
+  const splashed = await inkAt(page, 160);
+  expect(splashed.stain).toBeGreaterThan(drop.stain);
+  expect(splashed.splashes * 0.27).toBeGreaterThan(splashed.stain * 0.5);
+
+  // No fim, a mancha passa até do mais distante, a 0,5 do lado.
+  const end = await inkAt(page, duration - 1);
+  expect(end.stain * 0.4).toBeGreaterThan(end.splashes * 0.5);
+
+  await finishInk(page);
+});
+
+test("três trocas rápidas pelo teclado terminam no último tema", async ({ page }) => {
+  const errors = collectErrors(page);
+  await spyOnTransitions(page);
+  await openLight(page);
+  // Uma primeira troca garante que a página já responde antes das teclas.
+  await clickToDark(page);
+  await waitForInk(page, 0);
+  await button(page).focus();
+
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+
+  await expect(html(page)).toHaveAttribute("data-theme", "light");
+  await expect(button(page)).toHaveAccessibleName("Mudar para o tema escuro");
+  expect(await page.evaluate(() => window.localStorage.getItem("theme"))).toBe("light");
+  expect(await transitionCount(page)).toBe(4);
+  expect(errors).toEqual([]);
+});
+
+test("depois da animação, a página responde, sem rolar nem perder o foco", async ({ page }) => {
+  await spyOnTransitions(page);
+  await openLight(page);
+  await clickToDark(page);
+  await waitForInk(page, 0);
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+  await button(page).focus();
+  const position = () =>
+    page.evaluate(() => ({
+      x: window.scrollX,
+      y: window.scrollY,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+  const before = await position();
+  expect(before.overflow).toBeLessThanOrEqual(0);
+
+  await page.keyboard.press("Enter");
+  await expect(html(page)).toHaveAttribute("data-theme", "light");
+  expect(await position()).toEqual(before);
+  await waitForInk(page, 1);
+
+  expect(await position()).toEqual(before);
+  await expect(button(page)).toBeFocused();
+  await button(page).click();
+  await expect(html(page)).toHaveAttribute("data-theme", "dark");
+});

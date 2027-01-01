@@ -22,6 +22,7 @@ describe("botão de tema", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    Reflect.deleteProperty(document, "startViewTransition");
   });
 
   it("alterna o tema, guarda a escolha e troca o nome", async () => {
@@ -46,6 +47,28 @@ describe("botão de tema", () => {
     render(<ThemeToggle />);
 
     expect(screen.getByRole("button", { name: toLight })).toBeDefined();
+  });
+
+  it("em trocas seguidas, vale a última mesmo antes de a transição aplicar a primeira", async () => {
+    const updates: (() => void)[] = [];
+    Object.defineProperty(document, "startViewTransition", {
+      configurable: true,
+      value: (update: () => void) => {
+        updates.push(update);
+        return { ready: Promise.resolve() };
+      },
+    });
+    render(<ThemeToggle />);
+    const button = screen.getByRole("button", { name: toDark });
+
+    for (const chosen of ["dark", "light", "dark"]) {
+      fireEvent.click(button);
+      expect(storage.get("theme")).toBe(chosen);
+    }
+    for (const update of updates) update();
+
+    expect(await screen.findByRole("button", { name: toLight })).toBeDefined();
+    expect(theme()).toBe("dark");
   });
 
   it("repõe o tema se o atributo sumiu do <html>", () => {
